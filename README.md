@@ -2,11 +2,10 @@
 
 Distributed Systems Project 2025
 
-*(fill the line below with the group identifier, for example A25 or T25, and then delete this line)*  
-**Group GXX**
 
-*(choose one of the following levels and erase the other one)*  
-**Difficulty level: I am Death incarnate! | Bring 'em on!**
+**Group T13**
+
+**Difficulty level: I am Death incarnate!**
 
 
 ### Code Identification
@@ -21,9 +20,9 @@ code dependency management, to ensure your code runs using the correct component
 
 | Number | Name              | User                             | Email                               |
 |--------|-------------------|----------------------------------|-------------------------------------|
-| 11111  | Alice Distributed | <https://github.com/AliceUser>   | <mailto:alice@tecnico.ulisboa.pt>   |
-| 22222  | Bob Systems       | <https://github.com/BobUser>     | <mailto:bob@tecnico.ulisboa.pt>     |
-| 33333  | Charlie Rules     | <https://github.com/CharlieUser> | <mailto:charlie@tecnico.ulisboa.pt> |
+| 106213 | Dinis Gonçalves Rodrigues | <https://github.com/DinisRodrigues10>   | <mailto:dinis.g.rodrigues@tecnico.ulisboa.pt>   |
+| 106378  | Luca Grespan Dallalana       | <https://github.com/Luca-Dallalana>     | <mailto:luca.dallalana@tecnico.ulisboa.pt>     |
+| 107157  | Inês Brandão Alves     | <https://github.com/ines-alves> | <mailto:ines.b.alves@tecnico.ulisboa.pt> |
 
 ## Getting Started
 
