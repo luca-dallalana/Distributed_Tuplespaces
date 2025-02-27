@@ -29,9 +29,26 @@ public class ServerState {
     return getMatchingTuple(pattern);
   }
 
-  public String take(String pattern) {
-    // TODO
-    return null;
+  public synchronized String take(String pattern) {
+
+    String matchingTuple = getMatchingTuple(pattern);
+
+    while(matchingTuple == null){
+
+      try {
+        // The client waits until there is a matching tuple
+        wait();
+
+      } catch (InterruptedException e) {
+        throw new RuntimeException(e);
+      }
+
+      matchingTuple = getMatchingTuple(pattern);
+    }
+
+    tuples.remove(matchingTuple);
+
+    return matchingTuple;
   }
 
   public List<String> getTupleSpacesState() {
