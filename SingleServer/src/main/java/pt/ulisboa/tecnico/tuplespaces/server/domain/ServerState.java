@@ -52,7 +52,7 @@ public class ServerState {
   }
 
   public List<String> getTupleSpacesState() {
-    // TODO
-    return null;
+    
+    return new ArrayList<>(this.tuples);
   }
 }
