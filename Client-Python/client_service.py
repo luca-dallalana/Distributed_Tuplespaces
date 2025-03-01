@@ -1,5 +1,16 @@
 import sys
-import grpc
+
+import io.grpc.stub.StreamObserver;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesGrpc;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutRequest;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutResponse;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadRequest;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadResponse;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.TakeRequest;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.TakeResponse;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateResponse;
+
 sys.path.insert(1, '../Contract/target/generated-sources/protobuf/python')
 
 class ClientService:
@@ -19,7 +30,7 @@ class ClientService:
     def put(self, tuple: str):
         request = tuplespaces_pb2.PutRequest()
         response = self.stub.put(request)
-        print("tuple %d was inserted", tuple)
+        print("tuple was inserted")
 
     def take(self, tuple: str):
         request = tuplespaces_pb2.TakeRequest(tuple=tuple)
