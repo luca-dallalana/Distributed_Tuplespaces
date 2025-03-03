@@ -7,18 +7,29 @@ public class ServerState {
 
   private List<String> tuples;
 
+  private static final boolean DEBUG_FLAG = (System.getProperty("debug") != null);
+
+  // Enables debug messages when using -Ddebug flag
+  public void debug(String debugMessage) {
+		if (DEBUG_FLAG)
+			System.err.println(debugMessage);
+	}
+
   public ServerState() {
     this.tuples = new ArrayList<String>();
 
   }
 
   public void put(String tuple) {
+
+    debug("Putting tuple:" + tuple);
     tuples.add(tuple);
   }
 
   private String getMatchingTuple(String pattern) {
     for (String tuple : this.tuples) {
       if (tuple.matches(pattern)) {
+        debug("Found matching tuple:" + tuple);
         return tuple;
       }
     }
@@ -37,6 +48,7 @@ public class ServerState {
 
       try {
         // The client waits until there is a matching tuple
+        debug("Waiting for matching tuple");
         wait();
 
       } catch (InterruptedException e) {
@@ -47,7 +59,7 @@ public class ServerState {
     }
 
     tuples.remove(matchingTuple);
-
+    debug(String.format("Removed %s from tuples list", matchingTuple));
     return matchingTuple;
   }
 

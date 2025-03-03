@@ -10,15 +10,23 @@ import io.grpc.ServerBuilder;
 
 public class ServerMain {
 
+    private static final boolean DEBUG_FLAG = (System.getProperty("debug") != null);
+
+    // Enables debug messages when using -Ddebug flag
+    private static void debug(String debugMessage) {
+		if (DEBUG_FLAG)
+			System.err.println(debugMessage);
+	}
+
     public static void main(String[] args) throws IOException, InterruptedException {
 
         System.out.println(ServerMain.class.getSimpleName());
 
         // receive and print arguments
-        System.out.printf("Received %d arguments%n", args.length);
-        for (int i = 0; i < args.length; i++) {
-            System.out.printf("arg[%d] = %s%n", i, args[i]);
-        }
+		debug(String.format("Received %d arguments", args.length));
+		for (int i = 0; i < args.length; i++) {
+			debug(String.format("arg[%d] = %s", i, args[i]));
+		}
 
         // check arguments
         if (args.length < 1) {
@@ -33,10 +41,10 @@ public class ServerMain {
 
         // Create a new server on port "port"
         Server server = ServerBuilder.forPort(port).addService(impl).build();
+        debug("Built server");
 
-        server.start();
-        
-        System.out.println("Server started");
+        server.start(); 
+        debug("Started server");
 
         server.awaitTermination();
 

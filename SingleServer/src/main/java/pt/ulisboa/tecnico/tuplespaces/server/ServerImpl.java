@@ -23,6 +23,7 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     public void put(PutRequest request, StreamObserver<PutResponse> responseObserver){
         
         String newTuple = request.getNewTuple();
+        serverState.debug("New tuple from PutRequest:" + newTuple);
 
         // Call the put method from serverState
         serverState.put(newTuple);
@@ -33,9 +34,11 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         
         // Send the response
         responseObserver.onNext(response);
+        serverState.debug("Sending the put response to the client");
 
         // Notify the client that the put operation is complete
         responseObserver.onCompleted();
+        serverState.debug("Put operation complete");
 
     }
 
@@ -43,43 +46,50 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     public void read(ReadRequest request, StreamObserver<ReadResponse> responseObserver){
 
         String searchPattern = request.getSearchPattern();
+        serverState.debug("Search pattern from ReadRequest:" + searchPattern);
 
         String result = serverState.read(searchPattern);
 
         ReadResponse response = ReadResponse.newBuilder().setResult(result).build();
 
         responseObserver.onNext(response);
+        serverState.debug("Sending the read response to the client");
 
         responseObserver.onCompleted();
-
+        serverState.debug("Read operation complete");
     }
 
     @Override
     public void take(TakeRequest request, StreamObserver<TakeResponse> responseObserver){
 
         String searchPattern = request.getSearchPattern();
+        serverState.debug("Search pattern from TakeRequest:" + searchPattern);
 
         String result = serverState.take(searchPattern);
 
         TakeResponse response = TakeResponse.newBuilder().setResult(result).build();
 
         responseObserver.onNext(response);
+        serverState.debug("Sending the take response to the client");
 
         responseObserver.onCompleted();
+        serverState.debug("Take operation complete");
     }
 
     @Override
     public void getTupleSpacesState(getTupleSpacesStateRequest request, StreamObserver<getTupleSpacesStateResponse> responseObserver){
 
+        serverState.debug("Getting the tuple list in the server");
         List<String> result = serverState.getTupleSpacesState();
 
         // addAllTuple adds all the elements of the result list to response        
         getTupleSpacesStateResponse response = getTupleSpacesStateResponse.newBuilder().addAllTuple(result).build();
 
         responseObserver.onNext(response);
+        serverState.debug("Sending the state response to the client");
 
         responseObserver.onCompleted();
-
+        serverState.debug("TupleSpaces state operation complete");
     }
 
 }
