@@ -76,7 +76,9 @@ public class CommandProcessor {
         String tuple = split[1];
 
         // put the tuple
-        System.out.println("TODO: implement put command");
+        System.out.println("OK");
+        clientService.debug("New tuple from PutRequest:" + tuple);
+        this.clientService.put(tuple);
 
     }
 
@@ -91,7 +93,9 @@ public class CommandProcessor {
         String tuple = split[1];
 
         // read the tuple
-        System.out.println("TODO: implement read command");
+        System.out.println("OK");
+        clientService.debug("New tuple from ReadRequest:" + tuple);
+        this.clientService.read(tuple);
     }
 
 
@@ -106,13 +110,16 @@ public class CommandProcessor {
         String tuple = split[1];
 
         // take the tuple
-        System.out.println("TODO: implement take command");
+        System.out.println("OK");
+        clientService.debug("New tuple from TakeRequest:" + tuple);
+        this.clientService.take(tuple);
     }
 
     private void getTupleSpacesState(){
 
         // get the tuple spaces state
-        System.out.println("TODO: implement getTupleSpacesState command");
+        System.out.println("OK");
+        this.clientService.getTupleSpacesState();
 
     }
 
