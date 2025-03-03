@@ -8,29 +8,27 @@ import TupleSpaces_pb2_grpc as tuplespaces_pb2_grpc
 
 class ClientService:
     def __init__(self, host_port: str, client_id: int):
-        pass
-        # TODO: Create channel/stub for each server
-        self.client_id = client_id
-        with grpc.insecure_channel(host_port) as channel:
-            stub = tuplespaces_pb2_grpc.TupleSpacesStub(channel)
+  
+        self.channel = grpc.insecure_channel(host_port)
+        self.stub = tuplespaces_pb2_grpc.TupleSpacesStub(self.channel)
 
-    # TODO: Implement individual methods for each remote operation of the TupleSpaces service
+
     def read(self, tuple: str):
-        request = tuplespaces_pb2.ReadRequest(tuple=tuple)
-        response = self.stub.read(request)
-        return response
+   
+        response = self.stub.read(tuplespaces_pb2.ReadRequest(searchPattern=tuple))
+        return response.result
 
     def put(self, tuple: str):
-        request = tuplespaces_pb2.PutRequest(tuple=tuple)
-        response = self.stub.put(request)
+        response = self.stub.put(tuplespaces_pb2.PutRequest(newTuple=tuple))
         return response
 
     def take(self, tuple: str):
-        request = tuplespaces_pb2.TakeRequest(tuple=tuple)
-        response = self.stub.take(request)
-        return response
+        response = self.stub.take(tuplespaces_pb2.TakeRequest(searchPattern=tuple))
+        return response.result
 
     def getTupleSpacesState(self):
-        request = tuplespaces_pb2.getTupleSpacesState()
-        response = self.stub.getTupleSpacesState(request)
-        return response
+        response = self.stub.getTupleSpacesState(tuplespaces_pb2.getTupleSpacesStateRequest())
+        return response.tuple
+    
+    def close(self):
+        pass

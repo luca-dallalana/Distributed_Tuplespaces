@@ -45,7 +45,7 @@ class CommandProcessor:
         # get the tuple
         tuple_data = split[1]
         print("OK")
-        print(self.client_service.put(tuple_data))
+        self.client_service.put(tuple_data)
 
 
     def read(self, split: List[str]):
@@ -54,7 +54,7 @@ class CommandProcessor:
             self.print_usage()
             return
 
-        # get the tuple
+        # get the tuples
         tuple_data = split[1]
         print("OK")
         print(self.client_service.read(tuple_data))
