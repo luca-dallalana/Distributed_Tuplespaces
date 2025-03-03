@@ -16,17 +16,17 @@ class ClientService:
 
     # TODO: Implement individual methods for each remote operation of the TupleSpaces service
     def read(self, tuple: str):
-        request = tuplespaces_pb2.ReadRequest(tuple=tuple)
+        request = tuplespaces_pb2.ReadRequest(tuple)
         response = self.stub.read(request)
         return response
 
     def put(self, tuple: str):
-        request = tuplespaces_pb2.PutRequest()
+        request = tuplespaces_pb2.PutRequest(tuple)
         response = self.stub.put(request)
-        print("tuple was inserted")
+        return response
 
     def take(self, tuple: str):
-        request = tuplespaces_pb2.TakeRequest(tuple=tuple)
+        request = tuplespaces_pb2.TakeRequest(tuple)
         response = self.stub.take(request)
         return response
 

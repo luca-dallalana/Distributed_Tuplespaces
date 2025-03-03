@@ -44,8 +44,8 @@ class CommandProcessor:
 
         # get the tuple
         tuple_data = split[1]
-        print("TODO: implement put command")
-
+        print("OK")
+        print(client_service.put(tuple_data))
 
 
     def read(self, split: List[str]):
@@ -56,7 +56,8 @@ class CommandProcessor:
 
         # get the tuple
         tuple_data = split[1]
-        print("TODO: implement read command")
+        print("OK")
+        print(client_service.read(tuple_data))
 
     def take(self, split: List[str]):
         # check if the input is valid
@@ -66,10 +67,12 @@ class CommandProcessor:
 
         # get the tuple
         tuple_data = split[1]
-        print("TODO: implement take command")
+        print("OK")
+        print(client_service.take(tuple_data))
 
     def get_tuple_spaces_state(self):
-        print("TODO: implement getTupleSpacesState command")
+        print("OK")
+        print(client_service.getTupleSpacesState())
 
     def print_usage(self):
         print("Usage:\n"
