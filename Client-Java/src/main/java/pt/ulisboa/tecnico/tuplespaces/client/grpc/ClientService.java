@@ -1,5 +1,6 @@
 package pt.ulisboa.tecnico.tuplespaces.client.grpc;
 
+import java.util.List;
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.*;
@@ -45,10 +46,10 @@ public class ClientService {
         debug("Removing" + tuple);
         return response.getResult();
     }
-    public String getTupleSpacesState(){
+    public List<String> getTupleSpacesState(){
         getTupleSpacesStateRequest request = getTupleSpacesStateRequest.newBuilder().build();
         getTupleSpacesStateResponse response = stub.getTupleSpacesState(request);
-        return response.getTuple(clientID);
+        return response.getTupleList();
     }
     public void close(){
         channel.shutdown();
