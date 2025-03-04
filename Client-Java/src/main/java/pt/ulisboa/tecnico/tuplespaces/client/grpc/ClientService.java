@@ -45,10 +45,10 @@ public class ClientService {
         debug("Removing" + tuple);
         return response.getResult();
     }
-    public void getTupleSpacesState(){
+    public String getTupleSpacesState(){
         getTupleSpacesStateRequest request = getTupleSpacesStateRequest.newBuilder().build();
         getTupleSpacesStateResponse response = stub.getTupleSpacesState(request);
-        System.out.println("Tuple Spaces State: " + response.getTupleList());
+        return response.getTuple(clientID);
     }
     public void close(){
         channel.shutdown();
