@@ -31,4 +31,4 @@ class ClientService:
         return response.tuple
     
     def close(self):
-        pass
+        self.channel.close()
