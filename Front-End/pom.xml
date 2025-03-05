@@ -4,39 +4,26 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>pt.tecnico.sdis.2025.T13</groupId>
-	<artifactId>FrontEnd</artifactId>
+	<artifactId>Front-End</artifactId>
 	<version>1.0.0-SNAPSHOT</version>
 	<packaging>jar</packaging>
 	<name>${project.artifactId}</name>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
 		<version.java>17</version.java>
-		<version.grpc>1.48.0</version.grpc>
+
+		<version.maven-compiler-plugin>3.8.1</version.maven-compiler-plugin>
+		<version.exec-maven-plugin>3.0.0</version.exec-maven-plugin>
+		
+		<mainclass>pt.ulisboa.tecnico.tuplespaces.frontend.FrontEndMain</mainclass>
+		<frontend.hostport>2001</frontend.hostport>
 	</properties>
 
 	<dependencies>
-		<!-- gRPC and Protobuf dependencies -->
-		<dependency>
-			<groupId>io.grpc</groupId>
-			<artifactId>grpc-netty-shaded</artifactId>
-			<scope>runtime</scope>
-		</dependency>
-		<dependency>
-			<groupId>io.grpc</groupId>
-			<artifactId>grpc-protobuf</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>io.grpc</groupId>
-			<artifactId>grpc-stub</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>javax.annotation</groupId>
-			<artifactId>javax.annotation-api</artifactId>
-			<version>1.3.2</version>
-		</dependency>
-
-		<!-- Dependency on Contract module -->
+		<!-- contract brings gRPC dependencies with it -->
 		<dependency>
 			<groupId>pt.tecnico.sdis.2025.T13</groupId>
 			<artifactId>Contract</artifactId>
@@ -46,26 +33,38 @@
 
 	<build>
 		<plugins>
-			<!-- Maven Compiler Plugin -->
+			<!-- Plug-in used to compile the sources of your project. Java 9 requires 
+				at least version 3.7.0 to properly handle modules. -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.8.1</version>
+				<version>${version.maven-compiler-plugin}</version>
 				<configuration>
 					<source>${version.java}</source>
 					<target>${version.java}</target>
 				</configuration>
 			</plugin>
-
-			<!-- Maven Exec Plugin for Running FrontEnd -->
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
 				<artifactId>exec-maven-plugin</artifactId>
-				<version>3.0.0</version>
+				<version>${version.exec-maven-plugin}</version>
+				<executions>
+					<execution>
+						<goals>
+							<goal>java</goal>
+						</goals>
+					</execution>
+				</executions>
 				<configuration>
-					<mainClass>pt.ulisboa.tecnico.tuplespaces.frontend.FrontEnd</mainClass>
+					<mainClass>${mainclass}</mainClass>
+					<arguments>
+						<argument>${frontend.hostport}</argument>
+						<argument>${server.port}</argument>
+					</arguments>
 				</configuration>
 			</plugin>
 		</plugins>
 	</build>
 </project>
+
+
