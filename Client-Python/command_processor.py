@@ -45,6 +45,7 @@ class CommandProcessor:
         # get the tuple
         tuple_data = split[1]
         print("OK")
+        self.client_service.debug(f"New tuple from PutRequest: {tuple_data}")
         self.client_service.put(tuple_data)
 
 
@@ -57,6 +58,7 @@ class CommandProcessor:
         # get the tuples
         tuple_data = split[1]
         print("OK")
+        self.client_service.debug(f"New tuple from ReadRequest: {tuple_data}")
         print(self.client_service.read(tuple_data))
 
     def take(self, split: List[str]):
@@ -68,6 +70,7 @@ class CommandProcessor:
         # get the tuple
         tuple_data = split[1]
         print("OK")
+        self.client_service.debug(f"New tuple from TakeRequest: {tuple_data}")
         print(self.client_service.take(tuple_data))
 
     def get_tuple_spaces_state(self):

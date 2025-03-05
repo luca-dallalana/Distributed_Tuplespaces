@@ -1,9 +1,17 @@
 import sys
+import os
 from typing import List
 from client_service import ClientService
 from command_processor import CommandProcessor
 
 class ClientMain:
+
+    DEBUG_FLAG = os.getenv("DEBUG") is not None
+
+    def debug(self, debug_message):
+        if self.DEBUG_FLAG:
+            print(debug_message, file=sys.stderr)
+
     @staticmethod
     def main(args: List[str]):
         print("Python Client")
