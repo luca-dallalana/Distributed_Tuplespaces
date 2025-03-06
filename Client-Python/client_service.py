@@ -11,7 +11,8 @@ class ClientService:
 
 
     def __init__(self, host_port: str, client_id: int):
-  
+        
+        self.client_id = client_id
         self.channel = grpc.insecure_channel(host_port)
         self.stub = tuplespaces_pb2_grpc.TupleSpacesStub(self.channel)
         self.logger = logging.getLogger(__name__)

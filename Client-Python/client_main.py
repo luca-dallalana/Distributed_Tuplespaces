@@ -18,14 +18,13 @@ class ClientMain:
 
         # Set up logging based on debug flag
         logging.basicConfig(
-            level=logging.DEBUG,
+            level=logging.DEBUG if debug_mode else logging.INFO,
             format='%(message)s'
         )
         logger = logging.getLogger(__name__)
 
         # receive and print arguments
-        logger.debug("Received {len(args)} arguments")
-        print(f"Received {len(args)} arguments")
+        logger.debug(f"Received {len(args)} arguments")
         for i, arg in enumerate(args):
             logger.debug(f"arg[{i}] = {arg}")
 
