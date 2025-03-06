@@ -38,8 +38,26 @@ public class ServerState {
     return null;
   }
 
-  public String read(String pattern) {
-    return getMatchingTuple(pattern);
+  public synchronized String read(String pattern) {
+
+    String matchingTuple = getMatchingTuple(pattern);
+
+    while(matchingTuple == null){
+
+      try {
+        // The client waits until there is a matching tuple
+        debug("Waiting for matching tuple");
+        wait();
+
+      } catch (InterruptedException e) {
+        throw new RuntimeException(e);
+      }
+
+      matchingTuple = getMatchingTuple(pattern);
+    }
+
+    debug(String.format("Found matching tuple:" + matchingTuple));
+    return matchingTuple;
   }
 
   public synchronized String take(String pattern) {
