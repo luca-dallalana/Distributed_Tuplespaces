@@ -18,7 +18,7 @@ public class ClientMain {
         // receive and print arguments
         debug(String.format("Received %d arguments", args.length));
         for (int i = 0; i < args.length; i++) {
-            System.out.printf("arg[%d] = %s%n", i, args[i]);
+            debug(String.format("arg[%d] = %s%n", i, args[i]));
         }
 
         // check arguments

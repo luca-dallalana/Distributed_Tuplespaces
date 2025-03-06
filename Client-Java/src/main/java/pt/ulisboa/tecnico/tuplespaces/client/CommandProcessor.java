@@ -62,6 +62,7 @@ public class CommandProcessor {
              }
         }
         scanner.close();
+        this.clientService.close();
     }
 
     private void put(String[] split){
