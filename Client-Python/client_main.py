@@ -3,23 +3,31 @@ import os
 from typing import List
 from client_service import ClientService
 from command_processor import CommandProcessor
+import logging
 
 class ClientMain:
 
-    DEBUG_FLAG = os.getenv("DEBUG") is not None
-
-    def debug(self, debug_message):
-        if self.DEBUG_FLAG:
-            print(debug_message, file=sys.stderr)
 
     @staticmethod
     def main(args: List[str]):
         print("Python Client")
 
+        debug_mode = "--debug" in args
+        if debug_mode:
+            args.remove("--debug")  # Remove it to avoid interfering with argument positions
+
+        # Set up logging based on debug flag
+        logging.basicConfig(
+            level=logging.DEBUG,
+            format='%(message)s'
+        )
+        logger = logging.getLogger(__name__)
+
         # receive and print arguments
+        logger.debug("Received {len(args)} arguments")
         print(f"Received {len(args)} arguments")
         for i, arg in enumerate(args):
-            print(f"arg[{i}] = {arg}")
+            logger.debug(f"arg[{i}] = {arg}")
 
         # check arguments
         if len(args) < 2:

@@ -1,4 +1,5 @@
 from typing import List
+import logging
 
 class CommandProcessor:
     SPACE = " "
@@ -12,6 +13,7 @@ class CommandProcessor:
 
     def __init__(self, client_service):
         self.client_service = client_service
+        self.logger = logging.getLogger(__name__)
 
     def parse_input(self):
         exit_flag = False
@@ -45,7 +47,7 @@ class CommandProcessor:
         # get the tuple
         tuple_data = split[1]
         print("OK")
-        self.client_service.debug(f"New tuple from PutRequest: {tuple_data}")
+        self.logger.debug(f"New tuple from PutRequest: {tuple_data}")
         self.client_service.put(tuple_data)
 
 
@@ -58,7 +60,7 @@ class CommandProcessor:
         # get the tuples
         tuple_data = split[1]
         print("OK")
-        self.client_service.debug(f"New tuple from ReadRequest: {tuple_data}")
+        self.logger.debug(f"New tuple from ReadRequest: {tuple_data}")
         print(self.client_service.read(tuple_data))
 
     def take(self, split: List[str]):
@@ -70,10 +72,11 @@ class CommandProcessor:
         # get the tuple
         tuple_data = split[1]
         print("OK")
-        self.client_service.debug(f"New tuple from TakeRequest: {tuple_data}")
+        self.logger.debug(f"New tuple from TakeRequest: {tuple_data}")
         print(self.client_service.take(tuple_data))
 
     def get_tuple_spaces_state(self):
+        self.logger.debug("Fetching Tuple Space State")
         print("OK")
         print(self.client_service.getTupleSpacesState())
 
