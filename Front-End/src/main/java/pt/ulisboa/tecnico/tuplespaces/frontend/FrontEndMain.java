@@ -7,14 +7,23 @@ import io.grpc.Server;
 import io.grpc.ServerBuilder;
 
 public class FrontEndMain {
+
+    private static final boolean DEBUG_FLAG = (System.getProperty("debug") != null);
+
+    // Enables debug messages when using -Ddebug flag
+    private static void debug(String debugMessage) {
+		if (DEBUG_FLAG)
+			System.err.println(debugMessage);
+	}
+
     public static void main(String[] args) throws IOException, InterruptedException{
 
         System.out.println(FrontEndMain.class.getSimpleName());
 
         // receive and print arguments
-        System.out.printf("Received %d arguments%n", args.length);
+        debug(String.format("Received %d arguments%n", args.length));
         for (int i = 0; i < args.length; i++) {
-            System.out.printf("arg[%d] = %s%n", i, args[i]);
+            debug(String.format("arg[%d] = %s%n", i, args[i]));
         }
 
         // check arguments
@@ -29,8 +38,10 @@ public class FrontEndMain {
 
         final BindableService impl = new FrontEndImpl(host);
         Server server = ServerBuilder.forPort(port).addService(impl).build();
+        debug("Built FrontEnd");
 
         server.start();
+        debug("Started FrontEnd");
         server.awaitTermination();
 
     }
