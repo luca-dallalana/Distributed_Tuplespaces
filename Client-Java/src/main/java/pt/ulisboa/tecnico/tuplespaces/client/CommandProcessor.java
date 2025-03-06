@@ -91,11 +91,13 @@ public class CommandProcessor {
         
         // get the tuple
         String tuple = split[1];
-
-        // read the tuple
-        System.out.println("OK");
-        clientService.debug("New tuple from ReadRequest:" + tuple);
-        System.out.println(this.clientService.read(tuple));
+        String readTuple = this.clientService.read(tuple);
+        if (readTuple != null) { // read the tuple
+            System.out.println("OK");
+            clientService.debug("New tuple from ReadRequest:" + tuple);
+            System.out.println(readTuple);
+        }
+        
     }
 
 
@@ -108,11 +110,13 @@ public class CommandProcessor {
         
         // get the tuple
         String tuple = split[1];
-
+        String takenTuple = this.clientService.take(tuple);
         // take the tuple
-        System.out.println("OK");
-        clientService.debug("New tuple from TakeRequest:" + tuple);
-        System.out.println(this.clientService.take(tuple));
+        if (takenTuple != null){
+            System.out.println("OK");
+            clientService.debug("New tuple from TakeRequest:" + tuple);
+            System.out.println(takenTuple);
+        }
     }
 
     private void getTupleSpacesState(){
