@@ -20,10 +20,12 @@ public class ServerState {
 
   }
 
-  public void put(String tuple) {
+  public synchronized  void put(String tuple) {
 
     debug("Putting tuple:" + tuple);
     tuples.add(tuple);
+    debug("Notifying all clients of a new inserted tuple:" + tuple);
+    notifyAll();
   }
 
   private String getMatchingTuple(String pattern) {
