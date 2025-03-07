@@ -35,6 +35,7 @@ class ClientService:
 
     def getTupleSpacesState(self):
         response = self.stub.getTupleSpacesState(tuplespaces_pb2.getTupleSpacesStateRequest())
+        self.logger.debug(f"Getting current TupleState")
         return response.tuple
     
     def close(self):

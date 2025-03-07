@@ -62,6 +62,7 @@ public class CommandProcessor {
              }
         }
         scanner.close();
+        // Calls the clientService method to close the created channel
         this.clientService.close();
     }
 

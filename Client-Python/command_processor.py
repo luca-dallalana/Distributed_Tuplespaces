@@ -59,9 +59,11 @@ class CommandProcessor:
 
         # get the tuples
         tuple_data = split[1]
-        print("OK")
-        self.logger.debug(f"New tuple from ReadRequest: {tuple_data}")
-        print(self.client_service.read(tuple_data))
+        readTuple = self.client_service.read(tuple_data)
+        if(readTuple != None):
+            print("OK")
+            self.logger.debug(f"New tuple from ReadRequest: {tuple_data}")
+            print(readTuple)
 
     def take(self, split: List[str]):
         # check if the input is valid
@@ -71,9 +73,11 @@ class CommandProcessor:
 
         # get the tuple
         tuple_data = split[1]
-        print("OK")
-        self.logger.debug(f"New tuple from TakeRequest: {tuple_data}")
-        print(self.client_service.take(tuple_data))
+        takenTuple = self.client_service.take(tuple_data)
+        if(takenTuple != None):
+            print("OK")
+            self.logger.debug(f"New tuple from TakeRequest: {tuple_data}")
+            print(takenTuple)
 
     def get_tuple_spaces_state(self):
         self.logger.debug("Fetching Tuple Space State")

@@ -21,14 +21,14 @@ public class ClientService {
                 System.err.println(debugMessage);
     }
 
-
+    
     public ClientService(String host_port, int client_id) {
         this.clientID = client_id;
         this.channel = ManagedChannelBuilder.forTarget(host_port).usePlaintext().build();
+        debug("Created the Client Channel");
         this.stub = TupleSpacesGrpc.newBlockingStub(channel);
     
     }
-
     public String read(String tuple){
         ReadRequest request = ReadRequest.newBuilder().setSearchPattern(tuple).build();
         ReadResponse response = this.stub.read(request);
@@ -49,6 +49,7 @@ public class ClientService {
     public List<String> getTupleSpacesState(){
         getTupleSpacesStateRequest request = getTupleSpacesStateRequest.newBuilder().build();
         getTupleSpacesStateResponse response = stub.getTupleSpacesState(request);
+        debug("Getting current TupleState");
         return response.getTupleList();
     }
     public void close(){

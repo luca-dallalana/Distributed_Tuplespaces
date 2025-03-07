@@ -37,12 +37,12 @@ public class FrontEndMain {
         final String host = args[1];
 
         final BindableService impl = new FrontEndImpl(host);
-        Server server = ServerBuilder.forPort(port).addService(impl).build();
+        Server frontend = ServerBuilder.forPort(port).addService(impl).build();
         debug("Built FrontEnd");
 
-        server.start();
+        frontend.start();
         debug("Started FrontEnd");
-        server.awaitTermination();
+        frontend.awaitTermination();
 
     }
 
