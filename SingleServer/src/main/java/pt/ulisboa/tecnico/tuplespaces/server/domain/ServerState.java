@@ -20,12 +20,15 @@ public class ServerState {
 
   }
 
-  public synchronized  void put(String tuple) {
+  public void put(String tuple) {
 
     debug("Putting tuple:" + tuple);
     tuples.add(tuple);
     debug("Notifying all clients of a new inserted tuple:" + tuple);
-    notifyAll();
+
+    synchronized (this) {
+      notifyAll();
+    }
   }
 
   private String getMatchingTuple(String pattern) {
@@ -39,52 +42,61 @@ public class ServerState {
   }
 
   public synchronized String read(String pattern) {
+    String matchingTuple;
 
-    String matchingTuple = getMatchingTuple(pattern);
-
-    while(matchingTuple == null){
-
-      try {
-        // The client waits until there is a matching tuple
-        debug("Waiting for matching tuple");
-        wait();
-
-      } catch (InterruptedException e) {
-        throw new RuntimeException(e);
-      }
-
+    synchronized (this) {
       matchingTuple = getMatchingTuple(pattern);
+
+      while(matchingTuple == null){
+
+        try {
+          // The client waits until there is a matching tuple
+          debug("Waiting for matching tuple");
+          wait();
+
+        } catch (InterruptedException e) {
+          throw new RuntimeException(e);
+        }
+
+        matchingTuple = getMatchingTuple(pattern);
+      }
     }
 
     debug(String.format("Found matching tuple:" + matchingTuple));
     return matchingTuple;
   }
 
-  public synchronized String take(String pattern) {
+  public  String take(String pattern) {
+    String matchingTuple;
+    
+    synchronized (this) {
+        
+      matchingTuple = getMatchingTuple(pattern);
 
-    String matchingTuple = getMatchingTuple(pattern);
+      while(matchingTuple == null){
 
-    while(matchingTuple == null){
+        try {
+          // The client waits until there is a matching tuple
+          debug("Waiting for matching tuple");
+          wait();
 
-      try {
-        // The client waits until there is a matching tuple
-        debug("Waiting for matching tuple");
-        wait();
+        } catch (InterruptedException e) {
+          throw new RuntimeException(e);
+        }
 
-      } catch (InterruptedException e) {
-        throw new RuntimeException(e);
+        matchingTuple = getMatchingTuple(pattern);
       }
 
-      matchingTuple = getMatchingTuple(pattern);
+      tuples.remove(matchingTuple);
     }
 
-    tuples.remove(matchingTuple);
     debug(String.format("Removed %s from tuples list", matchingTuple));
     return matchingTuple;
   }
 
   public List<String> getTupleSpacesState() {
-    
-    return new ArrayList<>(this.tuples);
+    synchronized (this) { 
+      return new ArrayList<>(this.tuples);
+    }
   }
 }
