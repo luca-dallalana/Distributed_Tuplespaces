@@ -5,6 +5,8 @@ import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.*;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesGrpc;
+import io.grpc.Metadata;
+import io.grpc.stub.MetadataUtils;
 
 
 public class ClientService {
@@ -14,6 +16,9 @@ public class ClientService {
     TupleSpacesGrpc.TupleSpacesBlockingStub stub;
 
     private static final boolean DEBUG_FLAG = (System.getProperty("debug") != null);
+    static final Metadata.Key<String> DELAY_KEY =
+    Metadata.Key.of("delay_key", Metadata.ASCII_STRING_MARSHALLER);
+
 
     // Enables debug messages when using -Ddebug flag
     public void debug(String debugMessage) {
@@ -27,6 +32,13 @@ public class ClientService {
         this.channel = ManagedChannelBuilder.forTarget(host_port).usePlaintext().build();
         debug("Created the Client Channel");
         this.stub = TupleSpacesGrpc.newBlockingStub(channel);
+
+        Metadata metadata = new Metadata();
+        metadata.put(DELAY_KEY, "substituir pelo tempo de atraso");
+
+        TupleSpacesGrpc.TupleSpacesBlockingStub stubWithHeader = 
+        this.stub.withInterceptors(MetadataUtils.newAttachHeadersInterceptor((metadata)));
+
     
     }
     public String read(String tuple){
