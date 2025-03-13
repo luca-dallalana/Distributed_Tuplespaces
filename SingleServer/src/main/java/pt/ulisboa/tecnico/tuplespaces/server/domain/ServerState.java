@@ -33,18 +33,21 @@ public class ServerState {
 
   private String getMatchingTuple(String pattern) {
     for (String tuple : this.tuples) {
-      if (tuple.matches(pattern)) {
-        debug("Found matching tuple:" + tuple);
-        return tuple;
+      
+      synchronized (this) { 
+        if (tuple.matches(pattern)) {
+          debug("Found matching tuple:" + tuple);
+          return tuple;
+        }
       }
     }
     return null;
   }
 
-  public synchronized String read(String pattern) {
+  public String read(String pattern) {
     String matchingTuple;
 
-    synchronized (this) {
+
       matchingTuple = getMatchingTuple(pattern);
 
       while(matchingTuple == null){
@@ -52,14 +55,16 @@ public class ServerState {
         try {
           // The client waits until there is a matching tuple
           debug("Waiting for matching tuple");
-          wait();
+          synchronized (this) {   
+            wait();
+          }
 
         } catch (InterruptedException e) {
           throw new RuntimeException(e);
         }
 
         matchingTuple = getMatchingTuple(pattern);
-      }
+      
     }
 
     debug(String.format("Found matching tuple:" + matchingTuple));
@@ -68,8 +73,6 @@ public class ServerState {
 
   public  String take(String pattern) {
     String matchingTuple;
-    
-    synchronized (this) {
         
       matchingTuple = getMatchingTuple(pattern);
 
@@ -78,16 +81,19 @@ public class ServerState {
         try {
           // The client waits until there is a matching tuple
           debug("Waiting for matching tuple");
-          wait();
+          synchronized (this) { 
+            wait();
+          }
 
         } catch (InterruptedException e) {
           throw new RuntimeException(e);
         }
 
         matchingTuple = getMatchingTuple(pattern);
+      
+      synchronized (this) {  
+        tuples.remove(matchingTuple);
       }
-
-      tuples.remove(matchingTuple);
     }
 
     debug(String.format("Removed %s from tuples list", matchingTuple));
