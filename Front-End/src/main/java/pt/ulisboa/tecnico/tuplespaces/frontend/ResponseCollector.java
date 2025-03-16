@@ -42,7 +42,7 @@ public class ResponseCollector{
                 res = res.concat(s);
             }
             
+            return res;
         }
-        return res;
     }
 }
