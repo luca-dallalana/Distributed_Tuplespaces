@@ -86,7 +86,18 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
     @Override
     public void getTupleSpacesState(getTupleSpacesStateRequest request, StreamObserver<getTupleSpacesStateResponse> responseObserver){
-        
+        ResponseCollector collector = new ResponseCollector();
+        for(int i = 0; i < numServers; i++){
+            stubs[i].getTupleSpacesState(request, new GetTupleSpacesStateObserver(collector));
+        }
+
+        try {
+            collector.waitUntilReceived(3);
+        } catch (InterruptedException e) {
+            responseObserver.onError(e);
+        }
+        String response = collector.getResponses();
+        System.out.println("current state: " + response);
     }
 
     public void exit(){
