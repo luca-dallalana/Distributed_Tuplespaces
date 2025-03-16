@@ -1,6 +1,7 @@
 syntax = "proto3";
 package pt.ulisboa.tecnico.tuplespaces.centralized.contract;
 
+import "google/protobuf/empty.proto";
 
 message PutRequest {
   string newTuple = 1;
@@ -27,9 +28,19 @@ message getTupleSpacesStateResponse {
   repeated string tuple = 1;
 }
 
+message LockRequest {
+  int32 client_id = 1;
+}
+message LockResponse {
+  bool granted = 1;
+}
+
 service TupleSpaces {
   rpc put(PutRequest) returns (PutResponse);
   rpc read(ReadRequest) returns (ReadResponse);
   rpc take(TakeRequest) returns (TakeResponse);
   rpc getTupleSpacesState(getTupleSpacesStateRequest) returns (getTupleSpacesStateResponse);
+  // Operações auxiliares para exclusão mútua de Maekawa
+  rpc requestLock(LockRequest) returns (LockResponse);
+  rpc releaseLock(LockRequest) returns (google.protobuf.Empty);
 }

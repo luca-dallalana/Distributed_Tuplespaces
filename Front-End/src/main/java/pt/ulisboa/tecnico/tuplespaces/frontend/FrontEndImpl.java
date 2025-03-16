@@ -40,12 +40,43 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
     @Override
     public void put(PutRequest request, StreamObserver<PutResponse> responseObserver){
-        
+
+        ResponseCollector collector = new ResponseCollector();
+        for(int i = 0; i < numServers; i++){
+            stubs[i].put(request,new PutObserver(collector));
+        }
+
+        try {
+            collector.waitUntilReceived(3);
+        } catch (InterruptedException e) {
+            responseObserver.onError(e);
+        }
+
+        responseObserver.onNext(PutResponse.getDefaultInstance());
+        responseObserver.onCompleted();
     }
 
     @Override
     public void read(ReadRequest request, StreamObserver<ReadResponse> responseObserver){
+        ResponseCollector collector = new ResponseCollector();
+        for(int i = 0; i < numServers; i++){
+            stubs[i].read(request,new ReadObserver(collector));
+        }
+
+        try {
+            collector.waitUntilReceived(1);
+        } catch (InterruptedException e) {
+            responseObserver.onError(e);
+        }
+        String response = collector.getResponses();
+        System.out.println("response: " + response);
+        ReadResponse readResponse = ReadResponse.newBuilder().setResult(response).build();
         
+        responseObserver.onNext(readResponse);
+        System.out.println("Sending response to client: " + readResponse.getResult());
+        responseObserver.onCompleted();
+       
+
     }
 
     @Override
