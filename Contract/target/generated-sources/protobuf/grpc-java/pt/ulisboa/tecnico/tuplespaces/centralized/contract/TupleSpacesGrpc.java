@@ -139,6 +139,68 @@ public final class TupleSpacesGrpc {
     return getGetTupleSpacesStateMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest,
+      pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse> getRequestLockMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "requestLock",
+      requestType = pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest.class,
+      responseType = pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest,
+      pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse> getRequestLockMethod() {
+    io.grpc.MethodDescriptor<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest, pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse> getRequestLockMethod;
+    if ((getRequestLockMethod = TupleSpacesGrpc.getRequestLockMethod) == null) {
+      synchronized (TupleSpacesGrpc.class) {
+        if ((getRequestLockMethod = TupleSpacesGrpc.getRequestLockMethod) == null) {
+          TupleSpacesGrpc.getRequestLockMethod = getRequestLockMethod =
+              io.grpc.MethodDescriptor.<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest, pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "requestLock"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new TupleSpacesMethodDescriptorSupplier("requestLock"))
+              .build();
+        }
+      }
+    }
+    return getRequestLockMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest,
+      com.google.protobuf.Empty> getReleaseLockMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "releaseLock",
+      requestType = pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest.class,
+      responseType = com.google.protobuf.Empty.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest,
+      com.google.protobuf.Empty> getReleaseLockMethod() {
+    io.grpc.MethodDescriptor<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest, com.google.protobuf.Empty> getReleaseLockMethod;
+    if ((getReleaseLockMethod = TupleSpacesGrpc.getReleaseLockMethod) == null) {
+      synchronized (TupleSpacesGrpc.class) {
+        if ((getReleaseLockMethod = TupleSpacesGrpc.getReleaseLockMethod) == null) {
+          TupleSpacesGrpc.getReleaseLockMethod = getReleaseLockMethod =
+              io.grpc.MethodDescriptor.<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest, com.google.protobuf.Empty>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "releaseLock"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  com.google.protobuf.Empty.getDefaultInstance()))
+              .setSchemaDescriptor(new TupleSpacesMethodDescriptorSupplier("releaseLock"))
+              .build();
+        }
+      }
+    }
+    return getReleaseLockMethod;
+  }
+
   /**
    * Creates a new async stub that supports all call types for the service
    */
@@ -215,6 +277,23 @@ public final class TupleSpacesGrpc {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetTupleSpacesStateMethod(), responseObserver);
     }
 
+    /**
+     * <pre>
+     * Operações auxiliares para exclusão mútua de Maekawa
+     * </pre>
+     */
+    public void requestLock(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest request,
+        io.grpc.stub.StreamObserver<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getRequestLockMethod(), responseObserver);
+    }
+
+    /**
+     */
+    public void releaseLock(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getReleaseLockMethod(), responseObserver);
+    }
+
     @java.lang.Override public final io.grpc.ServerServiceDefinition bindService() {
       return io.grpc.ServerServiceDefinition.builder(getServiceDescriptor())
           .addMethod(
@@ -245,6 +324,20 @@ public final class TupleSpacesGrpc {
                 pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest,
                 pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateResponse>(
                   this, METHODID_GET_TUPLE_SPACES_STATE)))
+          .addMethod(
+            getRequestLockMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+              new MethodHandlers<
+                pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest,
+                pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse>(
+                  this, METHODID_REQUEST_LOCK)))
+          .addMethod(
+            getReleaseLockMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+              new MethodHandlers<
+                pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest,
+                com.google.protobuf.Empty>(
+                  this, METHODID_RELEASE_LOCK)))
           .build();
     }
   }
@@ -294,6 +387,25 @@ public final class TupleSpacesGrpc {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getGetTupleSpacesStateMethod(), getCallOptions()), request, responseObserver);
     }
+
+    /**
+     * <pre>
+     * Operações auxiliares para exclusão mútua de Maekawa
+     * </pre>
+     */
+    public void requestLock(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest request,
+        io.grpc.stub.StreamObserver<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getRequestLockMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     */
+    public void releaseLock(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getReleaseLockMethod(), getCallOptions()), request, responseObserver);
+    }
   }
 
   /**
@@ -336,6 +448,23 @@ public final class TupleSpacesGrpc {
     public pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateResponse getTupleSpacesState(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getGetTupleSpacesStateMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * Operações auxiliares para exclusão mútua de Maekawa
+     * </pre>
+     */
+    public pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse requestLock(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getRequestLockMethod(), getCallOptions(), request);
+    }
+
+    /**
+     */
+    public com.google.protobuf.Empty releaseLock(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getReleaseLockMethod(), getCallOptions(), request);
     }
   }
 
@@ -384,12 +513,33 @@ public final class TupleSpacesGrpc {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getGetTupleSpacesStateMethod(), getCallOptions()), request);
     }
+
+    /**
+     * <pre>
+     * Operações auxiliares para exclusão mútua de Maekawa
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse> requestLock(
+        pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getRequestLockMethod(), getCallOptions()), request);
+    }
+
+    /**
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.protobuf.Empty> releaseLock(
+        pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getReleaseLockMethod(), getCallOptions()), request);
+    }
   }
 
   private static final int METHODID_PUT = 0;
   private static final int METHODID_READ = 1;
   private static final int METHODID_TAKE = 2;
   private static final int METHODID_GET_TUPLE_SPACES_STATE = 3;
+  private static final int METHODID_REQUEST_LOCK = 4;
+  private static final int METHODID_RELEASE_LOCK = 5;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -423,6 +573,14 @@ public final class TupleSpacesGrpc {
         case METHODID_GET_TUPLE_SPACES_STATE:
           serviceImpl.getTupleSpacesState((pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest) request,
               (io.grpc.stub.StreamObserver<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateResponse>) responseObserver);
+          break;
+        case METHODID_REQUEST_LOCK:
+          serviceImpl.requestLock((pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest) request,
+              (io.grpc.stub.StreamObserver<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse>) responseObserver);
+          break;
+        case METHODID_RELEASE_LOCK:
+          serviceImpl.releaseLock((pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.protobuf.Empty>) responseObserver);
           break;
         default:
           throw new AssertionError();
@@ -489,6 +647,8 @@ public final class TupleSpacesGrpc {
               .addMethod(getReadMethod())
               .addMethod(getTakeMethod())
               .addMethod(getGetTupleSpacesStateMethod())
+              .addMethod(getRequestLockMethod())
+              .addMethod(getReleaseLockMethod())
               .build();
         }
       }

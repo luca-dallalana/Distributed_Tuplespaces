@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 public class ResponseCollector{
     ArrayList<String> collectedResponses;
+    private int totalResponses = 0;
 
     public ResponseCollector() {
         collectedResponses = new ArrayList<String>();
@@ -11,6 +12,14 @@ public class ResponseCollector{
 
     public void addResponse(String response){
         collectedResponses.add(response);
+        totalResponses++;
+        synchronized (this) {
+            notifyAll();
+        }
+    }
+
+    public void addEmptyResponse(){
+        totalResponses++;
         synchronized (this) {
             notifyAll();
         }
@@ -18,7 +27,7 @@ public class ResponseCollector{
 
     public void waitUntilReceived(int numResponses) throws InterruptedException{
 
-        while(collectedResponses.size() < numResponses){
+        while(totalResponses < numResponses){
             synchronized (this) {
                 wait();
             }
