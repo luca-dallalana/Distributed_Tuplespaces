@@ -40,7 +40,20 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
     @Override
     public void put(PutRequest request, StreamObserver<PutResponse> responseObserver){
-        
+
+        ResponseCollector collector = new ResponseCollector();
+        for(int i = 0; i < numServers; i++){
+            stubs[i].put(request,new PutObserver(collector));
+        }
+
+        try {
+            collector.waitUntilReceived(3);
+        } catch (InterruptedException e) {
+            responseObserver.onError(e);
+        }
+
+        responseObserver.onNext(PutResponse.newBuilder().build());
+        responseObserver.onCompleted();
     }
 
     @Override
