@@ -1,7 +1,7 @@
 package pt.ulisboa.tecnico.tuplespaces.frontend;
 
 import io.grpc.stub.StreamObserver;
-import pt.tecnico.grpc.TupleSpacesGrpc;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadResponse;
 
 public class ReadObserver implements StreamObserver<ReadResponse> {
 
