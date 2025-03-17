@@ -1,5 +1,8 @@
 package pt.ulisboa.tecnico.tuplespaces.frontend;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import io.grpc.stub.StreamObserver;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateResponse;
@@ -13,9 +16,14 @@ public class GetTupleSpacesStateObserver implements StreamObserver<getTupleSpace
     }
 
     @Override
-    public void onNext(getTupleSpacesStateResponse getResponse){
-        collector.addResponse(getResponse.getTupleList());
-        System.out.println("Current state: " + getResponse);
+    public void onNext(getTupleSpacesStateResponse getStateResponse){
+        String response = new String(); 
+        List<String> tuples = new ArrayList<>(getStateResponse.getTupleList());
+        for(String s: tuples){
+            response = response.concat(s);
+        }
+        collector.addResponse(response);
+        System.out.println("Current state: " + getStateResponse);
     }
 
     @Override

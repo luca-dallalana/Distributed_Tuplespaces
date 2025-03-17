@@ -32,6 +32,7 @@ public class ResponseCollector{
                 wait();
             }
         }
+        System.out.println("out:" + totalResponses);
     }
 
     public String getResponses(){
@@ -42,7 +43,7 @@ public class ResponseCollector{
                 res = res.concat(s);
             }
             
-            return res;
         }
+        return res;
     }
 }

@@ -1,5 +1,8 @@
 package pt.ulisboa.tecnico.tuplespaces.frontend;
 
+import java.util.Arrays;
+import java.util.List;
+
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
 import io.grpc.stub.StreamObserver;
@@ -51,7 +54,8 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         } catch (InterruptedException e) {
             responseObserver.onError(e);
         }
-
+        String response = collector.getResponses();
+        System.out.println("response: " + response);
         responseObserver.onNext(PutResponse.getDefaultInstance());
         responseObserver.onCompleted();
     }
@@ -98,6 +102,13 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         }
         String response = collector.getResponses();
         System.out.println("current state: " + response);
+
+        List<String> tuples = Arrays.asList(response.split(">")); 
+        getTupleSpacesStateResponse getStateResponse = getTupleSpacesStateResponse.newBuilder().addAllTuple(tuples).build();
+
+        responseObserver.onNext(getStateResponse);
+        System.out.println("Sending Current State to client: " + getStateResponse.getTupleList());
+        responseObserver.onCompleted();
     }
 
     public void exit(){
