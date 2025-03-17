@@ -102,7 +102,7 @@ public class ServerState {
 
   public List<String> getTupleSpacesState() {
     synchronized (this) { 
-      return new ArrayList<>(this.tuples);
+      return this.tuples;
     }
   }
 }

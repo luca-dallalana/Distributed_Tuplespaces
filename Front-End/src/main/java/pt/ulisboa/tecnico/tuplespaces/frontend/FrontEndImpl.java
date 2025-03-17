@@ -1,5 +1,6 @@
 package pt.ulisboa.tecnico.tuplespaces.frontend;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -29,12 +30,13 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 			System.err.println(debugMessage);
 	}
 
-    public FrontEndImpl(String host){
+    public FrontEndImpl(ArrayList<String> host, int port){
         channels = new ManagedChannel[numServers];
         stubs = new TupleSpacesGrpc.TupleSpacesStub[numServers];
 
         for (int i = 0; i < numServers; i++) {
-			channels[i] = ManagedChannelBuilder.forTarget(host).usePlaintext().build();
+            String target = host.get(i);
+			channels[i] = ManagedChannelBuilder.forTarget(target).usePlaintext().build();
             debug("Created channel:" + i);
 			stubs[i] = TupleSpacesGrpc.newStub(channels[i]);
             debug("Created stub:" + i);
@@ -107,7 +109,7 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         String response = collector.getResponses();
         System.out.println("current state: " + response);
 
-        List<String> tuples = Arrays.asList(response); 
+        List<String> tuples = Arrays.asList(response.split("(?=<)"));
         getTupleSpacesStateResponse getStateResponse = getTupleSpacesStateResponse.newBuilder().addAllTuple(tuples).build();
 
         responseObserver.onNext(getStateResponse);
