@@ -74,6 +74,9 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         }
         String response = collector.getResponses();
         System.out.println("response: " + response);
+        
+        int endIndex = response.indexOf(">") + 1;
+        response = response.substring(0, endIndex);
         ReadResponse readResponse = ReadResponse.newBuilder().setResult(response).build();
         
         responseObserver.onNext(readResponse);
@@ -91,6 +94,7 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     @Override
     public void getTupleSpacesState(getTupleSpacesStateRequest request, StreamObserver<getTupleSpacesStateResponse> responseObserver){
         ResponseCollector collector = new ResponseCollector();
+        System.out.println("request: " + request);
         for(int i = 0; i < numServers; i++){
             stubs[i].getTupleSpacesState(request, new GetTupleSpacesStateObserver(collector));
         }
@@ -103,11 +107,11 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         String response = collector.getResponses();
         System.out.println("current state: " + response);
 
-        List<String> tuples = Arrays.asList(response.split(">")); 
+        List<String> tuples = Arrays.asList(response); 
         getTupleSpacesStateResponse getStateResponse = getTupleSpacesStateResponse.newBuilder().addAllTuple(tuples).build();
 
         responseObserver.onNext(getStateResponse);
-        System.out.println("Sending Current State to client: " + getStateResponse.getTupleList());
+        //System.out.println("Sending Current State to client: " + getStateResponse.getTupleList());
         responseObserver.onCompleted();
     }
 
