@@ -5,6 +5,7 @@ import java.io.IOException;
 import io.grpc.BindableService;
 import io.grpc.Server;
 import io.grpc.ServerBuilder;
+import io.grpc.ServerInterceptors;
 
 public class FrontEndMain {
 
@@ -37,7 +38,7 @@ public class FrontEndMain {
         final String host = args[1];
 
         final BindableService impl = new FrontEndImpl(host);
-        Server frontend = ServerBuilder.forPort(port).addService(impl).build();
+        Server frontend = ServerBuilder.forPort(port).addService(ServerInterceptors.intercept(impl, new HeaderServerInterceptor())).build();
         debug("Built FrontEnd");
 
         frontend.start();
