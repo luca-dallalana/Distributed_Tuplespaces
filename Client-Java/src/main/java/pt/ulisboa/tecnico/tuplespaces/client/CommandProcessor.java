@@ -76,11 +76,13 @@ public class CommandProcessor {
         
         // get the tuple
         String tuple = split[1];
+        int delay = extractDelay(split);
+
 
         // put the tuple
         System.out.println("OK");
         clientService.debug("New tuple from PutRequest:" + tuple);
-        this.clientService.put(tuple);
+        this.clientService.put(tuple, delay);
 
     }
 
@@ -93,7 +95,9 @@ public class CommandProcessor {
         
         // get the tuple
         String tuple = split[1];
-        String readTuple = this.clientService.read(tuple);
+        int delay = extractDelay(split);
+
+        String readTuple = this.clientService.read(tuple, delay);
         if (readTuple != null) { // read the tuple
             System.out.println("OK");
             clientService.debug("New tuple from ReadRequest:" + tuple);
@@ -112,7 +116,9 @@ public class CommandProcessor {
         
         // get the tuple
         String tuple = split[1];
-        String takenTuple = this.clientService.take(tuple);
+        int delay = extractDelay(split);
+
+        String takenTuple = this.clientService.take(tuple, delay);
         // take the tuple
         if (takenTuple != null){
             System.out.println("OK");
@@ -175,5 +181,16 @@ public class CommandProcessor {
         else {
             return true;
         }
+    }
+
+    private int extractDelay(String[] split) {
+        if (split.length == 3) {
+            try {
+                return Integer.parseInt(split[2]);
+            } catch (NumberFormatException e) {
+                System.err.println("Invalid delay value.");
+            }
+        }
+        return 0;
     }
 }

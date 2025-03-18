@@ -32,29 +32,30 @@ public class ClientService {
         this.channel = ManagedChannelBuilder.forTarget(host_port).usePlaintext().build();
         debug("Created the Client Channel");
         this.stub = TupleSpacesGrpc.newBlockingStub(channel);
-
-        Metadata metadata = new Metadata();
-        metadata.put(DELAY_KEY, "substituir pelo tempo de atraso");
-
-        TupleSpacesGrpc.TupleSpacesBlockingStub stubWithHeader = 
-        this.stub.withInterceptors(MetadataUtils.newAttachHeadersInterceptor((metadata)));
-
-    
     }
-    public String read(String tuple){
+
+    private TupleSpacesGrpc.TupleSpacesBlockingStub getStubWithDelay(int delay) {
+        if (delay <= 0) {
+            return this.stub; // Use normal stub if no delay
+        }
+        Metadata metadata = new Metadata();
+        metadata.put(DELAY_KEY, String.valueOf(delay));
+        return this.stub.withInterceptors(MetadataUtils.newAttachHeadersInterceptor(metadata));
+    }
+    public String read(String tuple, int delaySeconds){
         ReadRequest request = ReadRequest.newBuilder().setSearchPattern(tuple).build();
-        ReadResponse response = this.stub.read(request);
+        ReadResponse response = getStubWithDelay(delaySeconds).read(request);
         debug("Searching" + tuple);
         return response.getResult();
     }
-    public void put(String tuple){
+    public void put(String tuple, int delaySeconds){
         PutRequest request = PutRequest.newBuilder().setNewTuple(tuple).build();
-        stub.put(request);
+        getStubWithDelay(delaySeconds).put(request);
         debug("Putting tuple:" + tuple);
     }
-    public String take(String tuple){
+    public String take(String tuple, int delaySeconds){
         TakeRequest request = TakeRequest.newBuilder().setSearchPattern(tuple).build();
-        TakeResponse response = stub.take(request);
+        TakeResponse response = getStubWithDelay(delaySeconds).take(request);
         debug("Removing" + tuple);
         return response.getResult();
     }
