@@ -23,7 +23,7 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     private final int numServers = 3;
 
     private static final boolean DEBUG_FLAG = (System.getProperty("debug") != null);
-
+    String headerValue;
     // Enables debug messages when using -Ddebug flag
     public void debug(String debugMessage) {
 		if (DEBUG_FLAG)
@@ -33,7 +33,6 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     public FrontEndImpl(ArrayList<String> host, int port){
         channels = new ManagedChannel[numServers];
         stubs = new TupleSpacesGrpc.TupleSpacesStub[numServers];
-
         for (int i = 0; i < numServers; i++) {
             String target = host.get(i);
 			channels[i] = ManagedChannelBuilder.forTarget(target).usePlaintext().build();
@@ -47,6 +46,7 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     public void put(PutRequest request, StreamObserver<PutResponse> responseObserver){
 
         ResponseCollector collector = new ResponseCollector();
+        headerValue = HeaderServerInterceptor.HEADER_VALUE_CONTEXT_KEY.get();
         for(int i = 0; i < numServers; i++){
             stubs[i].put(request,new PutObserver(collector));
         }
@@ -65,6 +65,7 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     @Override
     public void read(ReadRequest request, StreamObserver<ReadResponse> responseObserver){
         ResponseCollector collector = new ResponseCollector();
+        headerValue = HeaderServerInterceptor.HEADER_VALUE_CONTEXT_KEY.get();
         for(int i = 0; i < numServers; i++){
             stubs[i].read(request,new ReadObserver(collector));
         }
@@ -90,12 +91,14 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
     @Override
     public void take(TakeRequest request, StreamObserver<TakeResponse> responseObserver){
+        headerValue = HeaderServerInterceptor.HEADER_VALUE_CONTEXT_KEY.get();
         
     }
 
     @Override
     public void getTupleSpacesState(getTupleSpacesStateRequest request, StreamObserver<getTupleSpacesStateResponse> responseObserver){
         ResponseCollector collector = new ResponseCollector();
+        headerValue = HeaderServerInterceptor.HEADER_VALUE_CONTEXT_KEY.get();
         System.out.println("request: " + request);
         for(int i = 0; i < numServers; i++){
             stubs[i].getTupleSpacesState(request, new GetTupleSpacesStateObserver(collector));
