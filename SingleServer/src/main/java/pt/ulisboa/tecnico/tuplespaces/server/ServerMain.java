@@ -7,6 +7,7 @@ import java.io.IOException;
 import io.grpc.BindableService;
 import io.grpc.Server;
 import io.grpc.ServerBuilder;
+import io.grpc.ServerInterceptors;
 
 public class ServerMain {
 
@@ -40,7 +41,7 @@ public class ServerMain {
         final BindableService impl = new ServerImpl();
 
         // Create a new server on port "port"
-        Server server = ServerBuilder.forPort(port).addService(impl).build();
+        Server server = ServerBuilder.forPort(port).addService(ServerInterceptors.intercept(impl, new HeaderServerInterceptor())).build();
         debug("Built server");
 
         server.start(); 

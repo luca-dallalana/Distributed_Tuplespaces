@@ -6,6 +6,8 @@ import java.util.List;
 
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
+import io.grpc.Metadata;
+import io.grpc.stub.MetadataUtils;
 import io.grpc.stub.StreamObserver;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesGrpc;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutRequest;
@@ -23,7 +25,10 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     private final int numServers = 3;
 
     private static final boolean DEBUG_FLAG = (System.getProperty("debug") != null);
-    String headerValue;
+    int delayValue;
+    static final Metadata.Key<String> SERVER_DELAY_KEY =
+    Metadata.Key.of("server_delay_key", Metadata.ASCII_STRING_MARSHALLER);
+
     // Enables debug messages when using -Ddebug flag
     public void debug(String debugMessage) {
 		if (DEBUG_FLAG)
@@ -42,13 +47,27 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 		}
     }
 
+    private TupleSpacesGrpc.TupleSpacesStub[] getStubWithDelay(int delay) {
+        if (delay <= 0) {
+            return stubs; // Use normal stub if no delay
+        }
+        Metadata metadata = new Metadata();
+        metadata.put(SERVER_DELAY_KEY, String.valueOf(delay));
+        for (int i = 0; i < numServers; i++){
+            stubs[i].withInterceptors(MetadataUtils.newAttachHeadersInterceptor(metadata));
+        }
+        return stubs;
+    }
+
     @Override
     public void put(PutRequest request, StreamObserver<PutResponse> responseObserver){
 
         ResponseCollector collector = new ResponseCollector();
-        headerValue = HeaderServerInterceptor.HEADER_VALUE_CONTEXT_KEY.get();
+        delayValue = Integer.parseInt(HeaderFrontEndInterceptor.HEADER_VALUE_CONTEXT_KEY.get());
+        debug("Received delay: " + delayValue);
+
         for(int i = 0; i < numServers; i++){
-            stubs[i].put(request,new PutObserver(collector));
+            getStubWithDelay(delayValue)[i].put(request,new PutObserver(collector));
         }
 
         try {
@@ -65,9 +84,11 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     @Override
     public void read(ReadRequest request, StreamObserver<ReadResponse> responseObserver){
         ResponseCollector collector = new ResponseCollector();
-        headerValue = HeaderServerInterceptor.HEADER_VALUE_CONTEXT_KEY.get();
+        delayValue = Integer.parseInt(HeaderFrontEndInterceptor.HEADER_VALUE_CONTEXT_KEY.get());
+        debug("Received delay: " + delayValue);
+
         for(int i = 0; i < numServers; i++){
-            stubs[i].read(request,new ReadObserver(collector));
+            getStubWithDelay(delayValue)[i].read(request,new ReadObserver(collector));
         }
 
         try {
@@ -91,14 +112,15 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
     @Override
     public void take(TakeRequest request, StreamObserver<TakeResponse> responseObserver){
-        headerValue = HeaderServerInterceptor.HEADER_VALUE_CONTEXT_KEY.get();
+        delayValue = Integer.parseInt(HeaderFrontEndInterceptor.HEADER_VALUE_CONTEXT_KEY.get());
+        debug("Received delay: " + delayValue);
+
         
     }
 
     @Override
     public void getTupleSpacesState(getTupleSpacesStateRequest request, StreamObserver<getTupleSpacesStateResponse> responseObserver){
         ResponseCollector collector = new ResponseCollector();
-        headerValue = HeaderServerInterceptor.HEADER_VALUE_CONTEXT_KEY.get();
         System.out.println("request: " + request);
         for(int i = 0; i < numServers; i++){
             stubs[i].getTupleSpacesState(request, new GetTupleSpacesStateObserver(collector));

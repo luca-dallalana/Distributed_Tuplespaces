@@ -43,7 +43,7 @@ public class FrontEndMain {
         host.add(args[3]);
 
         final BindableService impl = new FrontEndImpl(host, port);
-        Server frontend = ServerBuilder.forPort(port).addService(ServerInterceptors.intercept(impl, new HeaderServerInterceptor())).build();
+        Server frontend = ServerBuilder.forPort(port).addService(ServerInterceptors.intercept(impl, new HeaderFrontEndInterceptor())).build();
         debug("Built FrontEnd");
 
         frontend.start();

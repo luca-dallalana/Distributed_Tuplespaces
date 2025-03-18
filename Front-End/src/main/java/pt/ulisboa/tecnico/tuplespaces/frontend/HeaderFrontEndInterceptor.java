@@ -7,7 +7,7 @@ import io.grpc.ServerInterceptor;
 import io.grpc.Context;
 import io.grpc.Contexts;
 
-public class HeaderServerInterceptor implements ServerInterceptor {
+public class HeaderFrontEndInterceptor implements ServerInterceptor {
 
   static final Metadata.Key<String> DELAY_KEY =
       Metadata.Key.of("delay_key", Metadata.ASCII_STRING_MARSHALLER);
