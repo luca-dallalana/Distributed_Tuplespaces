@@ -79,9 +79,9 @@ public class CommandProcessor {
         String delay = extractDelay(split);
 
         // put the tuple
+        this.clientService.put(tuple, delay);
         System.out.println("OK");
         clientService.debug("New tuple from PutRequest:" + tuple);
-        this.clientService.put(tuple, delay);
 
     }
 
