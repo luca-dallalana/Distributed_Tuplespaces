@@ -29,10 +29,6 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     String delayString;
     static final Metadata.Key<String> DELAY1_KEY =
     Metadata.Key.of("delay1_key", Metadata.ASCII_STRING_MARSHALLER);
-    static final Metadata.Key<String> DELAY2_KEY =
-    Metadata.Key.of("delay1_key", Metadata.ASCII_STRING_MARSHALLER);
-    static final Metadata.Key<String> DELAY3_KEY =
-    Metadata.Key.of("delay1_key", Metadata.ASCII_STRING_MARSHALLER);
 
     // Enables debug messages when using -Ddebug flag
     public void debug(String debugMessage) {
@@ -43,6 +39,7 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     public FrontEndImpl(ArrayList<String> host, int port){
         channels = new ManagedChannel[numServers];
         stubs = new TupleSpacesGrpc.TupleSpacesStub[numServers];
+        stubsWithHeader = new TupleSpacesGrpc.TupleSpacesStub[numServers];
         for (int i = 0; i < numServers; i++) {
             String target = host.get(i);
 			channels[i] = ManagedChannelBuilder.forTarget(target).usePlaintext().build();
@@ -52,26 +49,18 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 		}
     }
 
-    private TupleSpacesGrpc.TupleSpacesStub[] getStubWithDelay(String[] delayValues) {
-        if (delayValues.length == 0) {
-            return stubs; // Use normal stub if no delay
+    private TupleSpacesGrpc.TupleSpacesStub getStubWithDelay(String delayValue, int index) {
+        if (delayValue == "") {
+            return stubs[index]; // Use normal stub if no delay
         }
-        int delayValue1 = Integer.parseInt(delayValues[0]);
-        int delayValue2 = Integer.parseInt(delayValues[1]);
-        int delayValue3 = Integer.parseInt(delayValues[2]);
 
+        int delayValueNum = Integer.parseInt(delayValue);
         Metadata metadata1 = new Metadata();
-        metadata1.put(DELAY1_KEY, String.valueOf(delayValue1));
-        Metadata metadata2 = new Metadata();
-        metadata2.put(DELAY2_KEY, String.valueOf(delayValue2));
-        Metadata metadata3 = new Metadata();
-        metadata3.put(DELAY3_KEY, String.valueOf(delayValue3));
-        
-        stubsWithHeader[0] = stubs[0].withInterceptors(MetadataUtils.newAttachHeadersInterceptor(metadata1));
-        stubsWithHeader[1] = stubs[1].withInterceptors(MetadataUtils.newAttachHeadersInterceptor(metadata2));
-        stubsWithHeader[2] = stubs[2].withInterceptors(MetadataUtils.newAttachHeadersInterceptor(metadata3));
+        metadata1.put(DELAY1_KEY, String.valueOf(delayValueNum));
+                
+        stubsWithHeader[index] = stubs[index].withInterceptors(MetadataUtils.newAttachHeadersInterceptor(metadata1));
 
-        return stubsWithHeader;
+        return stubsWithHeader[index];
     }
 
     @Override
@@ -79,12 +68,19 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
         ResponseCollector collector = new ResponseCollector();
         delayString = HeaderFrontEndInterceptor.HEADER_VALUE_CONTEXT_KEY.get();
+        if (delayString == null) {
+            delayString = "";
+        }
         String[] splitDelay = delayString.split(" ");
+
         debug("Received delay: " + delayString);
         for(int i = 0; i < numServers; i++){
-            getStubWithDelay(splitDelay)[i].put(request,new PutObserver(collector)); // nao gosto dessa implementacao, chama de forma redundante a funcao aux
-        }
-
+            if (splitDelay.length == 3) {
+                getStubWithDelay(splitDelay[i], i).put(request,new PutObserver(collector)); // nao gosto dessa implementacao, chama de forma redundante a funcao aux
+            } else{
+                getStubWithDelay("", i).put(request,new PutObserver(collector));
+            }
+        } 
         try {
             collector.waitUntilReceived(3);
         } catch (InterruptedException e) {
@@ -100,12 +96,19 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     public void read(ReadRequest request, StreamObserver<ReadResponse> responseObserver){
         ResponseCollector collector = new ResponseCollector();
         delayString = HeaderFrontEndInterceptor.HEADER_VALUE_CONTEXT_KEY.get();
+        if (delayString == null) {
+            delayString = "";
+        }
         String[] splitDelay = delayString.split(" ");
         debug("Received delay: " + delayString);
         for(int i = 0; i < numServers; i++){
-            getStubWithDelay(splitDelay)[i].read(request,new ReadObserver(collector));
-        }
-
+            if (splitDelay.length == 3) {
+                getStubWithDelay(splitDelay[i], i).read(request,new ReadObserver(collector)); // nao gosto dessa implementacao, chama de forma redundante a funcao aux
+            } else{
+                getStubWithDelay("", i).read(request,new ReadObserver(collector));
+            }
+        } 
+        
         try {
             collector.waitUntilReceived(1);
         } catch (InterruptedException e) {
@@ -128,6 +131,9 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     @Override
     public void take(TakeRequest request, StreamObserver<TakeResponse> responseObserver){
         delayString = HeaderFrontEndInterceptor.HEADER_VALUE_CONTEXT_KEY.get();
+        if (delayString == null) {
+            delayString = "";
+        }
         String[] splitDelay = delayString.split(" ");
         debug("Received delay: " + delayString);
         debug("Received delay: " + delayString);

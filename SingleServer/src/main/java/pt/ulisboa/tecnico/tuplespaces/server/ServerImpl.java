@@ -21,13 +21,16 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
     @Override
     public void put(PutRequest request, StreamObserver<PutResponse> responseObserver){
-        int delayValue = Integer.parseInt(HeaderServerInterceptor.SERVER_HEADER_VALUE_CONTEXT_KEY.get());
-        if (delayValue > 0) {
-            try {
-                serverState.debug("Applying delay of " + delayValue + " ms");
-                Thread.sleep(delayValue*1000);
-            }catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
+        String delay = HeaderServerInterceptor.DELAY_CONTEXT_KEY.get();
+        if((delay != null)){
+            int delayValue = Integer.parseInt(delay);
+            if (delayValue > 0) {
+                try {
+                    serverState.debug("Applying delay of " + delayValue + " ms");
+                    Thread.sleep(delayValue*1000);
+                }catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
             }
         }
         String newTuple = request.getNewTuple();
@@ -52,13 +55,16 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
     @Override
     public void read(ReadRequest request, StreamObserver<ReadResponse> responseObserver){
-        int delayValue = Integer.parseInt(HeaderServerInterceptor.SERVER_HEADER_VALUE_CONTEXT_KEY.get());
-        if (delayValue > 0) {
-            try {
-                serverState.debug("Applying delay of " + delayValue + " ms");
-                Thread.sleep(delayValue*1000);
-            }catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
+        String delay = HeaderServerInterceptor.DELAY_CONTEXT_KEY.get();
+        if((delay != null)){
+            int delayValue = Integer.parseInt(delay);
+            if (delayValue > 0) {
+                try {
+                    serverState.debug("Applying delay of " + delayValue + " ms");
+                    Thread.sleep(delayValue*1000);
+                }catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
             }
         }
         String searchPattern = request.getSearchPattern();
@@ -77,13 +83,16 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
     @Override
     public void take(TakeRequest request, StreamObserver<TakeResponse> responseObserver){
-        int delayValue = Integer.parseInt(HeaderServerInterceptor.SERVER_HEADER_VALUE_CONTEXT_KEY.get());
-        if (delayValue > 0) {
-            try {
-                serverState.debug("Applying delay of " + delayValue + " ms");
-                Thread.sleep(delayValue*1000);
-            }catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
+        String delay = HeaderServerInterceptor.DELAY_CONTEXT_KEY.get();
+        if((delay != null)){
+            int delayValue = Integer.parseInt(delay);
+            if (delayValue > 0) {
+                try {
+                    serverState.debug("Applying delay of " + delayValue + " ms");
+                    Thread.sleep(delayValue*1000);
+                }catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
             }
         }
         String searchPattern = request.getSearchPattern();

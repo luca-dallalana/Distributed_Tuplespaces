@@ -78,7 +78,6 @@ public class CommandProcessor {
         String tuple = split[1];
         String delay = extractDelay(split);
 
-
         // put the tuple
         System.out.println("OK");
         clientService.debug("New tuple from PutRequest:" + tuple);
@@ -174,7 +173,7 @@ public class CommandProcessor {
             || 
             !input[1].endsWith(END_TUPLE)
             || 
-            input.length > 2
+            input.length > 5
             ) {
             return false;
         }
