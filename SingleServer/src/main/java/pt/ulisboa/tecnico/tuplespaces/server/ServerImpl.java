@@ -21,7 +21,15 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
     @Override
     public void put(PutRequest request, StreamObserver<PutResponse> responseObserver){
-        
+        int delayValue = Integer.parseInt(HeaderServerInterceptor.SERVER_HEADER_VALUE_CONTEXT_KEY.get());
+        if (delayValue > 0) {
+            try {
+                serverState.debug("Applying delay of " + delayValue + " ms");
+                Thread.sleep(delayValue*1000);
+            }catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
         String newTuple = request.getNewTuple();
         serverState.debug("New tuple from PutRequest:" + newTuple);
 
@@ -44,7 +52,15 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
     @Override
     public void read(ReadRequest request, StreamObserver<ReadResponse> responseObserver){
-
+        int delayValue = Integer.parseInt(HeaderServerInterceptor.SERVER_HEADER_VALUE_CONTEXT_KEY.get());
+        if (delayValue > 0) {
+            try {
+                serverState.debug("Applying delay of " + delayValue + " ms");
+                Thread.sleep(delayValue*1000);
+            }catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
         String searchPattern = request.getSearchPattern();
         serverState.debug("Search pattern from ReadRequest:" + searchPattern);
 
@@ -61,7 +77,15 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
     @Override
     public void take(TakeRequest request, StreamObserver<TakeResponse> responseObserver){
-
+        int delayValue = Integer.parseInt(HeaderServerInterceptor.SERVER_HEADER_VALUE_CONTEXT_KEY.get());
+        if (delayValue > 0) {
+            try {
+                serverState.debug("Applying delay of " + delayValue + " ms");
+                Thread.sleep(delayValue*1000);
+            }catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
         String searchPattern = request.getSearchPattern();
         serverState.debug("Search pattern from TakeRequest:" + searchPattern);
 

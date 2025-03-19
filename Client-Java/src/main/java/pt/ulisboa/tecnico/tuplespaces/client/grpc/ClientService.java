@@ -14,7 +14,7 @@ public class ClientService {
     private final ManagedChannel channel;
     private final int clientID;
     TupleSpacesGrpc.TupleSpacesBlockingStub stub;
-
+    TupleSpacesGrpc.TupleSpacesBlockingStub stubWithHeader;
     private static final boolean DEBUG_FLAG = (System.getProperty("debug") != null);
     static final Metadata.Key<String> DELAY_KEY =
     Metadata.Key.of("delay_key", Metadata.ASCII_STRING_MARSHALLER);
@@ -34,26 +34,27 @@ public class ClientService {
         this.stub = TupleSpacesGrpc.newBlockingStub(channel);
     }
 
-    private TupleSpacesGrpc.TupleSpacesBlockingStub getStubWithDelay(int delay) {
-        if (delay <= 0) {
+    private TupleSpacesGrpc.TupleSpacesBlockingStub getStubWithDelay(String delay) {
+        if (delay.length() == 0) {
             return this.stub; // Use normal stub if no delay
         }
         Metadata metadata = new Metadata();
-        metadata.put(DELAY_KEY, String.valueOf(delay));
-        return this.stub.withInterceptors(MetadataUtils.newAttachHeadersInterceptor(metadata));
+        metadata.put(DELAY_KEY, delay);
+        stubWithHeader = stub.withInterceptors(MetadataUtils.newAttachHeadersInterceptor(metadata));
+        return this.stubWithHeader;
     }
-    public String read(String tuple, int delaySeconds){
+    public String read(String tuple, String delaySeconds){
         ReadRequest request = ReadRequest.newBuilder().setSearchPattern(tuple).build();
         ReadResponse response = getStubWithDelay(delaySeconds).read(request);
         debug("Searching" + tuple);
         return response.getResult();
     }
-    public void put(String tuple, int delaySeconds){
+    public void put(String tuple, String delaySeconds){
         PutRequest request = PutRequest.newBuilder().setNewTuple(tuple).build();
         getStubWithDelay(delaySeconds).put(request);
         debug("Putting tuple:" + tuple);
     }
-    public String take(String tuple, int delaySeconds){
+    public String take(String tuple, String delaySeconds){
         TakeRequest request = TakeRequest.newBuilder().setSearchPattern(tuple).build();
         TakeResponse response = getStubWithDelay(delaySeconds).take(request);
         debug("Removing" + tuple);
