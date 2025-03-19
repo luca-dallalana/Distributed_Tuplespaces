@@ -6,7 +6,9 @@ import java.util.List;
 public class ServerState {
 
   private List<String> tuples;
+  private boolean voted;
 
+  
   private static final boolean DEBUG_FLAG = (System.getProperty("debug") != null);
 
   // Enables debug messages when using -Ddebug flag
@@ -17,7 +19,7 @@ public class ServerState {
 
   public ServerState() {
     this.tuples = new ArrayList<String>();
-
+    this.voted = false;
   }
 
   public void put(String tuple) {
@@ -71,7 +73,7 @@ public class ServerState {
     return matchingTuple;
   }
 
-  public  String take(String pattern) {
+  public String take(String pattern) {
     String matchingTuple;
         
       matchingTuple = getMatchingTuple(pattern);
@@ -105,4 +107,14 @@ public class ServerState {
       return this.tuples;
     }
   }
+
+  public boolean lock(Integer client_id){
+    if(!voted){
+      voted = true;
+      return true;
+    } else {
+      return false;
+    }
+  }
+
 }

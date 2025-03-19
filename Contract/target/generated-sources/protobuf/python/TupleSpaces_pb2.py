@@ -14,7 +14,7 @@ _sym_db = _symbol_database.Default()
 from google.protobuf import empty_pb2 as google_dot_protobuf_dot_empty__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x11TupleSpaces.proto\x12\x33pt.ulisboa.tecnico.tuplespaces.centralized.contract\x1a\x1bgoogle/protobuf/empty.proto\"\x1e\n\nPutRequest\x12\x10\n\x08newTuple\x18\x01 \x01(\t\"\r\n\x0bPutResponse\"$\n\x0bReadRequest\x12\x15\n\rsearchPattern\x18\x01 \x01(\t\"\x1e\n\x0cReadResponse\x12\x0e\n\x06result\x18\x01 \x01(\t\"$\n\x0bTakeRequest\x12\x15\n\rsearchPattern\x18\x01 \x01(\t\"\x1e\n\x0cTakeResponse\x12\x0e\n\x06result\x18\x01 \x01(\t\"\x1c\n\x1agetTupleSpacesStateRequest\",\n\x1bgetTupleSpacesStateResponse\x12\r\n\x05tuple\x18\x01 \x03(\t\" \n\x0bLockRequest\x12\x11\n\tclient_id\x18\x01 \x01(\x05\"\x1f\n\x0cLockResponse\x12\x0f\n\x07granted\x18\x01 \x01(\x08\x32\xed\x06\n\x0bTupleSpaces\x12\x88\x01\n\x03put\x12?.pt.ulisboa.tecnico.tuplespaces.centralized.contract.PutRequest\x1a@.pt.ulisboa.tecnico.tuplespaces.centralized.contract.PutResponse\x12\x8b\x01\n\x04read\x12@.pt.ulisboa.tecnico.tuplespaces.centralized.contract.ReadRequest\x1a\x41.pt.ulisboa.tecnico.tuplespaces.centralized.contract.ReadResponse\x12\x8b\x01\n\x04take\x12@.pt.ulisboa.tecnico.tuplespaces.centralized.contract.TakeRequest\x1a\x41.pt.ulisboa.tecnico.tuplespaces.centralized.contract.TakeResponse\x12\xb8\x01\n\x13getTupleSpacesState\x12O.pt.ulisboa.tecnico.tuplespaces.centralized.contract.getTupleSpacesStateRequest\x1aP.pt.ulisboa.tecnico.tuplespaces.centralized.contract.getTupleSpacesStateResponse\x12\x92\x01\n\x0brequestLock\x12@.pt.ulisboa.tecnico.tuplespaces.centralized.contract.LockRequest\x1a\x41.pt.ulisboa.tecnico.tuplespaces.centralized.contract.LockResponse\x12g\n\x0breleaseLock\x12@.pt.ulisboa.tecnico.tuplespaces.centralized.contract.LockRequest\x1a\x16.google.protobuf.Emptyb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x11TupleSpaces.proto\x12\x33pt.ulisboa.tecnico.tuplespaces.centralized.contract\x1a\x1bgoogle/protobuf/empty.proto\"\x1e\n\nPutRequest\x12\x10\n\x08newTuple\x18\x01 \x01(\t\"\r\n\x0bPutResponse\"$\n\x0bReadRequest\x12\x15\n\rsearchPattern\x18\x01 \x01(\t\"\x1e\n\x0cReadResponse\x12\x0e\n\x06result\x18\x01 \x01(\t\"7\n\x0bTakeRequest\x12\x15\n\rsearchPattern\x18\x01 \x01(\t\x12\x11\n\tclient_id\x18\x02 \x01(\x05\"\x1e\n\x0cTakeResponse\x12\x0e\n\x06result\x18\x01 \x01(\t\"\x1c\n\x1agetTupleSpacesStateRequest\",\n\x1bgetTupleSpacesStateResponse\x12\r\n\x05tuple\x18\x01 \x03(\t\" \n\x0bLockRequest\x12\x11\n\tclient_id\x18\x01 \x01(\x05\"\x1f\n\x0cLockResponse\x12\x0f\n\x07granted\x18\x01 \x01(\x08\x32\xfd\x05\n\x0bTupleSpaces\x12\x88\x01\n\x03put\x12?.pt.ulisboa.tecnico.tuplespaces.centralized.contract.PutRequest\x1a@.pt.ulisboa.tecnico.tuplespaces.centralized.contract.PutResponse\x12\x8b\x01\n\x04read\x12@.pt.ulisboa.tecnico.tuplespaces.centralized.contract.ReadRequest\x1a\x41.pt.ulisboa.tecnico.tuplespaces.centralized.contract.ReadResponse\x12\x8b\x01\n\x04take\x12@.pt.ulisboa.tecnico.tuplespaces.centralized.contract.TakeRequest\x1a\x41.pt.ulisboa.tecnico.tuplespaces.centralized.contract.TakeResponse\x12\xb8\x01\n\x13getTupleSpacesState\x12O.pt.ulisboa.tecnico.tuplespaces.centralized.contract.getTupleSpacesStateRequest\x1aP.pt.ulisboa.tecnico.tuplespaces.centralized.contract.getTupleSpacesStateResponse\x12\x8b\x01\n\x04Lock\x12@.pt.ulisboa.tecnico.tuplespaces.centralized.contract.LockRequest\x1a\x41.pt.ulisboa.tecnico.tuplespaces.centralized.contract.LockResponseb\x06proto3')
 
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, globals())
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'TupleSpaces_pb2', globals())
@@ -30,17 +30,17 @@ if _descriptor._USE_C_DESCRIPTORS == False:
   _READRESPONSE._serialized_start=188
   _READRESPONSE._serialized_end=218
   _TAKEREQUEST._serialized_start=220
-  _TAKEREQUEST._serialized_end=256
-  _TAKERESPONSE._serialized_start=258
-  _TAKERESPONSE._serialized_end=288
-  _GETTUPLESPACESSTATEREQUEST._serialized_start=290
-  _GETTUPLESPACESSTATEREQUEST._serialized_end=318
-  _GETTUPLESPACESSTATERESPONSE._serialized_start=320
-  _GETTUPLESPACESSTATERESPONSE._serialized_end=364
-  _LOCKREQUEST._serialized_start=366
-  _LOCKREQUEST._serialized_end=398
-  _LOCKRESPONSE._serialized_start=400
-  _LOCKRESPONSE._serialized_end=431
-  _TUPLESPACES._serialized_start=434
-  _TUPLESPACES._serialized_end=1311
+  _TAKEREQUEST._serialized_end=275
+  _TAKERESPONSE._serialized_start=277
+  _TAKERESPONSE._serialized_end=307
+  _GETTUPLESPACESSTATEREQUEST._serialized_start=309
+  _GETTUPLESPACESSTATEREQUEST._serialized_end=337
+  _GETTUPLESPACESSTATERESPONSE._serialized_start=339
+  _GETTUPLESPACESSTATERESPONSE._serialized_end=383
+  _LOCKREQUEST._serialized_start=385
+  _LOCKREQUEST._serialized_end=417
+  _LOCKRESPONSE._serialized_start=419
+  _LOCKRESPONSE._serialized_end=450
+  _TUPLESPACES._serialized_start=453
+  _TUPLESPACES._serialized_end=1218
 # @@protoc_insertion_point(module_scope)

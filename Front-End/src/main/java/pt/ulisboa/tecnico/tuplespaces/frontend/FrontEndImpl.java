@@ -9,7 +9,9 @@ import io.grpc.ManagedChannelBuilder;
 import io.grpc.Metadata;
 import io.grpc.stub.MetadataUtils;
 import io.grpc.stub.StreamObserver;
+import pt.ulisboa.tecnico.TakeObserver;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesGrpc;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutResponse;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadRequest;
@@ -82,7 +84,7 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
             }
         } 
         try {
-            collector.waitUntilReceived(3);
+            collector.waitUntilReceived(numServers);
         } catch (InterruptedException e) {
             responseObserver.onError(e);
         }
@@ -130,6 +132,7 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
     @Override
     public void take(TakeRequest request, StreamObserver<TakeResponse> responseObserver){
+        
         delayString = HeaderFrontEndInterceptor.HEADER_VALUE_CONTEXT_KEY.get();
         if (delayString == null) {
             delayString = "";
@@ -137,8 +140,42 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         String[] splitDelay = delayString.split(" ");
         debug("Received delay: " + delayString);
         debug("Received delay: " + delayString);
-
         
+        ResponseCollector lockCollector = new ResponseCollector();
+        int client_id = request.getClientId();
+        int[] voterSet = {client_id % 3, (client_id + 1) % 3};
+
+        LockRequest lockRequest = LockRequest.newBuilder().setClientId(client_id).build();
+
+        for(int replicaId : voterSet){
+            stubs[replicaId].lock(lockRequest, new LockObserver(lockCollector));
+        }
+
+        try {
+            lockCollector.waitUntilReceived(2); // waits for the responses of 2 replicas
+        } catch (InterruptedException e) {
+            responseObserver.onError(e);
+        }
+
+        ResponseCollector takeCollector = new ResponseCollector();
+        for(int i = 0; i < numServers; i++){
+            stubs[i].take(request,  new TakeObserver(takeCollector));
+        }
+
+        try {
+            takeCollector.waitUntilReceived(numServers); // take request waits for response of all replicas
+        } catch (InterruptedException e) {
+            responseObserver.onError(e);
+        }
+
+        String response = takeCollector.getResponses();
+        int endIndex = response.indexOf(">") + 1;
+        response = response.substring(0, endIndex);
+
+        TakeResponse takeResponse = TakeResponse.newBuilder().setResult(response).build();
+        responseObserver.onNext(takeResponse);
+        responseObserver.onCompleted();
+
     }
 
     @Override
@@ -150,7 +187,7 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         }
 
         try {
-            collector.waitUntilReceived(3);
+            collector.waitUntilReceived(numServers);
         } catch (InterruptedException e) {
             responseObserver.onError(e);
         }

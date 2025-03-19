@@ -1,12 +1,20 @@
 package pt.ulisboa.tecnico.tuplespaces.client.grpc;
 
 import java.util.List;
+
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
-import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.*;
-import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesGrpc;
 import io.grpc.Metadata;
 import io.grpc.stub.MetadataUtils;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesGrpc;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.*;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutRequest;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadRequest;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadResponse;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.TakeRequest;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.TakeResponse;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateResponse;
 
 
 public class ClientService {
@@ -55,7 +63,7 @@ public class ClientService {
         debug("Putting tuple:" + tuple);
     }
     public String take(String tuple, String delaySeconds){
-        TakeRequest request = TakeRequest.newBuilder().setSearchPattern(tuple).build();
+        TakeRequest request = TakeRequest.newBuilder().setSearchPattern(tuple).setClientId(clientID).build();
         TakeResponse response = getStubWithDelay(delaySeconds).take(request);
         debug("Removing" + tuple);
         return response.getResult();
