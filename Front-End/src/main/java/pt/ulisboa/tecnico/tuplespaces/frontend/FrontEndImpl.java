@@ -9,7 +9,6 @@ import io.grpc.ManagedChannelBuilder;
 import io.grpc.Metadata;
 import io.grpc.stub.MetadataUtils;
 import io.grpc.stub.StreamObserver;
-import pt.ulisboa.tecnico.TakeObserver;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesGrpc;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutResponse;
@@ -139,7 +138,6 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         }
         String[] splitDelay = delayString.split(" ");
         debug("Received delay: " + delayString);
-        debug("Received delay: " + delayString);
         
         ResponseCollector enterTakeCollector = new ResponseCollector();
         int client_id = request.getClientId();
@@ -160,8 +158,12 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
         ResponseCollector takeCollector = new ResponseCollector();
         for(int i = 0; i < numServers; i++){
-            stubs[i].take(request,  new TakeObserver(takeCollector));
-        }
+            if (splitDelay.length == 3) {
+                getStubWithDelay(splitDelay[i], i).take(request,new TakeObserver(takeCollector)); // nao gosto dessa implementacao, chama de forma redundante a funcao aux
+            } else{
+                getStubWithDelay("", i).take(request,new TakeObserver(takeCollector));
+            }
+        } 
 
         try {
             takeCollector.waitUntilReceived(numServers); // take request waits for response of all replicas

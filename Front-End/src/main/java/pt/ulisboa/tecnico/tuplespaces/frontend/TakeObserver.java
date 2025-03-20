@@ -1,8 +1,7 @@
-package pt.ulisboa.tecnico;
+package pt.ulisboa.tecnico.tuplespaces.frontend;
 
 import io.grpc.stub.StreamObserver;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.TakeResponse;
-import pt.ulisboa.tecnico.tuplespaces.frontend.ResponseCollector;
 
 public class TakeObserver implements StreamObserver<TakeResponse> {
     
