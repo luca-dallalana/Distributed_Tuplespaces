@@ -1,6 +1,5 @@
 pt/ulisboa/tecnico/tuplespaces/frontend/ReadObserver.class
 pt/ulisboa/tecnico/tuplespaces/frontend/GetTupleSpacesStateObserver.class
-pt/ulisboa/tecnico/TakeObserver.class
 pt/ulisboa/tecnico/tuplespaces/frontend/FrontEndMain.class
 pt/ulisboa/tecnico/tuplespaces/frontend/PutObserver.class
 pt/ulisboa/tecnico/tuplespaces/frontend/ResponseCollector.class

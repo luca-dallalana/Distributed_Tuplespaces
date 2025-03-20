@@ -8,7 +8,7 @@ import java.util.Map;
 public class ServerState {
 
   private List<String> tuples;
-  private Map<String,Boolean> votedTuples;
+  private Map<String,List<Boolean>> votedTuples;
 
   
   private static final boolean DEBUG_FLAG = (System.getProperty("debug") != null);
@@ -30,7 +30,10 @@ public class ServerState {
     tuples.add(tuple);
     debug("Notifying all clients of a new inserted tuple:" + tuple);
 
-    votedTuples.put(tuple, false);
+    // If the tuple is not on the hashmap adds tuple and creates a list for the voted boolean
+    votedTuples.putIfAbsent(tuple, new ArrayList<>());
+    // Sets voted as false 
+    votedTuples.get(tuple).add(false);
 
     synchronized (this) {
       notifyAll();
@@ -85,6 +88,7 @@ public class ServerState {
 
     synchronized (this) {  
       tuples.remove(matchingTuple);
+      votedTuples.get(matchingTuple).remove(0);
       notifyAll();
     }
     
@@ -99,22 +103,41 @@ public class ServerState {
   }
 
   public boolean enterTake(String searchPattern){
-    while ((votedTuples.get(searchPattern) == null) || (votedTuples.get(searchPattern) == true)) {
+    boolean granted = false;
+    
+    while (true) { 
+    
+          
+      List<Boolean> voteList = votedTuples.get(searchPattern);
+      
+      if(voteList != null){
+        
+        for(int i = 0; i < voteList.size(); i++){
+          if(!voteList.get(i)){  
+            voteList.set(i, true);
+            granted = true;
+            break;
+          }
+        }
+      }
 
-      // tuple doesn't exist or replica already voted
-      try {
-          synchronized (this) { 
-            System.out.println("waiting to vote for tuple:" + searchPattern);
+
+      if(granted){
+        break;
+      } else {
+
+        try {
+          synchronized (this) {   
             wait();
           }
-
-      } catch (InterruptedException e) {
-        throw new RuntimeException(e);
-      }        
+    
+        } catch (InterruptedException e) {
+          throw new RuntimeException(e);
+        }
+      }
+      
     }
-
-    votedTuples.replace(searchPattern, true);
-    return votedTuples.get(searchPattern);
+    return true;
   }
 
 }
