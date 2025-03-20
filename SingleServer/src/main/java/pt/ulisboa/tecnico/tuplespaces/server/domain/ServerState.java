@@ -1,12 +1,14 @@
 package pt.ulisboa.tecnico.tuplespaces.server.domain;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ServerState {
 
   private List<String> tuples;
-  private boolean voted;
+  private Map<String,Boolean> votedTuples;
 
   
   private static final boolean DEBUG_FLAG = (System.getProperty("debug") != null);
@@ -19,7 +21,7 @@ public class ServerState {
 
   public ServerState() {
     this.tuples = new ArrayList<String>();
-    this.voted = false;
+    this.votedTuples = new HashMap<>();
   }
 
   public void put(String tuple) {
@@ -27,6 +29,8 @@ public class ServerState {
     debug("Putting tuple:" + tuple);
     tuples.add(tuple);
     debug("Notifying all clients of a new inserted tuple:" + tuple);
+
+    votedTuples.put(tuple, false);
 
     synchronized (this) {
       notifyAll();
@@ -73,31 +77,17 @@ public class ServerState {
     return matchingTuple;
   }
 
+  // take exit
   public String take(String pattern) {
     String matchingTuple;
         
-      matchingTuple = getMatchingTuple(pattern);
+    matchingTuple = getMatchingTuple(pattern);
 
-      while(matchingTuple == null){
-
-        try {
-          // The client waits until there is a matching tuple
-          debug("Waiting for matching tuple");
-          synchronized (this) { 
-            wait();
-          }
-
-        } catch (InterruptedException e) {
-          throw new RuntimeException(e);
-        }
-
-        matchingTuple = getMatchingTuple(pattern);
-      
-      synchronized (this) {  
-        tuples.remove(matchingTuple);
-      }
+    synchronized (this) {  
+      tuples.remove(matchingTuple);
+      notifyAll();
     }
-
+    
     debug(String.format("Removed %s from tuples list", matchingTuple));
     return matchingTuple;
   }
@@ -108,13 +98,23 @@ public class ServerState {
     }
   }
 
-  public boolean lock(Integer client_id){
-    if(!voted){
-      voted = true;
-      return true;
-    } else {
-      return false;
+  public boolean enterTake(String searchPattern){
+    while ((votedTuples.get(searchPattern) == null) || (votedTuples.get(searchPattern) == true)) {
+
+      // tuple doesn't exist or replica already voted
+      try {
+          synchronized (this) { 
+            System.out.println("waiting to vote for tuple:" + searchPattern);
+            wait();
+          }
+
+      } catch (InterruptedException e) {
+        throw new RuntimeException(e);
+      }        
     }
+
+    votedTuples.replace(searchPattern, true);
+    return votedTuples.get(searchPattern);
   }
 
 }

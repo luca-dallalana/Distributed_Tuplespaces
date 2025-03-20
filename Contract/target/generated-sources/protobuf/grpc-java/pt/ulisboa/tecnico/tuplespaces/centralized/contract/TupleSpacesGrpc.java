@@ -139,35 +139,35 @@ public final class TupleSpacesGrpc {
     return getGetTupleSpacesStateMethod;
   }
 
-  private static volatile io.grpc.MethodDescriptor<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest,
-      pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse> getLockMethod;
+  private static volatile io.grpc.MethodDescriptor<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest,
+      pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse> getEnterTakeMethod;
 
   @io.grpc.stub.annotations.RpcMethod(
-      fullMethodName = SERVICE_NAME + '/' + "Lock",
-      requestType = pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest.class,
-      responseType = pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse.class,
+      fullMethodName = SERVICE_NAME + '/' + "enterTake",
+      requestType = pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest.class,
+      responseType = pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse.class,
       methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
-  public static io.grpc.MethodDescriptor<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest,
-      pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse> getLockMethod() {
-    io.grpc.MethodDescriptor<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest, pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse> getLockMethod;
-    if ((getLockMethod = TupleSpacesGrpc.getLockMethod) == null) {
+  public static io.grpc.MethodDescriptor<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest,
+      pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse> getEnterTakeMethod() {
+    io.grpc.MethodDescriptor<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest, pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse> getEnterTakeMethod;
+    if ((getEnterTakeMethod = TupleSpacesGrpc.getEnterTakeMethod) == null) {
       synchronized (TupleSpacesGrpc.class) {
-        if ((getLockMethod = TupleSpacesGrpc.getLockMethod) == null) {
-          TupleSpacesGrpc.getLockMethod = getLockMethod =
-              io.grpc.MethodDescriptor.<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest, pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse>newBuilder()
+        if ((getEnterTakeMethod = TupleSpacesGrpc.getEnterTakeMethod) == null) {
+          TupleSpacesGrpc.getEnterTakeMethod = getEnterTakeMethod =
+              io.grpc.MethodDescriptor.<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest, pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse>newBuilder()
               .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
-              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "Lock"))
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "enterTake"))
               .setSampledToLocalTracing(true)
               .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest.getDefaultInstance()))
+                  pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest.getDefaultInstance()))
               .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
-                  pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse.getDefaultInstance()))
-              .setSchemaDescriptor(new TupleSpacesMethodDescriptorSupplier("Lock"))
+                  pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new TupleSpacesMethodDescriptorSupplier("enterTake"))
               .build();
         }
       }
     }
-    return getLockMethod;
+    return getEnterTakeMethod;
   }
 
   /**
@@ -251,9 +251,9 @@ public final class TupleSpacesGrpc {
      * Operações auxiliares para exclusão mútua de Maekawa
      * </pre>
      */
-    public void lock(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest request,
-        io.grpc.stub.StreamObserver<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse> responseObserver) {
-      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getLockMethod(), responseObserver);
+    public void enterTake(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest request,
+        io.grpc.stub.StreamObserver<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getEnterTakeMethod(), responseObserver);
     }
 
     @java.lang.Override public final io.grpc.ServerServiceDefinition bindService() {
@@ -287,12 +287,12 @@ public final class TupleSpacesGrpc {
                 pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateResponse>(
                   this, METHODID_GET_TUPLE_SPACES_STATE)))
           .addMethod(
-            getLockMethod(),
+            getEnterTakeMethod(),
             io.grpc.stub.ServerCalls.asyncUnaryCall(
               new MethodHandlers<
-                pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest,
-                pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse>(
-                  this, METHODID_LOCK)))
+                pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest,
+                pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse>(
+                  this, METHODID_ENTER_TAKE)))
           .build();
     }
   }
@@ -348,10 +348,10 @@ public final class TupleSpacesGrpc {
      * Operações auxiliares para exclusão mútua de Maekawa
      * </pre>
      */
-    public void lock(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest request,
-        io.grpc.stub.StreamObserver<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse> responseObserver) {
+    public void enterTake(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest request,
+        io.grpc.stub.StreamObserver<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse> responseObserver) {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
-          getChannel().newCall(getLockMethod(), getCallOptions()), request, responseObserver);
+          getChannel().newCall(getEnterTakeMethod(), getCallOptions()), request, responseObserver);
     }
   }
 
@@ -402,9 +402,9 @@ public final class TupleSpacesGrpc {
      * Operações auxiliares para exclusão mútua de Maekawa
      * </pre>
      */
-    public pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse lock(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest request) {
+    public pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse enterTake(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
-          getChannel(), getLockMethod(), getCallOptions(), request);
+          getChannel(), getEnterTakeMethod(), getCallOptions(), request);
     }
   }
 
@@ -459,10 +459,10 @@ public final class TupleSpacesGrpc {
      * Operações auxiliares para exclusão mútua de Maekawa
      * </pre>
      */
-    public com.google.common.util.concurrent.ListenableFuture<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse> lock(
-        pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest request) {
+    public com.google.common.util.concurrent.ListenableFuture<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse> enterTake(
+        pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest request) {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
-          getChannel().newCall(getLockMethod(), getCallOptions()), request);
+          getChannel().newCall(getEnterTakeMethod(), getCallOptions()), request);
     }
   }
 
@@ -470,7 +470,7 @@ public final class TupleSpacesGrpc {
   private static final int METHODID_READ = 1;
   private static final int METHODID_TAKE = 2;
   private static final int METHODID_GET_TUPLE_SPACES_STATE = 3;
-  private static final int METHODID_LOCK = 4;
+  private static final int METHODID_ENTER_TAKE = 4;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -505,9 +505,9 @@ public final class TupleSpacesGrpc {
           serviceImpl.getTupleSpacesState((pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest) request,
               (io.grpc.stub.StreamObserver<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateResponse>) responseObserver);
           break;
-        case METHODID_LOCK:
-          serviceImpl.lock((pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest) request,
-              (io.grpc.stub.StreamObserver<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse>) responseObserver);
+        case METHODID_ENTER_TAKE:
+          serviceImpl.enterTake((pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest) request,
+              (io.grpc.stub.StreamObserver<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse>) responseObserver);
           break;
         default:
           throw new AssertionError();
@@ -574,7 +574,7 @@ public final class TupleSpacesGrpc {
               .addMethod(getReadMethod())
               .addMethod(getTakeMethod())
               .addMethod(getGetTupleSpacesStateMethod())
-              .addMethod(getLockMethod())
+              .addMethod(getEnterTakeMethod())
               .build();
         }
       }

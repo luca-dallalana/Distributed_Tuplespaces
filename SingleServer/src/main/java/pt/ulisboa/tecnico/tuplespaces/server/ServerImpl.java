@@ -10,6 +10,8 @@ import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadResponse;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.TakeRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.TakeResponse;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateResponse;
 import pt.ulisboa.tecnico.tuplespaces.server.domain.ServerState;
@@ -125,4 +127,17 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         serverState.debug("TupleSpaces state operation complete");
     }
 
+
+    @Override
+    public void enterTake(enterTakeRequest request, StreamObserver<enterTakeResponse> responObserver){
+        String searchPattern = request.getSearchPattern();
+        serverState.debug("Trying to enterTake with: " + searchPattern);
+        Boolean result = serverState.enterTake(searchPattern);
+
+        enterTakeResponse response = enterTakeResponse.newBuilder().setGranted(result).build();
+
+        responObserver.onNext(response);
+        serverState.debug("Sending the enterTake response to the client");
+        responObserver.onCompleted();
+    }
 }

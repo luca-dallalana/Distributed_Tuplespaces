@@ -1,18 +1,18 @@
 package pt.ulisboa.tecnico.tuplespaces.frontend;
 
 import io.grpc.stub.StreamObserver;
-import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockResponse;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse;
 
-public class LockObserver implements StreamObserver<LockResponse> {
+public class EnterTakeObserver implements StreamObserver<enterTakeResponse> {
     
     ResponseCollector collector;
 
-    public LockObserver(ResponseCollector c){
+    public EnterTakeObserver(ResponseCollector c){
         collector = c;
     }
 
     @Override
-    public void onNext(LockResponse resp){
+    public void onNext(enterTakeResponse resp){
         if(resp.getGranted() == true){
             collector.addEmptyResponse();
             System.out.println("Received lock granted response");

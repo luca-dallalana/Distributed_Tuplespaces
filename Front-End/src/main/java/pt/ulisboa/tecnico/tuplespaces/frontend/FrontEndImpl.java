@@ -11,13 +11,13 @@ import io.grpc.stub.MetadataUtils;
 import io.grpc.stub.StreamObserver;
 import pt.ulisboa.tecnico.TakeObserver;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesGrpc;
-import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.LockRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutResponse;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadResponse;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.TakeRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.TakeResponse;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateResponse;
 
@@ -141,18 +141,19 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         debug("Received delay: " + delayString);
         debug("Received delay: " + delayString);
         
-        ResponseCollector lockCollector = new ResponseCollector();
+        ResponseCollector enterTakeCollector = new ResponseCollector();
         int client_id = request.getClientId();
+        String searchPattern = request.getSearchPattern();
         int[] voterSet = {client_id % 3, (client_id + 1) % 3};
 
-        LockRequest lockRequest = LockRequest.newBuilder().setClientId(client_id).build();
+        enterTakeRequest enterTake = enterTakeRequest.newBuilder().setSearchPattern(searchPattern).build();
 
         for(int replicaId : voterSet){
-            stubs[replicaId].lock(lockRequest, new LockObserver(lockCollector));
+            stubs[replicaId].enterTake(enterTake, new EnterTakeObserver(enterTakeCollector));
         }
 
         try {
-            lockCollector.waitUntilReceived(2); // waits for the responses of 2 replicas
+            enterTakeCollector.waitUntilReceived(2); // waits for the responses of 2 replicas
         } catch (InterruptedException e) {
             responseObserver.onError(e);
         }
