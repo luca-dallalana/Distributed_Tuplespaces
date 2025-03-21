@@ -80,7 +80,7 @@ public class CommandProcessor {
 
         // put the tuple
         this.clientService.put(tuple, delay);
-        System.out.println("OK");
+        System.out.println("OK\n");
         clientService.debug("New tuple from PutRequest:" + tuple);
 
     }
@@ -99,8 +99,8 @@ public class CommandProcessor {
         String readTuple = this.clientService.read(tuple, delay);
         if (readTuple != null) { // read the tuple
             System.out.println("OK");
-            clientService.debug("New tuple from ReadRequest:" + tuple);
-            System.out.println(readTuple);
+            clientService.debug("New tuple from ReadRequest:" + tuple + "\n");
+            System.out.println(readTuple + "\n");
         }
         
     }
@@ -122,7 +122,7 @@ public class CommandProcessor {
         if (takenTuple != null){
             System.out.println("OK");
             clientService.debug("New tuple from TakeRequest:" + tuple);
-            System.out.println(takenTuple);
+            System.out.println(takenTuple + "\n");
         }
     }
 
@@ -130,7 +130,7 @@ public class CommandProcessor {
 
         // get the tuple spaces state
         System.out.println("OK");
-        System.out.println(this.clientService.getTupleSpacesState());
+        System.out.println(this.clientService.getTupleSpacesState() + "\n");
 
     }
 
