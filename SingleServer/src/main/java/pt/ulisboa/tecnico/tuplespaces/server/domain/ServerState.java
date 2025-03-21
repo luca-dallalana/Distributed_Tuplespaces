@@ -90,8 +90,12 @@ public class ServerState {
     synchronized (this) {  
       tuples.remove(matchingTuple);
       debug(String.format("Removed %s from tuples list", matchingTuple));
-      votedTuples.get(matchingTuple).remove(0);
-      debug("Released vote for: " + matchingTuple);
+      if (votedTuples.get(matchingTuple).size() == 1) {
+        votedTuples.remove(matchingTuple);
+      } else{
+        votedTuples.get(matchingTuple).remove(0);
+        debug("Released vote for: " + matchingTuple);
+      }
       notifyAll();
     }
     
