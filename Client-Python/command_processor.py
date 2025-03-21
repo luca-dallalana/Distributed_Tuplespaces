@@ -1,5 +1,6 @@
 from typing import List
 import logging
+import time
 
 class CommandProcessor:
     SPACE = " "
@@ -10,6 +11,7 @@ class CommandProcessor:
     TAKE = "take"
     EXIT = "exit"
     GET_TUPLE_SPACES_STATE = "getTupleSpacesState"
+    SLEEP = "sleep"
 
     def __init__(self, client_service):
         self.client_service = client_service
@@ -31,6 +33,8 @@ class CommandProcessor:
                     self.take(split)
                 elif command == self.GET_TUPLE_SPACES_STATE:
                     self.get_tuple_spaces_state()
+                elif command == self.SLEEP:
+                    self.sleep(split)
                 elif command == self.EXIT:
                     exit_flag = True
                 else:
@@ -83,6 +87,22 @@ class CommandProcessor:
         self.logger.debug("Fetching Tuple Space State")
         print("OK")
         print(self.client_service.getTupleSpacesState())
+
+    def sleep(self, split: List[str]):
+        if (len(split) != 2):
+            self.print_usage()
+            return
+
+        try:
+            timevalue = int(split[1])  
+        except ValueError:
+            self.print_usage()  
+            exit()
+
+        try:
+            time.sleep(timevalue)  
+        except KeyboardInterrupt:
+            raise RuntimeError("Thread interrupted")
 
     def print_usage(self):
         print("Usage:\n"
