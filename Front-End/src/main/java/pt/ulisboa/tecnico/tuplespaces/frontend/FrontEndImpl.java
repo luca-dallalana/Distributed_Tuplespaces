@@ -88,7 +88,8 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
             responseObserver.onError(e);
         }
         String response = collector.getResponses();
-        System.out.println("response: " + response);
+        debug("Put response: " + response);
+        
         responseObserver.onNext(PutResponse.getDefaultInstance());
         responseObserver.onCompleted();
     }
@@ -116,14 +117,14 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
             responseObserver.onError(e);
         }
         String response = collector.getResponses();
-        System.out.println("response: " + response);
+        debug("Read response: " + response);
         
         int endIndex = response.indexOf(">") + 1;
         response = response.substring(0, endIndex);
         ReadResponse readResponse = ReadResponse.newBuilder().setResult(response).build();
         
         responseObserver.onNext(readResponse);
-        System.out.println("Sending response to client: " + readResponse.getResult());
+        debug("Sending read response to client: " + readResponse.getResult());
         responseObserver.onCompleted();
        
 
@@ -142,35 +143,43 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         ResponseCollector enterTakeCollector = new ResponseCollector();
         int client_id = request.getClientId();
         String searchPattern = request.getSearchPattern();
+
+        // calculates voter set (2 replicas)
         int[] voterSet = {client_id % 3, (client_id + 1) % 3};
 
         enterTakeRequest enterTake = enterTakeRequest.newBuilder().setSearchPattern(searchPattern).build();
-
+        // sends request to enter critical section to the replicas in its voting set
         for(int replicaId : voterSet){
+            debug("Sending enter critical secction request to replica: " + replicaId);
             stubs[replicaId].enterTake(enterTake, new EnterTakeObserver(enterTakeCollector));
         }
 
+        // waits for response of the 2 replicas
         try {
-            enterTakeCollector.waitUntilReceived(2); // waits for the responses of 2 replicas
+            enterTakeCollector.waitUntilReceived(2); 
         } catch (InterruptedException e) {
             responseObserver.onError(e);
         }
+        debug("Access to critical secction was added");
 
+        // after being granted access to the critical section, sends take request to all replicas
         ResponseCollector takeCollector = new ResponseCollector();
         for(int i = 0; i < numServers; i++){
+            debug("Sending take request to replica: " + i);
             if (splitDelay.length == 3) {
-                getStubWithDelay(splitDelay[i], i).take(request,new TakeObserver(takeCollector)); // nao gosto dessa implementacao, chama de forma redundante a funcao aux
+                getStubWithDelay(splitDelay[i], i).take(request,new TakeObserver(takeCollector)); 
             } else{
                 getStubWithDelay("", i).take(request,new TakeObserver(takeCollector));
             }
         } 
 
+        // waits for confirmation that the tuple was removed in all replicas
         try {
-            takeCollector.waitUntilReceived(numServers); // take request waits for response of all replicas
+            takeCollector.waitUntilReceived(numServers); 
         } catch (InterruptedException e) {
             responseObserver.onError(e);
         }
-
+        debug("Take operation completed in all replicas");
         String response = takeCollector.getResponses();
         int endIndex = response.indexOf(">") + 1;
         response = response.substring(0, endIndex);
@@ -184,24 +193,27 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     @Override
     public void getTupleSpacesState(getTupleSpacesStateRequest request, StreamObserver<getTupleSpacesStateResponse> responseObserver){
         ResponseCollector collector = new ResponseCollector();
-        System.out.println("request: " + request);
+        debug("request: " + request);
+
         for(int i = 0; i < numServers; i++){
             stubs[i].getTupleSpacesState(request, new GetTupleSpacesStateObserver(collector));
         }
 
+        // waits for all replicas to send their current state
         try {
             collector.waitUntilReceived(numServers);
         } catch (InterruptedException e) {
             responseObserver.onError(e);
         }
         String response = collector.getResponses();
-        System.out.println("current state: " + response);
-
+        debug("current state: " + response);
+ 
+        // combines the state of all replicas in a list
         List<String> tuples = Arrays.asList(response.split("(?=<)"));
         getTupleSpacesStateResponse getStateResponse = getTupleSpacesStateResponse.newBuilder().addAllTuple(tuples).build();
 
         responseObserver.onNext(getStateResponse);
-        //System.out.println("Sending Current State to client: " + getStateResponse.getTupleList());
+
         responseObserver.onCompleted();
     }
 

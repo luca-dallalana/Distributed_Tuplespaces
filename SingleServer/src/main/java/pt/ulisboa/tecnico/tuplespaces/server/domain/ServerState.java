@@ -86,13 +86,15 @@ public class ServerState {
         
     matchingTuple = getMatchingTuple(pattern);
 
+    // access to critical section was granted, so the tuple is removed from the list
     synchronized (this) {  
       tuples.remove(matchingTuple);
+      debug(String.format("Removed %s from tuples list", matchingTuple));
       votedTuples.get(matchingTuple).remove(0);
+      debug("Released vote for: " + matchingTuple);
       notifyAll();
     }
     
-    debug(String.format("Removed %s from tuples list", matchingTuple));
     return matchingTuple;
   }
 
@@ -109,13 +111,17 @@ public class ServerState {
     
           
       List<Boolean> voteList = votedTuples.get(searchPattern);
-      
+      // checks if tuple exists
       if(voteList != null){
         
+        // checks if already voted for specific tuple 
+        // also handles duplicates, so that multiple take requests can happen at the same time
         for(int i = 0; i < voteList.size(); i++){
           if(!voteList.get(i)){  
             voteList.set(i, true);
+            debug("Voted for tuple: " + searchPattern);
             granted = true;
+            debug("Granted access to critical section");
             break;
           }
         }
@@ -125,7 +131,7 @@ public class ServerState {
       if(granted){
         break;
       } else {
-
+        // waits for tuple to be added to the list or the vote to be released
         try {
           synchronized (this) {   
             wait();

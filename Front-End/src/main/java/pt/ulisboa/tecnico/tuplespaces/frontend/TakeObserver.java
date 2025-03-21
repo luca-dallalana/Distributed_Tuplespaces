@@ -14,7 +14,7 @@ public class TakeObserver implements StreamObserver<TakeResponse> {
     @Override
     public void onNext(TakeResponse resp){
         collector.addResponse(resp.getResult());
-        System.out.println("Received take response: " + resp);
+        collector.debug("Received take response: " + resp);
     }
 
     @Override
@@ -24,7 +24,7 @@ public class TakeObserver implements StreamObserver<TakeResponse> {
 
     @Override
     public void onCompleted(){
-        System.out.println("Take request completed");
+        collector.debug("Take request completed");
     }
 
 }

@@ -5,6 +5,13 @@ import java.util.ArrayList;
 public class ResponseCollector{
     ArrayList<String> collectedResponses;
     private int totalResponses = 0;
+    private static final boolean DEBUG_FLAG = (System.getProperty("debug") != null);
+
+    // Enables debug messages when using -Ddebug flag
+    public void debug(String debugMessage) {
+		if (DEBUG_FLAG)
+			System.err.println(debugMessage);
+	}
 
     public ResponseCollector() {
         collectedResponses = new ArrayList<String>();
@@ -32,7 +39,6 @@ public class ResponseCollector{
                 wait();
             }
         }
-        System.out.println("out:" + totalResponses);
     }
 
     public String getResponses(){

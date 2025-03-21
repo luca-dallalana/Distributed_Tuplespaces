@@ -14,7 +14,8 @@ public class ReadObserver implements StreamObserver<ReadResponse> {
     @Override
     public void onNext(ReadResponse r) {
         collector.addResponse(r.getResult());
-        System.out.println("Received response: " + r);
+        collector.debug("Received read response: " + r);
+    
     }
 
     @Override
@@ -24,6 +25,6 @@ public class ReadObserver implements StreamObserver<ReadResponse> {
 
     @Override
     public void onCompleted() {
-        System.out.println("Request completed");
+        collector.debug("Read request completed");
     }
 }

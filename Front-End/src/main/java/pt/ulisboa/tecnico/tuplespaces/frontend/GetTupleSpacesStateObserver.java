@@ -24,8 +24,8 @@ public class GetTupleSpacesStateObserver implements StreamObserver<getTupleSpace
             response = response.concat(s);
         }
         collector.addResponse(response);
+        collector.debug("added state: " + response);
 
-        System.out.println("added state: " + response);
     }
 
     @Override
@@ -35,6 +35,6 @@ public class GetTupleSpacesStateObserver implements StreamObserver<getTupleSpace
 
     @Override
     public void onCompleted() {
-        System.out.println("Request completed");
+        collector.debug("Get tuple spaces state request completed");
     }
 }

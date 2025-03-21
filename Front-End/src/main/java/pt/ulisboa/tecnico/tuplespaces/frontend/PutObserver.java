@@ -13,12 +13,12 @@ public class PutObserver implements StreamObserver<PutResponse>{
     @Override
     public void onNext(PutResponse resp){
         collector.addEmptyResponse();
-        System.out.println("Received put response");
+        collector.debug("Received put response");
     }
 
     @Override
     public void onCompleted(){
-        System.out.println("Put request completed");
+        collector.debug("Put request completed");
     }
 
     @Override
