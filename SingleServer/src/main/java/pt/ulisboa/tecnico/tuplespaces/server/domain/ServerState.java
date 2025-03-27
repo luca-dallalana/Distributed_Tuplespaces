@@ -8,7 +8,9 @@ import java.util.Map;
 public class ServerState {
 
   private List<String> tuples;
-  private Map<String,List<Boolean>> votedTuples;
+  // key -> object id
+  // value -> client id of the client that made the take request
+  private Map<Integer,Integer> votedTuples;
 
   
   private static final boolean DEBUG_FLAG = (System.getProperty("debug") != null);
@@ -30,10 +32,10 @@ public class ServerState {
     tuples.add(tuple);
     debug("Notifying all clients of a new inserted tuple:" + tuple);
 
-    // If the tuple is not on the hashmap adds tuple and creates a list for the voted boolean
-    votedTuples.putIfAbsent(tuple, new ArrayList<>());
-    // Sets voted as false 
-    votedTuples.get(tuple).add(false);
+    // Gets object id for this tuple
+    int objectId = System.identityHashCode(tuple);
+    // Adds tuple to the hashmap for take operation
+    votedTuples.put(objectId, -1);
 
     synchronized (this) {
       notifyAll();
@@ -81,26 +83,7 @@ public class ServerState {
   }
 
   // take exit
-  public String take(String pattern) {
-    String matchingTuple;
-        
-    matchingTuple = getMatchingTuple(pattern);
-
-    // access to critical section was granted, so the tuple is removed from the list
-    synchronized (this) {  
-      tuples.remove(matchingTuple);
-      debug(String.format("Removed %s from tuples list", matchingTuple));
-      if (votedTuples.get(matchingTuple).size() == 1) {
-        votedTuples.remove(matchingTuple);
-      } else{
-        votedTuples.get(matchingTuple).remove(0);
-        debug("Released vote for: " + matchingTuple);
-      }
-      notifyAll();
-    }
-    
-    return matchingTuple;
-  }
+  public String take(String pattern) {}
 
   public List<String> getTupleSpacesState() {
     synchronized (this) { 
@@ -108,46 +91,6 @@ public class ServerState {
     }
   }
 
-  public boolean enterTake(String searchPattern){
-    boolean granted = false;
-    
-    while (true) { 
-    
-          
-      List<Boolean> voteList = votedTuples.get(searchPattern);
-      // checks if tuple exists
-      if(voteList != null){
-        
-        // checks if already voted for specific tuple 
-        // also handles duplicates, so that multiple take requests can happen at the same time
-        for(int i = 0; i < voteList.size(); i++){
-          if(!voteList.get(i)){  
-            voteList.set(i, true);
-            debug("Voted for tuple: " + searchPattern);
-            granted = true;
-            debug("Granted access to critical section");
-            break;
-          }
-        }
-      }
-
-
-      if(granted){
-        break;
-      } else {
-        // waits for tuple to be added to the list or the vote to be released
-        try {
-          synchronized (this) {   
-            wait();
-          }
-    
-        } catch (InterruptedException e) {
-          throw new RuntimeException(e);
-        }
-      }
-      
-    }
-    return true;
-  }
+  public boolean enterTake(String searchPattern){}
 
 }
