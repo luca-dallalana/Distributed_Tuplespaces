@@ -36,6 +36,15 @@ message enterTakeResponse {
   bool granted = 1;
 }
 
+message exitTakeRequest{
+  string searchPattern = 1;
+  int32 clientId = 2;
+}
+
+message exitTakeResponse{
+  string result = 1;
+}
+
 service TupleSpaces {
   rpc put(PutRequest) returns (PutResponse);
   rpc read(ReadRequest) returns (ReadResponse);
@@ -43,5 +52,6 @@ service TupleSpaces {
   rpc getTupleSpacesState(getTupleSpacesStateRequest) returns (getTupleSpacesStateResponse);
   // Operações auxiliares para exclusão mútua de Maekawa
   rpc enterTake(enterTakeRequest) returns (enterTakeResponse);
+  rpc exitTake(exitTakeRequest) returns (exitTakeResponse);
 
 }

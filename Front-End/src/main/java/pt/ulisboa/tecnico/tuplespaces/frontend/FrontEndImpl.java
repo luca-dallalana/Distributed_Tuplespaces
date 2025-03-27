@@ -10,6 +10,7 @@ import io.grpc.Metadata;
 import io.grpc.stub.MetadataUtils;
 import io.grpc.stub.StreamObserver;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesGrpc;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutResponse;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadRequest;
@@ -17,6 +18,7 @@ import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.TakeRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.TakeResponse;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateResponse;
 
@@ -77,7 +79,7 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         debug("Received delay: " + delayString);
         for(int i = 0; i < numServers; i++){
             if (splitDelay.length == 3) {
-                getStubWithDelay(splitDelay[i], i).put(request,new PutObserver(collector)); // nao gosto dessa implementacao, chama de forma redundante a funcao aux
+                getStubWithDelay(splitDelay[i], i).put(request,new PutObserver(collector)); 
             } else{
                 getStubWithDelay("", i).put(request,new PutObserver(collector));
             }
@@ -105,7 +107,7 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         debug("Received delay: " + delayString);
         for(int i = 0; i < numServers; i++){
             if (splitDelay.length == 3) {
-                getStubWithDelay(splitDelay[i], i).read(request,new ReadObserver(collector)); // nao gosto dessa implementacao, chama de forma redundante a funcao aux
+                getStubWithDelay(splitDelay[i], i).read(request,new ReadObserver(collector)); 
             } else{
                 getStubWithDelay("", i).read(request,new ReadObserver(collector));
             }
@@ -164,12 +166,13 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
         // after being granted access to the critical section, sends take request to all replicas
         ResponseCollector takeCollector = new ResponseCollector();
+        exitTakeRequest exitTake = TupleSpacesOuterClass.exitTakeRequest.newBuilder().setSearchPattern(searchPattern).setClientId(client_id).build();
         for(int i = 0; i < numServers; i++){
             debug("Sending take request to replica: " + i);
             if (splitDelay.length == 3) {
-                getStubWithDelay(splitDelay[i], i).take(request,new TakeObserver(takeCollector)); 
+                getStubWithDelay(splitDelay[i], i).exitTake(exitTake,new ExitTakeObserver(takeCollector)); 
             } else{
-                getStubWithDelay("", i).take(request,new TakeObserver(takeCollector));
+                getStubWithDelay("", i).exitTake(exitTake,new ExitTakeObserver(takeCollector));
             }
         } 
 
@@ -218,6 +221,7 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     }
 
     public void exit(){
-       
+        for (ManagedChannel ch : channels)
+            ch.shutdown();
     }
 }

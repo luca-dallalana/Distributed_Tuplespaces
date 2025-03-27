@@ -170,6 +170,37 @@ public final class TupleSpacesGrpc {
     return getEnterTakeMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeRequest,
+      pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeResponse> getExitTakeMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "exitTake",
+      requestType = pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeRequest.class,
+      responseType = pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeRequest,
+      pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeResponse> getExitTakeMethod() {
+    io.grpc.MethodDescriptor<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeRequest, pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeResponse> getExitTakeMethod;
+    if ((getExitTakeMethod = TupleSpacesGrpc.getExitTakeMethod) == null) {
+      synchronized (TupleSpacesGrpc.class) {
+        if ((getExitTakeMethod = TupleSpacesGrpc.getExitTakeMethod) == null) {
+          TupleSpacesGrpc.getExitTakeMethod = getExitTakeMethod =
+              io.grpc.MethodDescriptor.<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeRequest, pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "exitTake"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new TupleSpacesMethodDescriptorSupplier("exitTake"))
+              .build();
+        }
+      }
+    }
+    return getExitTakeMethod;
+  }
+
   /**
    * Creates a new async stub that supports all call types for the service
    */
@@ -256,6 +287,13 @@ public final class TupleSpacesGrpc {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getEnterTakeMethod(), responseObserver);
     }
 
+    /**
+     */
+    public void exitTake(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeRequest request,
+        io.grpc.stub.StreamObserver<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getExitTakeMethod(), responseObserver);
+    }
+
     @java.lang.Override public final io.grpc.ServerServiceDefinition bindService() {
       return io.grpc.ServerServiceDefinition.builder(getServiceDescriptor())
           .addMethod(
@@ -293,6 +331,13 @@ public final class TupleSpacesGrpc {
                 pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest,
                 pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse>(
                   this, METHODID_ENTER_TAKE)))
+          .addMethod(
+            getExitTakeMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+              new MethodHandlers<
+                pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeRequest,
+                pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeResponse>(
+                  this, METHODID_EXIT_TAKE)))
           .build();
     }
   }
@@ -353,6 +398,14 @@ public final class TupleSpacesGrpc {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getEnterTakeMethod(), getCallOptions()), request, responseObserver);
     }
+
+    /**
+     */
+    public void exitTake(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeRequest request,
+        io.grpc.stub.StreamObserver<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getExitTakeMethod(), getCallOptions()), request, responseObserver);
+    }
   }
 
   /**
@@ -405,6 +458,13 @@ public final class TupleSpacesGrpc {
     public pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse enterTake(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getEnterTakeMethod(), getCallOptions(), request);
+    }
+
+    /**
+     */
+    public pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeResponse exitTake(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getExitTakeMethod(), getCallOptions(), request);
     }
   }
 
@@ -464,6 +524,14 @@ public final class TupleSpacesGrpc {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getEnterTakeMethod(), getCallOptions()), request);
     }
+
+    /**
+     */
+    public com.google.common.util.concurrent.ListenableFuture<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeResponse> exitTake(
+        pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getExitTakeMethod(), getCallOptions()), request);
+    }
   }
 
   private static final int METHODID_PUT = 0;
@@ -471,6 +539,7 @@ public final class TupleSpacesGrpc {
   private static final int METHODID_TAKE = 2;
   private static final int METHODID_GET_TUPLE_SPACES_STATE = 3;
   private static final int METHODID_ENTER_TAKE = 4;
+  private static final int METHODID_EXIT_TAKE = 5;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -508,6 +577,10 @@ public final class TupleSpacesGrpc {
         case METHODID_ENTER_TAKE:
           serviceImpl.enterTake((pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest) request,
               (io.grpc.stub.StreamObserver<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse>) responseObserver);
+          break;
+        case METHODID_EXIT_TAKE:
+          serviceImpl.exitTake((pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeRequest) request,
+              (io.grpc.stub.StreamObserver<pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeResponse>) responseObserver);
           break;
         default:
           throw new AssertionError();
@@ -575,6 +648,7 @@ public final class TupleSpacesGrpc {
               .addMethod(getTakeMethod())
               .addMethod(getGetTupleSpacesStateMethod())
               .addMethod(getEnterTakeMethod())
+              .addMethod(getExitTakeMethod())
               .build();
         }
       }
