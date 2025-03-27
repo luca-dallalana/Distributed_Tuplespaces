@@ -149,20 +149,60 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         // calculates voter set (2 replicas)
         int[] voterSet = {client_id % 3, (client_id + 1) % 3};
 
-        enterTakeRequest enterTake = enterTakeRequest.newBuilder().setSearchPattern(searchPattern).build();
-        // sends request to enter critical section to the replicas in its voting set
-        for(int replicaId : voterSet){
-            debug("Sending enter critical secction request to replica: " + replicaId);
-            stubs[replicaId].enterTake(enterTake, new EnterTakeObserver(enterTakeCollector));
-        }
+        int backoffTime = 100;
+        boolean foundIntersection = false;
 
-        // waits for response of the 2 replicas
-        try {
-            enterTakeCollector.waitUntilReceived(2); 
-        } catch (InterruptedException e) {
-            responseObserver.onError(e);
+        while(!foundIntersection){
+            enterTakeRequest enterTake = enterTakeRequest.newBuilder()
+            .setSearchPattern(searchPattern)
+            .build();
+
+            // sends request to enter critical section to the replicas in its voting set
+            for (int replicaId : voterSet) {
+                debug("Sending enter critical section request to replica: " + replicaId);
+                stubs[replicaId].enterTake(enterTake, new EnterTakeObserver(enterTakeCollector));
+            }
+            
+            // waits for response of the 2 replicas
+            try {
+                enterTakeCollector.waitUntilReceived(2);
+            } catch (InterruptedException e) {
+                responseObserver.onError(e);
+                return;
+            }
+            
+            debug("Access to critical section was granted");
+            response = enterTakeCollector.getResponses();
+            
+            if (response == null) {
+                ResponseCollector takeCollector = new ResponseCollector();
+                // sends request with null content so server unlocks the tuples
+                exitTakeRequest exitTake = TupleSpacesOuterClass.exitTakeRequest.newBuilder().setSearchPattern("")
+                .setClientId(clientId)
+                .build();
+
+                for(int i = 0; i < numServers; i++){
+                    debug("Sending take request to replica: " + i);
+                    if (splitDelay.length == 3) {
+                        getStubWithDelay(splitDelay[i], i).exitTake(exitTake,new ExitTakeObserver(takeCollector)); 
+                    } else{
+                        getStubWithDelay("", i).exitTake(exitTake,new ExitTakeObserver(takeCollector));
+                    }
+                } 
+
+                try {
+                    debug("Intersection not found, applying exponential backoff: " + backoffTime + "ms");
+                    Thread.sleep(backoffTime);
+                } catch (InterruptedException e) {
+                    responseObserver.onError(e);
+                    return;
+                }
+                backoffTime *= 2; 
+                continue;
+            }
+            
+            foundIntersection = true;
         }
-        debug("Access to critical secction was added");
 
         // after being granted access to the critical section, sends take request to all replicas
         ResponseCollector takeCollector = new ResponseCollector();
