@@ -174,7 +174,9 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
             debug("Access to critical section was granted");
             response = enterTakeCollector.getResponses();
             
-            if (response == null) {
+            String intersection = getIntersection(response);
+
+            if (intersection.isEmpty()) {
                 ResponseCollector takeCollector = new ResponseCollector();
                 // sends request with null content so server unlocks the tuples
                 exitTakeRequest exitTake = TupleSpacesOuterClass.exitTakeRequest.newBuilder().setSearchPattern("")
@@ -260,6 +262,25 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         responseObserver.onCompleted();
     }
 
+    public String getIntersection(String responses){
+        // Creates an array with the responses content
+        String[] elements = responses.split(" ");
+        
+        Set<String> intersectionSet = new HashSet<>(Arrays.asList(elements[0].split("/")));
+
+        for (int i = 1; i < elements.length; i++) {
+            Set<String> currentSet = new HashSet<>(Arrays.asList(elements[i].split("/")));
+            intersectionSet.retainAll(currentSet);  // Contains common elements
+        }
+
+        // Returns first element found if there is intersection
+        if (!intersectionSet.isEmpty()) {
+            return intersectionSet.iterator().next(); 
+        }
+
+        return "";  // No intersection
+    }
+    
     public void exit(){
         for (ManagedChannel ch : channels)
             ch.shutdown();
