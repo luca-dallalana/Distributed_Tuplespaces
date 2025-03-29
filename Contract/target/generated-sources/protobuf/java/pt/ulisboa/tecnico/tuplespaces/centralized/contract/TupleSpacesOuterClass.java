@@ -4429,6 +4429,12 @@ public final class TupleSpacesOuterClass {
      */
     com.google.protobuf.ByteString
         getSearchPatternBytes();
+
+    /**
+     * <code>int32 clientId = 2;</code>
+     * @return The clientId.
+     */
+    int getClientId();
   }
   /**
    * Protobuf type {@code pt.ulisboa.tecnico.tuplespaces.centralized.contract.enterTakeRequest}
@@ -4480,6 +4486,11 @@ public final class TupleSpacesOuterClass {
               java.lang.String s = input.readStringRequireUtf8();
 
               searchPattern_ = s;
+              break;
+            }
+            case 16: {
+
+              clientId_ = input.readInt32();
               break;
             }
             default: {
@@ -4554,6 +4565,17 @@ public final class TupleSpacesOuterClass {
       }
     }
 
+    public static final int CLIENTID_FIELD_NUMBER = 2;
+    private int clientId_;
+    /**
+     * <code>int32 clientId = 2;</code>
+     * @return The clientId.
+     */
+    @java.lang.Override
+    public int getClientId() {
+      return clientId_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -4571,6 +4593,9 @@ public final class TupleSpacesOuterClass {
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(searchPattern_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, searchPattern_);
       }
+      if (clientId_ != 0) {
+        output.writeInt32(2, clientId_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -4582,6 +4607,10 @@ public final class TupleSpacesOuterClass {
       size = 0;
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(searchPattern_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, searchPattern_);
+      }
+      if (clientId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, clientId_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -4600,6 +4629,8 @@ public final class TupleSpacesOuterClass {
 
       if (!getSearchPattern()
           .equals(other.getSearchPattern())) return false;
+      if (getClientId()
+          != other.getClientId()) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -4613,6 +4644,8 @@ public final class TupleSpacesOuterClass {
       hash = (19 * hash) + getDescriptor().hashCode();
       hash = (37 * hash) + SEARCHPATTERN_FIELD_NUMBER;
       hash = (53 * hash) + getSearchPattern().hashCode();
+      hash = (37 * hash) + CLIENTID_FIELD_NUMBER;
+      hash = (53 * hash) + getClientId();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -4748,6 +4781,8 @@ public final class TupleSpacesOuterClass {
         super.clear();
         searchPattern_ = "";
 
+        clientId_ = 0;
+
         return this;
       }
 
@@ -4775,6 +4810,7 @@ public final class TupleSpacesOuterClass {
       public pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest buildPartial() {
         pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest result = new pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest(this);
         result.searchPattern_ = searchPattern_;
+        result.clientId_ = clientId_;
         onBuilt();
         return result;
       }
@@ -4826,6 +4862,9 @@ public final class TupleSpacesOuterClass {
         if (!other.getSearchPattern().isEmpty()) {
           searchPattern_ = other.searchPattern_;
           onChanged();
+        }
+        if (other.getClientId() != 0) {
+          setClientId(other.getClientId());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -4931,6 +4970,37 @@ public final class TupleSpacesOuterClass {
         onChanged();
         return this;
       }
+
+      private int clientId_ ;
+      /**
+       * <code>int32 clientId = 2;</code>
+       * @return The clientId.
+       */
+      @java.lang.Override
+      public int getClientId() {
+        return clientId_;
+      }
+      /**
+       * <code>int32 clientId = 2;</code>
+       * @param value The clientId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setClientId(int value) {
+        
+        clientId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 clientId = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearClientId() {
+        
+        clientId_ = 0;
+        onChanged();
+        return this;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -4989,10 +5059,16 @@ public final class TupleSpacesOuterClass {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>bool granted = 1;</code>
-     * @return The granted.
+     * <code>string match = 1;</code>
+     * @return The match.
      */
-    boolean getGranted();
+    java.lang.String getMatch();
+    /**
+     * <code>string match = 1;</code>
+     * @return The bytes for match.
+     */
+    com.google.protobuf.ByteString
+        getMatchBytes();
   }
   /**
    * Protobuf type {@code pt.ulisboa.tecnico.tuplespaces.centralized.contract.enterTakeResponse}
@@ -5007,6 +5083,7 @@ public final class TupleSpacesOuterClass {
       super(builder);
     }
     private enterTakeResponse() {
+      match_ = "";
     }
 
     @java.lang.Override
@@ -5039,9 +5116,10 @@ public final class TupleSpacesOuterClass {
             case 0:
               done = true;
               break;
-            case 8: {
+            case 10: {
+              java.lang.String s = input.readStringRequireUtf8();
 
-              granted_ = input.readBool();
+              match_ = s;
               break;
             }
             default: {
@@ -5078,15 +5156,42 @@ public final class TupleSpacesOuterClass {
               pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse.class, pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse.Builder.class);
     }
 
-    public static final int GRANTED_FIELD_NUMBER = 1;
-    private boolean granted_;
+    public static final int MATCH_FIELD_NUMBER = 1;
+    private volatile java.lang.Object match_;
     /**
-     * <code>bool granted = 1;</code>
-     * @return The granted.
+     * <code>string match = 1;</code>
+     * @return The match.
      */
     @java.lang.Override
-    public boolean getGranted() {
-      return granted_;
+    public java.lang.String getMatch() {
+      java.lang.Object ref = match_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        match_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string match = 1;</code>
+     * @return The bytes for match.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getMatchBytes() {
+      java.lang.Object ref = match_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        match_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
     }
 
     private byte memoizedIsInitialized = -1;
@@ -5103,8 +5208,8 @@ public final class TupleSpacesOuterClass {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (granted_ != false) {
-        output.writeBool(1, granted_);
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(match_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, match_);
       }
       unknownFields.writeTo(output);
     }
@@ -5115,9 +5220,8 @@ public final class TupleSpacesOuterClass {
       if (size != -1) return size;
 
       size = 0;
-      if (granted_ != false) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBoolSize(1, granted_);
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(match_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, match_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -5134,8 +5238,8 @@ public final class TupleSpacesOuterClass {
       }
       pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse other = (pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse) obj;
 
-      if (getGranted()
-          != other.getGranted()) return false;
+      if (!getMatch()
+          .equals(other.getMatch())) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -5147,9 +5251,8 @@ public final class TupleSpacesOuterClass {
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
-      hash = (37 * hash) + GRANTED_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
-          getGranted());
+      hash = (37 * hash) + MATCH_FIELD_NUMBER;
+      hash = (53 * hash) + getMatch().hashCode();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -5283,7 +5386,7 @@ public final class TupleSpacesOuterClass {
       @java.lang.Override
       public Builder clear() {
         super.clear();
-        granted_ = false;
+        match_ = "";
 
         return this;
       }
@@ -5311,7 +5414,7 @@ public final class TupleSpacesOuterClass {
       @java.lang.Override
       public pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse buildPartial() {
         pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse result = new pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse(this);
-        result.granted_ = granted_;
+        result.match_ = match_;
         onBuilt();
         return result;
       }
@@ -5360,8 +5463,9 @@ public final class TupleSpacesOuterClass {
 
       public Builder mergeFrom(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse other) {
         if (other == pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse.getDefaultInstance()) return this;
-        if (other.getGranted() != false) {
-          setGranted(other.getGranted());
+        if (!other.getMatch().isEmpty()) {
+          match_ = other.match_;
+          onChanged();
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -5392,33 +5496,78 @@ public final class TupleSpacesOuterClass {
         return this;
       }
 
-      private boolean granted_ ;
+      private java.lang.Object match_ = "";
       /**
-       * <code>bool granted = 1;</code>
-       * @return The granted.
+       * <code>string match = 1;</code>
+       * @return The match.
        */
-      @java.lang.Override
-      public boolean getGranted() {
-        return granted_;
+      public java.lang.String getMatch() {
+        java.lang.Object ref = match_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          match_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
       }
       /**
-       * <code>bool granted = 1;</code>
-       * @param value The granted to set.
+       * <code>string match = 1;</code>
+       * @return The bytes for match.
+       */
+      public com.google.protobuf.ByteString
+          getMatchBytes() {
+        java.lang.Object ref = match_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          match_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string match = 1;</code>
+       * @param value The match to set.
        * @return This builder for chaining.
        */
-      public Builder setGranted(boolean value) {
-        
-        granted_ = value;
+      public Builder setMatch(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        match_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>bool granted = 1;</code>
+       * <code>string match = 1;</code>
        * @return This builder for chaining.
        */
-      public Builder clearGranted() {
+      public Builder clearMatch() {
         
-        granted_ = false;
+        match_ = getDefaultInstance().getMatch();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string match = 1;</code>
+       * @param value The bytes for match to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMatchBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        match_ = value;
         onChanged();
         return this;
       }
@@ -6763,35 +6912,35 @@ public final class TupleSpacesOuterClass {
       "rchPattern\030\001 \001(\t\022\020\n\010clientId\030\002 \001(\005\"\036\n\014Ta" +
       "keResponse\022\016\n\006result\030\001 \001(\t\"\034\n\032getTupleSp" +
       "acesStateRequest\",\n\033getTupleSpacesStateR" +
-      "esponse\022\r\n\005tuple\030\001 \003(\t\")\n\020enterTakeReque" +
-      "st\022\025\n\rsearchPattern\030\001 \001(\t\"$\n\021enterTakeRe" +
-      "sponse\022\017\n\007granted\030\001 \001(\010\":\n\017exitTakeReque" +
+      "esponse\022\r\n\005tuple\030\001 \003(\t\";\n\020enterTakeReque" +
       "st\022\025\n\rsearchPattern\030\001 \001(\t\022\020\n\010clientId\030\002 " +
-      "\001(\005\"\"\n\020exitTakeResponse\022\016\n\006result\030\001 \001(\t2" +
-      "\246\007\n\013TupleSpaces\022\210\001\n\003put\022?.pt.ulisboa.tec" +
-      "nico.tuplespaces.centralized.contract.Pu" +
-      "tRequest\032@.pt.ulisboa.tecnico.tuplespace" +
-      "s.centralized.contract.PutResponse\022\213\001\n\004r" +
-      "ead\022@.pt.ulisboa.tecnico.tuplespaces.cen" +
-      "tralized.contract.ReadRequest\032A.pt.ulisb" +
-      "oa.tecnico.tuplespaces.centralized.contr" +
-      "act.ReadResponse\022\213\001\n\004take\022@.pt.ulisboa.t" +
-      "ecnico.tuplespaces.centralized.contract." +
-      "TakeRequest\032A.pt.ulisboa.tecnico.tuplesp" +
-      "aces.centralized.contract.TakeResponse\022\270" +
-      "\001\n\023getTupleSpacesState\022O.pt.ulisboa.tecn" +
-      "ico.tuplespaces.centralized.contract.get" +
-      "TupleSpacesStateRequest\032P.pt.ulisboa.tec" +
-      "nico.tuplespaces.centralized.contract.ge" +
-      "tTupleSpacesStateResponse\022\232\001\n\tenterTake\022" +
-      "E.pt.ulisboa.tecnico.tuplespaces.central" +
-      "ized.contract.enterTakeRequest\032F.pt.ulis" +
-      "boa.tecnico.tuplespaces.centralized.cont" +
-      "ract.enterTakeResponse\022\227\001\n\010exitTake\022D.pt" +
-      ".ulisboa.tecnico.tuplespaces.centralized" +
-      ".contract.exitTakeRequest\032E.pt.ulisboa.t" +
-      "ecnico.tuplespaces.centralized.contract." +
-      "exitTakeResponseb\006proto3"
+      "\001(\005\"\"\n\021enterTakeResponse\022\r\n\005match\030\001 \001(\t\"" +
+      ":\n\017exitTakeRequest\022\025\n\rsearchPattern\030\001 \001(" +
+      "\t\022\020\n\010clientId\030\002 \001(\005\"\"\n\020exitTakeResponse\022" +
+      "\016\n\006result\030\001 \001(\t2\246\007\n\013TupleSpaces\022\210\001\n\003put\022" +
+      "?.pt.ulisboa.tecnico.tuplespaces.central" +
+      "ized.contract.PutRequest\032@.pt.ulisboa.te" +
+      "cnico.tuplespaces.centralized.contract.P" +
+      "utResponse\022\213\001\n\004read\022@.pt.ulisboa.tecnico" +
+      ".tuplespaces.centralized.contract.ReadRe" +
+      "quest\032A.pt.ulisboa.tecnico.tuplespaces.c" +
+      "entralized.contract.ReadResponse\022\213\001\n\004tak" +
+      "e\022@.pt.ulisboa.tecnico.tuplespaces.centr" +
+      "alized.contract.TakeRequest\032A.pt.ulisboa" +
+      ".tecnico.tuplespaces.centralized.contrac" +
+      "t.TakeResponse\022\270\001\n\023getTupleSpacesState\022O" +
+      ".pt.ulisboa.tecnico.tuplespaces.centrali" +
+      "zed.contract.getTupleSpacesStateRequest\032" +
+      "P.pt.ulisboa.tecnico.tuplespaces.central" +
+      "ized.contract.getTupleSpacesStateRespons" +
+      "e\022\232\001\n\tenterTake\022E.pt.ulisboa.tecnico.tup" +
+      "lespaces.centralized.contract.enterTakeR" +
+      "equest\032F.pt.ulisboa.tecnico.tuplespaces." +
+      "centralized.contract.enterTakeResponse\022\227" +
+      "\001\n\010exitTake\022D.pt.ulisboa.tecnico.tuplesp" +
+      "aces.centralized.contract.exitTakeReques" +
+      "t\032E.pt.ulisboa.tecnico.tuplespaces.centr" +
+      "alized.contract.exitTakeResponseb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -6851,13 +7000,13 @@ public final class TupleSpacesOuterClass {
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_enterTakeRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_enterTakeRequest_descriptor,
-        new java.lang.String[] { "SearchPattern", });
+        new java.lang.String[] { "SearchPattern", "ClientId", });
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_enterTakeResponse_descriptor =
       getDescriptor().getMessageTypes().get(9);
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_enterTakeResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_enterTakeResponse_descriptor,
-        new java.lang.String[] { "Granted", });
+        new java.lang.String[] { "Match", });
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_exitTakeRequest_descriptor =
       getDescriptor().getMessageTypes().get(10);
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_exitTakeRequest_fieldAccessorTable = new

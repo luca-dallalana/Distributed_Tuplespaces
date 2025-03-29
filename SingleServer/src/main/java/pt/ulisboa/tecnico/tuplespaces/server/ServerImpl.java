@@ -8,10 +8,10 @@ import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutResponse;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadResponse;
-import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.TakeRequest;
-import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.TakeResponse;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeResponse;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeRequest;
+import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeResponse;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateResponse;
 import pt.ulisboa.tecnico.tuplespaces.server.domain.ServerState;
@@ -84,7 +84,7 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     }
 
     @Override
-    public void take(TakeRequest request, StreamObserver<TakeResponse> responseObserver){
+    public void exitTake(exitTakeRequest request, StreamObserver<exitTakeResponse> responseObserver){
         String delay = HeaderServerInterceptor.DELAY_CONTEXT_KEY.get();
         if((delay != null)){
             int delayValue = Integer.parseInt(delay);
@@ -98,11 +98,12 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
             }
         }
         String searchPattern = request.getSearchPattern();
+        int clientId = request.getClientId();
         serverState.debug("Search pattern from TakeRequest:" + searchPattern);
 
-        String result = serverState.take(searchPattern);
+        String result = serverState.exitTake(searchPattern,clientId);
 
-        TakeResponse response = TakeResponse.newBuilder().setResult(result).build();
+        exitTakeResponse response = exitTakeResponse.newBuilder().setResult(result).build();
 
         responseObserver.onNext(response);
         serverState.debug("Sending the take response to the client");
@@ -131,10 +132,11 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     @Override
     public void enterTake(enterTakeRequest request, StreamObserver<enterTakeResponse> responObserver){
         String searchPattern = request.getSearchPattern();
+        int clientId = request.getClientId();
         serverState.debug("Trying to enterTake with: " + searchPattern);
-        Boolean result = serverState.enterTake(searchPattern);
+        String result = serverState.enterTake(searchPattern,clientId);
 
-        enterTakeResponse response = enterTakeResponse.newBuilder().setGranted(result).build();
+        enterTakeResponse response = enterTakeResponse.newBuilder().setMatch(result).build();
 
         responObserver.onNext(response);
         serverState.debug("Sending the enterTake response to the client");

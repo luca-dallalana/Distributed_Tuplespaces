@@ -83,7 +83,24 @@ public class ServerState {
   }
 
   // take exit
-  public String take(String pattern) {}
+  public String exitTake(String tuple, int clientId) {
+    synchronized (this) {
+
+      if(tuple != null){
+        int objectId = System.identityHashCode(tuple);
+        // removes tuple from list and hashmap
+        tuples.remove(tuple);
+        votedTuples.remove(objectId);
+      }
+      // releases all tuples that were locked for the request
+      votedTuples.forEach((key, value) -> {
+        if(value.equals(clientId)){
+          votedTuples.replace(key, -1);
+        }
+      });
+    }
+    return tuple;
+  }
 
   public List<String> getTupleSpacesState() {
     synchronized (this) { 
@@ -91,6 +108,28 @@ public class ServerState {
     }
   }
 
-  public boolean enterTake(String searchPattern){}
+  public String enterTake(String searchPattern, int clientId){
+    String allMatches = new String();
+    for (String tuple : this.tuples){
+      synchronized (this) { 
+        // checks if tuple matches pattern
+        if (tuple.matches(searchPattern)) {
+          debug("Found matching tuple:" + tuple);
+          int objectID = System.identityHashCode(tuple);
+          // checks if tuple isn't locked
+          if(votedTuples.get(objectID) == -1){
+            
+            // locks the matching tuple
+            votedTuples.replace(objectID, clientId);
+            // adds matching tuple to response
+            allMatches = allMatches.concat(tuple);
+          }
+        }
+      }
+    }
+    // adds / to distinguish matching tuples from other replicas
+    allMatches = allMatches.concat("/");
+    return allMatches;
+  }
 
 }

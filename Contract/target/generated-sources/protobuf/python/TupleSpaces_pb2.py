@@ -14,7 +14,7 @@ _sym_db = _symbol_database.Default()
 from google.protobuf import empty_pb2 as google_dot_protobuf_dot_empty__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x11TupleSpaces.proto\x12\x33pt.ulisboa.tecnico.tuplespaces.centralized.contract\x1a\x1bgoogle/protobuf/empty.proto\"\x1e\n\nPutRequest\x12\x10\n\x08newTuple\x18\x01 \x01(\t\"\r\n\x0bPutResponse\"$\n\x0bReadRequest\x12\x15\n\rsearchPattern\x18\x01 \x01(\t\"\x1e\n\x0cReadResponse\x12\x0e\n\x06result\x18\x01 \x01(\t\"6\n\x0bTakeRequest\x12\x15\n\rsearchPattern\x18\x01 \x01(\t\x12\x10\n\x08\x63lientId\x18\x02 \x01(\x05\"\x1e\n\x0cTakeResponse\x12\x0e\n\x06result\x18\x01 \x01(\t\"\x1c\n\x1agetTupleSpacesStateRequest\",\n\x1bgetTupleSpacesStateResponse\x12\r\n\x05tuple\x18\x01 \x03(\t\")\n\x10\x65nterTakeRequest\x12\x15\n\rsearchPattern\x18\x01 \x01(\t\"$\n\x11\x65nterTakeResponse\x12\x0f\n\x07granted\x18\x01 \x01(\x08\":\n\x0f\x65xitTakeRequest\x12\x15\n\rsearchPattern\x18\x01 \x01(\t\x12\x10\n\x08\x63lientId\x18\x02 \x01(\x05\"\"\n\x10\x65xitTakeResponse\x12\x0e\n\x06result\x18\x01 \x01(\t2\xa6\x07\n\x0bTupleSpaces\x12\x88\x01\n\x03put\x12?.pt.ulisboa.tecnico.tuplespaces.centralized.contract.PutRequest\x1a@.pt.ulisboa.tecnico.tuplespaces.centralized.contract.PutResponse\x12\x8b\x01\n\x04read\x12@.pt.ulisboa.tecnico.tuplespaces.centralized.contract.ReadRequest\x1a\x41.pt.ulisboa.tecnico.tuplespaces.centralized.contract.ReadResponse\x12\x8b\x01\n\x04take\x12@.pt.ulisboa.tecnico.tuplespaces.centralized.contract.TakeRequest\x1a\x41.pt.ulisboa.tecnico.tuplespaces.centralized.contract.TakeResponse\x12\xb8\x01\n\x13getTupleSpacesState\x12O.pt.ulisboa.tecnico.tuplespaces.centralized.contract.getTupleSpacesStateRequest\x1aP.pt.ulisboa.tecnico.tuplespaces.centralized.contract.getTupleSpacesStateResponse\x12\x9a\x01\n\tenterTake\x12\x45.pt.ulisboa.tecnico.tuplespaces.centralized.contract.enterTakeRequest\x1a\x46.pt.ulisboa.tecnico.tuplespaces.centralized.contract.enterTakeResponse\x12\x97\x01\n\x08\x65xitTake\x12\x44.pt.ulisboa.tecnico.tuplespaces.centralized.contract.exitTakeRequest\x1a\x45.pt.ulisboa.tecnico.tuplespaces.centralized.contract.exitTakeResponseb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x11TupleSpaces.proto\x12\x33pt.ulisboa.tecnico.tuplespaces.centralized.contract\x1a\x1bgoogle/protobuf/empty.proto\"\x1e\n\nPutRequest\x12\x10\n\x08newTuple\x18\x01 \x01(\t\"\r\n\x0bPutResponse\"$\n\x0bReadRequest\x12\x15\n\rsearchPattern\x18\x01 \x01(\t\"\x1e\n\x0cReadResponse\x12\x0e\n\x06result\x18\x01 \x01(\t\"6\n\x0bTakeRequest\x12\x15\n\rsearchPattern\x18\x01 \x01(\t\x12\x10\n\x08\x63lientId\x18\x02 \x01(\x05\"\x1e\n\x0cTakeResponse\x12\x0e\n\x06result\x18\x01 \x01(\t\"\x1c\n\x1agetTupleSpacesStateRequest\",\n\x1bgetTupleSpacesStateResponse\x12\r\n\x05tuple\x18\x01 \x03(\t\";\n\x10\x65nterTakeRequest\x12\x15\n\rsearchPattern\x18\x01 \x01(\t\x12\x10\n\x08\x63lientId\x18\x02 \x01(\x05\"\"\n\x11\x65nterTakeResponse\x12\r\n\x05match\x18\x01 \x01(\t\":\n\x0f\x65xitTakeRequest\x12\x15\n\rsearchPattern\x18\x01 \x01(\t\x12\x10\n\x08\x63lientId\x18\x02 \x01(\x05\"\"\n\x10\x65xitTakeResponse\x12\x0e\n\x06result\x18\x01 \x01(\t2\xa6\x07\n\x0bTupleSpaces\x12\x88\x01\n\x03put\x12?.pt.ulisboa.tecnico.tuplespaces.centralized.contract.PutRequest\x1a@.pt.ulisboa.tecnico.tuplespaces.centralized.contract.PutResponse\x12\x8b\x01\n\x04read\x12@.pt.ulisboa.tecnico.tuplespaces.centralized.contract.ReadRequest\x1a\x41.pt.ulisboa.tecnico.tuplespaces.centralized.contract.ReadResponse\x12\x8b\x01\n\x04take\x12@.pt.ulisboa.tecnico.tuplespaces.centralized.contract.TakeRequest\x1a\x41.pt.ulisboa.tecnico.tuplespaces.centralized.contract.TakeResponse\x12\xb8\x01\n\x13getTupleSpacesState\x12O.pt.ulisboa.tecnico.tuplespaces.centralized.contract.getTupleSpacesStateRequest\x1aP.pt.ulisboa.tecnico.tuplespaces.centralized.contract.getTupleSpacesStateResponse\x12\x9a\x01\n\tenterTake\x12\x45.pt.ulisboa.tecnico.tuplespaces.centralized.contract.enterTakeRequest\x1a\x46.pt.ulisboa.tecnico.tuplespaces.centralized.contract.enterTakeResponse\x12\x97\x01\n\x08\x65xitTake\x12\x44.pt.ulisboa.tecnico.tuplespaces.centralized.contract.exitTakeRequest\x1a\x45.pt.ulisboa.tecnico.tuplespaces.centralized.contract.exitTakeResponseb\x06proto3')
 
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, globals())
 _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'TupleSpaces_pb2', globals())
@@ -38,13 +38,13 @@ if _descriptor._USE_C_DESCRIPTORS == False:
   _GETTUPLESPACESSTATERESPONSE._serialized_start=338
   _GETTUPLESPACESSTATERESPONSE._serialized_end=382
   _ENTERTAKEREQUEST._serialized_start=384
-  _ENTERTAKEREQUEST._serialized_end=425
-  _ENTERTAKERESPONSE._serialized_start=427
-  _ENTERTAKERESPONSE._serialized_end=463
-  _EXITTAKEREQUEST._serialized_start=465
-  _EXITTAKEREQUEST._serialized_end=523
-  _EXITTAKERESPONSE._serialized_start=525
-  _EXITTAKERESPONSE._serialized_end=559
-  _TUPLESPACES._serialized_start=562
-  _TUPLESPACES._serialized_end=1496
+  _ENTERTAKEREQUEST._serialized_end=443
+  _ENTERTAKERESPONSE._serialized_start=445
+  _ENTERTAKERESPONSE._serialized_end=479
+  _EXITTAKEREQUEST._serialized_start=481
+  _EXITTAKEREQUEST._serialized_end=539
+  _EXITTAKERESPONSE._serialized_start=541
+  _EXITTAKERESPONSE._serialized_end=575
+  _TUPLESPACES._serialized_start=578
+  _TUPLESPACES._serialized_end=1512
 # @@protoc_insertion_point(module_scope)

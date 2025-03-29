@@ -31,9 +31,10 @@ message getTupleSpacesStateResponse {
 
 message enterTakeRequest {
   string searchPattern = 1;
+  int32 clientId = 2;
 }
 message enterTakeResponse {
-  bool granted = 1;
+  string match = 1;
 }
 
 message exitTakeRequest{
