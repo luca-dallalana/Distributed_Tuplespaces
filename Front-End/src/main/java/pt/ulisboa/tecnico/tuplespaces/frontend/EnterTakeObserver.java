@@ -23,7 +23,7 @@ public class EnterTakeObserver implements StreamObserver<enterTakeResponse> {
 
     @Override
     public void onCompleted(){
-        System.out.println("Lock request completed");
+        System.out.println("Take enter request completed");
     }
 
 }

@@ -143,19 +143,19 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         String[] splitDelay = delayString.split(" ");
         debug("Received delay: " + delayString);
         
-        ResponseCollector enterTakeCollector = new ResponseCollector();
         int client_id = request.getClientId();
         String searchPattern = request.getSearchPattern();
-
+        
         // calculates voter set (2 replicas)
         int[] voterSet = {client_id % 3, (client_id + 1) % 3};
-
         int backoffTime = 100;
-
-
+        
+        
         while(true){
+            // starts take enter phase
+            ResponseCollector enterTakeCollector = new ResponseCollector();
             enterTakeRequest enterTake = enterTakeRequest.newBuilder()
-            .setSearchPattern(searchPattern)
+            .setSearchPattern(searchPattern).setClientId(client_id)
             .build();
 
             // sends request to enter critical section to the replicas in its voting set
@@ -257,10 +257,11 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     }
 
     public String getIntersection(String responses){
-        // Creates an array with the responses content
-        System.out.println("Received matches: " + responses);
+        // Creates an array with the responses content, / is used to separate responses from different replicas
         String[] elements = responses.split("/");
-        
+        if(elements.length == 0){
+            return "";
+        }
         Set<String> intersectionSet = new HashSet<>(Arrays.asList(elements[0].split("(?=<)")));
 
         for (int i = 1; i < elements.length; i++) {

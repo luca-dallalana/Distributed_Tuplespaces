@@ -33,7 +33,7 @@ public class ServerState {
     debug("Notifying all clients of a new inserted tuple:" + tuple);
 
     // Gets object id for this tuple
-    int objectId = System.identityHashCode(tuple);
+    int objectId = tuple.hashCode();
     // Adds tuple to the hashmap for take operation
     votedTuples.put(objectId, -1);
 
@@ -86,15 +86,18 @@ public class ServerState {
   public String exitTake(String tuple, int clientId) {
     synchronized (this) {
 
-      if(tuple != ""){
-        int objectId = System.identityHashCode(tuple);
+      if(!tuple.isEmpty()){
+        int objectId = tuple.hashCode();
+        System.out.println("objectID: " + objectId);
         // removes tuple from list and hashmap
         tuples.remove(tuple);
         votedTuples.remove(objectId);
+
       }
       // releases all tuples that were locked for the request
       votedTuples.forEach((key, value) -> {
         if(value.equals(clientId)){
+          debug("released: " + key);
           votedTuples.replace(key, -1);
         }
       });
@@ -111,16 +114,18 @@ public class ServerState {
   public String enterTake(String searchPattern, int clientId){
     String allMatches = new String();
     for (String tuple : this.tuples){
+      System.out.println("tuple: " + tuple);
       synchronized (this) { 
         // checks if tuple matches pattern
         if (tuple.matches(searchPattern)) {
-          System.out.println("Found matching tuple:" + tuple);
-          int objectID = System.identityHashCode(tuple);
+          debug("Found matching tuple:" + tuple);
+          int objectID = tuple.hashCode();
           // checks if tuple isn't locked
           if(votedTuples.get(objectID) == -1){
             
             // locks the matching tuple
             votedTuples.replace(objectID, clientId);
+            debug("locked: " + objectID );
             // adds matching tuple to response
             allMatches = allMatches.concat(tuple);
           }
