@@ -13,10 +13,7 @@ public class EnterTakeObserver implements StreamObserver<enterTakeResponse> {
 
     @Override
     public void onNext(enterTakeResponse resp){
-        if(resp.getGranted() == true){
-            collector.addEmptyResponse();
-            System.out.println("Received lock granted response");
-        }
+        collector.addResponse(resp.getMatch());
     }
 
     @Override

@@ -2,7 +2,9 @@ package pt.ulisboa.tecnico.tuplespaces.frontend;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
@@ -10,7 +12,6 @@ import io.grpc.Metadata;
 import io.grpc.stub.MetadataUtils;
 import io.grpc.stub.StreamObserver;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesGrpc;
-import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutResponse;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadRequest;
@@ -150,9 +151,9 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         int[] voterSet = {client_id % 3, (client_id + 1) % 3};
 
         int backoffTime = 100;
-        boolean foundIntersection = false;
 
-        while(!foundIntersection){
+
+        while(true){
             enterTakeRequest enterTake = enterTakeRequest.newBuilder()
             .setSearchPattern(searchPattern)
             .build();
@@ -171,67 +172,60 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
                 return;
             }
             
-            debug("Access to critical section was granted");
-            response = enterTakeCollector.getResponses();
-            
+            String response = enterTakeCollector.getResponses();
+            // finds intersection in the responses given by the 2 replicas
             String intersection = getIntersection(response);
+            System.out.println("intersection: " + intersection);
 
+            ResponseCollector takeCollector = new ResponseCollector();
+            
+            // starts take exit phase
+            exitTakeRequest exitTake = exitTakeRequest.newBuilder().setSearchPattern(intersection)
+            .setClientId(client_id)
+            .build();
+            
+            for(int i = 0; i < numServers; i++){
+                debug("Sending take request to replica: " + i);
+                if (splitDelay.length == 3) {
+                    getStubWithDelay(splitDelay[i], i).exitTake(exitTake,new ExitTakeObserver(takeCollector)); 
+                } else{
+                    getStubWithDelay("", i).exitTake(exitTake,new ExitTakeObserver(takeCollector));
+                }
+            } 
+            // waits for confirmation that the tuple was removed in all replicas
+            try {
+                takeCollector.waitUntilReceived(numServers); 
+            } catch (InterruptedException e) {
+                responseObserver.onError(e);
+            }
+            debug("Take operation completed in all replicas");
+            
+            // if there is no intersection waits before sending request again
             if (intersection.isEmpty()) {
-                ResponseCollector takeCollector = new ResponseCollector();
-                // sends request with null content so server unlocks the tuples
-                exitTakeRequest exitTake = TupleSpacesOuterClass.exitTakeRequest.newBuilder().setSearchPattern("")
-                .setClientId(clientId)
-                .build();
-
-                for(int i = 0; i < numServers; i++){
-                    debug("Sending take request to replica: " + i);
-                    if (splitDelay.length == 3) {
-                        getStubWithDelay(splitDelay[i], i).exitTake(exitTake,new ExitTakeObserver(takeCollector)); 
-                    } else{
-                        getStubWithDelay("", i).exitTake(exitTake,new ExitTakeObserver(takeCollector));
-                    }
-                } 
-
                 try {
                     debug("Intersection not found, applying exponential backoff: " + backoffTime + "ms");
                     Thread.sleep(backoffTime);
+                    backoffTime *= 2; 
                 } catch (InterruptedException e) {
                     responseObserver.onError(e);
                     return;
                 }
-                backoffTime *= 2; 
-                continue;
+            } 
+            // if there was an intersection send to the client the take response
+            else {
+                String resp = takeCollector.getResponses();
+                int endIndex = resp.indexOf(">") + 1;
+                resp = resp.substring(0, endIndex);
+        
+                TakeResponse takeResponse = TakeResponse.newBuilder().setResult(resp).build();
+                responseObserver.onNext(takeResponse);
+                responseObserver.onCompleted();
+                break;
             }
             
-            foundIntersection = true;
         }
 
-        // after being granted access to the critical section, sends take request to all replicas
-        ResponseCollector takeCollector = new ResponseCollector();
-        exitTakeRequest exitTake = TupleSpacesOuterClass.exitTakeRequest.newBuilder().setSearchPattern(searchPattern).setClientId(client_id).build();
-        for(int i = 0; i < numServers; i++){
-            debug("Sending take request to replica: " + i);
-            if (splitDelay.length == 3) {
-                getStubWithDelay(splitDelay[i], i).exitTake(exitTake,new ExitTakeObserver(takeCollector)); 
-            } else{
-                getStubWithDelay("", i).exitTake(exitTake,new ExitTakeObserver(takeCollector));
-            }
-        } 
-
-        // waits for confirmation that the tuple was removed in all replicas
-        try {
-            takeCollector.waitUntilReceived(numServers); 
-        } catch (InterruptedException e) {
-            responseObserver.onError(e);
-        }
-        debug("Take operation completed in all replicas");
-        String response = takeCollector.getResponses();
-        int endIndex = response.indexOf(">") + 1;
-        response = response.substring(0, endIndex);
-
-        TakeResponse takeResponse = TakeResponse.newBuilder().setResult(response).build();
-        responseObserver.onNext(takeResponse);
-        responseObserver.onCompleted();
+        
 
     }
 
@@ -264,12 +258,13 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
     public String getIntersection(String responses){
         // Creates an array with the responses content
-        String[] elements = responses.split(" ");
+        System.out.println("Received matches: " + responses);
+        String[] elements = responses.split("/");
         
-        Set<String> intersectionSet = new HashSet<>(Arrays.asList(elements[0].split("/")));
+        Set<String> intersectionSet = new HashSet<>(Arrays.asList(elements[0].split("(?=<)")));
 
         for (int i = 1; i < elements.length; i++) {
-            Set<String> currentSet = new HashSet<>(Arrays.asList(elements[i].split("/")));
+            Set<String> currentSet = new HashSet<>(Arrays.asList(elements[i].split("(?=<)")));
             intersectionSet.retainAll(currentSet);  // Contains common elements
         }
 

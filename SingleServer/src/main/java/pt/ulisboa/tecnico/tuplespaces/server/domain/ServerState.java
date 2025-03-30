@@ -86,7 +86,7 @@ public class ServerState {
   public String exitTake(String tuple, int clientId) {
     synchronized (this) {
 
-      if(tuple != null){
+      if(tuple != ""){
         int objectId = System.identityHashCode(tuple);
         // removes tuple from list and hashmap
         tuples.remove(tuple);
@@ -114,7 +114,7 @@ public class ServerState {
       synchronized (this) { 
         // checks if tuple matches pattern
         if (tuple.matches(searchPattern)) {
-          debug("Found matching tuple:" + tuple);
+          System.out.println("Found matching tuple:" + tuple);
           int objectID = System.identityHashCode(tuple);
           // checks if tuple isn't locked
           if(votedTuples.get(objectID) == -1){
