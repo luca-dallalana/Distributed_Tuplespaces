@@ -105,7 +105,8 @@ public class ServerState {
       votedTuples.forEach((key, value) -> {
         if(value.equals(clientId)){
           debug("released: " + key);
-          votedTuples.replace(key, -1);
+          votedTuples.put(key, -1);
+          System.out.println("released: " +key);
         }
       });
     }
@@ -130,10 +131,13 @@ public class ServerState {
             debug("Found matching tuple:" + tuple);
             int objectID = tuple.hashCode();
             // checks if tuple isn't locked
+            int currentVoted = votedTuples.get(objectID);
+            System.err.println(String.format("currentVoted: %d tuple: %s",currentVoted,tuple ));
             if(votedTuples.get(objectID) == -1){
-              
+
               // locks the matching tuple
-              votedTuples.replace(objectID, clientId);
+              votedTuples.put(objectID, clientId);
+              System.err.println(String.format("locked for: %d tuple: %s",votedTuples.get(objectID),tuple ));
               debug("locked: " + objectID );
               // adds matching tuple to response
               allMatches = allMatches.concat(tuple);
