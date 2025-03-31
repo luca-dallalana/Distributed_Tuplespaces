@@ -87,8 +87,15 @@ public class ServerState {
     synchronized (this) {
 
       if(!tuple.isEmpty()){
+        // waits for tuple to exist in replica outside voter set
+        while (!tuples.contains(tuple)) {
+          try {         
+            wait();
+          } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+          }
+        }
         int objectId = tuple.hashCode();
-        System.out.println("objectID: " + objectId);
         // removes tuple from list and hashmap
         tuples.remove(tuple);
         votedTuples.remove(objectId);
@@ -112,25 +119,38 @@ public class ServerState {
   }
 
   public String enterTake(String searchPattern, int clientId){
+    int nMatches = 0;
     String allMatches = new String();
-    for (String tuple : this.tuples){
-      System.out.println("tuple: " + tuple);
-      synchronized (this) { 
-        // checks if tuple matches pattern
-        if (tuple.matches(searchPattern)) {
-          debug("Found matching tuple:" + tuple);
-          int objectID = tuple.hashCode();
-          // checks if tuple isn't locked
-          if(votedTuples.get(objectID) == -1){
-            
-            // locks the matching tuple
-            votedTuples.replace(objectID, clientId);
-            debug("locked: " + objectID );
-            // adds matching tuple to response
-            allMatches = allMatches.concat(tuple);
+    while (true) {
+      for (String tuple : this.tuples){
+        synchronized (this) { 
+          // checks if tuple matches pattern
+          if (tuple.matches(searchPattern)) {
+            nMatches++;
+            debug("Found matching tuple:" + tuple);
+            int objectID = tuple.hashCode();
+            // checks if tuple isn't locked
+            if(votedTuples.get(objectID) == -1){
+              
+              // locks the matching tuple
+              votedTuples.replace(objectID, clientId);
+              debug("locked: " + objectID );
+              // adds matching tuple to response
+              allMatches = allMatches.concat(tuple);
+            }
           }
         }
       }
+      if(nMatches == 0){
+        try {  
+          System.out.println("waiting");    
+          synchronized(this){  
+            wait();
+          }
+        } catch (InterruptedException e) {
+          throw new RuntimeException(e);
+        }
+      } else{break;}
     }
     // adds / to distinguish matching tuples from other replicas
     allMatches = allMatches.concat("/");
