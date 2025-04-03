@@ -11,6 +11,7 @@ public class ServerState {
   // key -> object id
   // value -> client id of the client that made the take request
   private Map<Integer,Integer> votedTuples;
+  private Map<Integer,Integer> requestOrder;
 
   
   private static final boolean DEBUG_FLAG = (System.getProperty("debug") != null);
@@ -21,12 +22,36 @@ public class ServerState {
 			System.err.println(debugMessage);
 	}
 
+  public void verifyLinearization(int clientId, int requestId){
+    System.out.println("clientId: " + clientId);
+    System.out.println("requestId: " + requestId);
+    // checks if the client already made a request
+    if(!requestOrder.containsKey(clientId)){
+      requestOrder.put(clientId,0);
+    }
+
+    // waits until previous request from the same client finishes
+    while (requestOrder.get(clientId) != requestId - 1) {
+      try {
+        synchronized (this) {   
+          wait();
+        }
+
+      } catch (InterruptedException e) {
+        throw new RuntimeException(e);
+      }   
+    }
+  }
+
   public ServerState() {
     this.tuples = new ArrayList<String>();
     this.votedTuples = new HashMap<>();
+    this.requestOrder = new HashMap<>();
   }
 
-  public void put(String tuple) {
+  public void put(String tuple, int clientId, int requestId) {
+    
+    verifyLinearization(clientId, requestId);
 
     debug("Putting tuple:" + tuple);
     tuples.add(tuple);
@@ -36,7 +61,7 @@ public class ServerState {
     int objectId = tuple.hashCode();
     // Adds tuple to the hashmap for take operation
     votedTuples.put(objectId, -1);
-
+    requestOrder.put(clientId,requestId);
     synchronized (this) {
       notifyAll();
     }
@@ -55,30 +80,35 @@ public class ServerState {
     return null;
   }
 
-  public String read(String pattern) {
+  public String read(String pattern, int clientId, int requestId) {
+
+    verifyLinearization(clientId, requestId);
     String matchingTuple;
 
+    matchingTuple = getMatchingTuple(pattern);
 
-      matchingTuple = getMatchingTuple(pattern);
+    while(matchingTuple == null){
 
-      while(matchingTuple == null){
-
-        try {
-          // The client waits until there is a matching tuple
-          debug("Waiting for matching tuple");
-          synchronized (this) {   
-            wait();
-          }
-
-        } catch (InterruptedException e) {
-          throw new RuntimeException(e);
+      try {
+        // The client waits until there is a matching tuple
+        debug("Waiting for matching tuple");
+        synchronized (this) {   
+          wait();
         }
 
-        matchingTuple = getMatchingTuple(pattern);
-      
+      } catch (InterruptedException e) {
+        throw new RuntimeException(e);
+      }
+
+      matchingTuple = getMatchingTuple(pattern);
+    
     }
 
     debug(String.format("Found matching tuple:" + matchingTuple));
+    requestOrder.put(clientId,requestId);
+    synchronized (this) {
+      notifyAll();
+    }
     return matchingTuple;
   }
 
@@ -113,13 +143,20 @@ public class ServerState {
     return tuple;
   }
 
-  public List<String> getTupleSpacesState() {
+  public List<String> getTupleSpacesState(int clientId, int requestId) {
+
+    verifyLinearization(clientId, requestId);
+    requestOrder.put(clientId,requestId);
     synchronized (this) { 
+      notifyAll();
       return this.tuples;
     }
   }
 
-  public String enterTake(String searchPattern, int clientId){
+  public String enterTake(String searchPattern, int clientId, int requestId){
+
+    verifyLinearization(clientId, requestId);
+
     int nMatches = 0;
     String allMatches = new String();
     while (true) {
@@ -158,6 +195,10 @@ public class ServerState {
     }
     // adds / to distinguish matching tuples from other replicas
     allMatches = allMatches.concat("/");
+    requestOrder.put(clientId,requestId);
+    synchronized (this) {
+      notifyAll();
+    }
     return allMatches;
   }
 

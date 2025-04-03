@@ -35,6 +35,12 @@ public final class TupleSpacesOuterClass {
      * @return The clientId.
      */
     int getClientId();
+
+    /**
+     * <code>int32 requestId = 3;</code>
+     * @return The requestId.
+     */
+    int getRequestId();
   }
   /**
    * Protobuf type {@code pt.ulisboa.tecnico.tuplespaces.centralized.contract.PutRequest}
@@ -91,6 +97,11 @@ public final class TupleSpacesOuterClass {
             case 16: {
 
               clientId_ = input.readInt32();
+              break;
+            }
+            case 24: {
+
+              requestId_ = input.readInt32();
               break;
             }
             default: {
@@ -176,6 +187,17 @@ public final class TupleSpacesOuterClass {
       return clientId_;
     }
 
+    public static final int REQUESTID_FIELD_NUMBER = 3;
+    private int requestId_;
+    /**
+     * <code>int32 requestId = 3;</code>
+     * @return The requestId.
+     */
+    @java.lang.Override
+    public int getRequestId() {
+      return requestId_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -196,6 +218,9 @@ public final class TupleSpacesOuterClass {
       if (clientId_ != 0) {
         output.writeInt32(2, clientId_);
       }
+      if (requestId_ != 0) {
+        output.writeInt32(3, requestId_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -211,6 +236,10 @@ public final class TupleSpacesOuterClass {
       if (clientId_ != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(2, clientId_);
+      }
+      if (requestId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, requestId_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -231,6 +260,8 @@ public final class TupleSpacesOuterClass {
           .equals(other.getNewTuple())) return false;
       if (getClientId()
           != other.getClientId()) return false;
+      if (getRequestId()
+          != other.getRequestId()) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -246,6 +277,8 @@ public final class TupleSpacesOuterClass {
       hash = (53 * hash) + getNewTuple().hashCode();
       hash = (37 * hash) + CLIENTID_FIELD_NUMBER;
       hash = (53 * hash) + getClientId();
+      hash = (37 * hash) + REQUESTID_FIELD_NUMBER;
+      hash = (53 * hash) + getRequestId();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -383,6 +416,8 @@ public final class TupleSpacesOuterClass {
 
         clientId_ = 0;
 
+        requestId_ = 0;
+
         return this;
       }
 
@@ -411,6 +446,7 @@ public final class TupleSpacesOuterClass {
         pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutRequest result = new pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutRequest(this);
         result.newTuple_ = newTuple_;
         result.clientId_ = clientId_;
+        result.requestId_ = requestId_;
         onBuilt();
         return result;
       }
@@ -465,6 +501,9 @@ public final class TupleSpacesOuterClass {
         }
         if (other.getClientId() != 0) {
           setClientId(other.getClientId());
+        }
+        if (other.getRequestId() != 0) {
+          setRequestId(other.getRequestId());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -598,6 +637,37 @@ public final class TupleSpacesOuterClass {
       public Builder clearClientId() {
         
         clientId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int requestId_ ;
+      /**
+       * <code>int32 requestId = 3;</code>
+       * @return The requestId.
+       */
+      @java.lang.Override
+      public int getRequestId() {
+        return requestId_;
+      }
+      /**
+       * <code>int32 requestId = 3;</code>
+       * @param value The requestId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRequestId(int value) {
+        
+        requestId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 requestId = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRequestId() {
+        
+        requestId_ = 0;
         onChanged();
         return this;
       }
@@ -7395,46 +7465,46 @@ public final class TupleSpacesOuterClass {
     java.lang.String[] descriptorData = {
       "\n\021TupleSpaces.proto\0223pt.ulisboa.tecnico." +
       "tuplespaces.centralized.contract\032\033google" +
-      "/protobuf/empty.proto\"0\n\nPutRequest\022\020\n\010n" +
-      "ewTuple\030\001 \001(\t\022\020\n\010clientId\030\002 \001(\005\"\r\n\013PutRe" +
-      "sponse\"I\n\013ReadRequest\022\025\n\rsearchPattern\030\001" +
-      " \001(\t\022\020\n\010clientId\030\002 \001(\005\022\021\n\trequestId\030\003 \001(" +
-      "\005\"\036\n\014ReadResponse\022\016\n\006result\030\001 \001(\t\"6\n\013Tak" +
-      "eRequest\022\025\n\rsearchPattern\030\001 \001(\t\022\020\n\010clien" +
-      "tId\030\002 \001(\005\"\036\n\014TakeResponse\022\016\n\006result\030\001 \001(" +
-      "\t\"A\n\032getTupleSpacesStateRequest\022\020\n\010clien" +
-      "tId\030\001 \001(\005\022\021\n\trequestId\030\002 \001(\005\",\n\033getTuple" +
-      "SpacesStateResponse\022\r\n\005tuple\030\001 \003(\t\"N\n\020en" +
-      "terTakeRequest\022\025\n\rsearchPattern\030\001 \001(\t\022\020\n" +
-      "\010clientId\030\002 \001(\005\022\021\n\trequestId\030\003 \001(\005\"\"\n\021en" +
-      "terTakeResponse\022\r\n\005match\030\001 \001(\t\"M\n\017exitTa" +
-      "keRequest\022\025\n\rsearchPattern\030\001 \001(\t\022\020\n\010clie" +
-      "ntId\030\002 \001(\005\022\021\n\trequestId\030\003 \001(\005\"\"\n\020exitTak" +
-      "eResponse\022\016\n\006result\030\001 \001(\t2\246\007\n\013TupleSpace" +
-      "s\022\210\001\n\003put\022?.pt.ulisboa.tecnico.tuplespac" +
-      "es.centralized.contract.PutRequest\032@.pt." +
+      "/protobuf/empty.proto\"C\n\nPutRequest\022\020\n\010n" +
+      "ewTuple\030\001 \001(\t\022\020\n\010clientId\030\002 \001(\005\022\021\n\treque" +
+      "stId\030\003 \001(\005\"\r\n\013PutResponse\"I\n\013ReadRequest" +
+      "\022\025\n\rsearchPattern\030\001 \001(\t\022\020\n\010clientId\030\002 \001(" +
+      "\005\022\021\n\trequestId\030\003 \001(\005\"\036\n\014ReadResponse\022\016\n\006" +
+      "result\030\001 \001(\t\"6\n\013TakeRequest\022\025\n\rsearchPat" +
+      "tern\030\001 \001(\t\022\020\n\010clientId\030\002 \001(\005\"\036\n\014TakeResp" +
+      "onse\022\016\n\006result\030\001 \001(\t\"A\n\032getTupleSpacesSt" +
+      "ateRequest\022\020\n\010clientId\030\001 \001(\005\022\021\n\trequestI" +
+      "d\030\002 \001(\005\",\n\033getTupleSpacesStateResponse\022\r" +
+      "\n\005tuple\030\001 \003(\t\"N\n\020enterTakeRequest\022\025\n\rsea" +
+      "rchPattern\030\001 \001(\t\022\020\n\010clientId\030\002 \001(\005\022\021\n\tre" +
+      "questId\030\003 \001(\005\"\"\n\021enterTakeResponse\022\r\n\005ma" +
+      "tch\030\001 \001(\t\"M\n\017exitTakeRequest\022\025\n\rsearchPa" +
+      "ttern\030\001 \001(\t\022\020\n\010clientId\030\002 \001(\005\022\021\n\trequest" +
+      "Id\030\003 \001(\005\"\"\n\020exitTakeResponse\022\016\n\006result\030\001" +
+      " \001(\t2\246\007\n\013TupleSpaces\022\210\001\n\003put\022?.pt.ulisbo" +
+      "a.tecnico.tuplespaces.centralized.contra" +
+      "ct.PutRequest\032@.pt.ulisboa.tecnico.tuple" +
+      "spaces.centralized.contract.PutResponse\022" +
+      "\213\001\n\004read\022@.pt.ulisboa.tecnico.tuplespace" +
+      "s.centralized.contract.ReadRequest\032A.pt." +
       "ulisboa.tecnico.tuplespaces.centralized." +
-      "contract.PutResponse\022\213\001\n\004read\022@.pt.ulisb" +
-      "oa.tecnico.tuplespaces.centralized.contr" +
-      "act.ReadRequest\032A.pt.ulisboa.tecnico.tup" +
-      "lespaces.centralized.contract.ReadRespon" +
-      "se\022\213\001\n\004take\022@.pt.ulisboa.tecnico.tuplesp" +
-      "aces.centralized.contract.TakeRequest\032A." +
-      "pt.ulisboa.tecnico.tuplespaces.centraliz" +
-      "ed.contract.TakeResponse\022\270\001\n\023getTupleSpa" +
-      "cesState\022O.pt.ulisboa.tecnico.tuplespace" +
-      "s.centralized.contract.getTupleSpacesSta" +
-      "teRequest\032P.pt.ulisboa.tecnico.tuplespac" +
-      "es.centralized.contract.getTupleSpacesSt" +
-      "ateResponse\022\232\001\n\tenterTake\022E.pt.ulisboa.t" +
-      "ecnico.tuplespaces.centralized.contract." +
-      "enterTakeRequest\032F.pt.ulisboa.tecnico.tu" +
-      "plespaces.centralized.contract.enterTake" +
-      "Response\022\227\001\n\010exitTake\022D.pt.ulisboa.tecni" +
-      "co.tuplespaces.centralized.contract.exit" +
-      "TakeRequest\032E.pt.ulisboa.tecnico.tuplesp" +
-      "aces.centralized.contract.exitTakeRespon" +
-      "seb\006proto3"
+      "contract.ReadResponse\022\213\001\n\004take\022@.pt.ulis" +
+      "boa.tecnico.tuplespaces.centralized.cont" +
+      "ract.TakeRequest\032A.pt.ulisboa.tecnico.tu" +
+      "plespaces.centralized.contract.TakeRespo" +
+      "nse\022\270\001\n\023getTupleSpacesState\022O.pt.ulisboa" +
+      ".tecnico.tuplespaces.centralized.contrac" +
+      "t.getTupleSpacesStateRequest\032P.pt.ulisbo" +
+      "a.tecnico.tuplespaces.centralized.contra" +
+      "ct.getTupleSpacesStateResponse\022\232\001\n\tenter" +
+      "Take\022E.pt.ulisboa.tecnico.tuplespaces.ce" +
+      "ntralized.contract.enterTakeRequest\032F.pt" +
+      ".ulisboa.tecnico.tuplespaces.centralized" +
+      ".contract.enterTakeResponse\022\227\001\n\010exitTake" +
+      "\022D.pt.ulisboa.tecnico.tuplespaces.centra" +
+      "lized.contract.exitTakeRequest\032E.pt.ulis" +
+      "boa.tecnico.tuplespaces.centralized.cont" +
+      "ract.exitTakeResponseb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -7446,7 +7516,7 @@ public final class TupleSpacesOuterClass {
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_PutRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_PutRequest_descriptor,
-        new java.lang.String[] { "NewTuple", "ClientId", });
+        new java.lang.String[] { "NewTuple", "ClientId", "RequestId", });
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_PutResponse_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_PutResponse_fieldAccessorTable = new

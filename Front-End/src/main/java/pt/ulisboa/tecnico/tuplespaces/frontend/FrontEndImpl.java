@@ -2,8 +2,10 @@ package pt.ulisboa.tecnico.tuplespaces.frontend;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import io.grpc.ManagedChannel;
@@ -34,13 +36,26 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     static final Metadata.Key<String> DELAY1_KEY =
     Metadata.Key.of("delay1_key", Metadata.ASCII_STRING_MARSHALLER);
 
+    private Map<Integer,Integer> requestOrder;
+
     // Enables debug messages when using -Ddebug flag
     public void debug(String debugMessage) {
 		if (DEBUG_FLAG)
 			System.err.println(debugMessage);
 	}
 
+    public void createRequestId(int clientId){
+        // checks if the client already made a request and increments request counter
+        if(!requestOrder.containsKey(clientId)){
+            requestOrder.put(clientId,1);
+        } 
+        else {
+            requestOrder.put(clientId, requestOrder.get(clientId) + 1);
+        }
+    }
+
     public FrontEndImpl(ArrayList<String> host, int port){
+        this.requestOrder = new HashMap<>();
         channels = new ManagedChannel[numServers];
         stubs = new TupleSpacesGrpc.TupleSpacesStub[numServers];
         stubsWithHeader = new TupleSpacesGrpc.TupleSpacesStub[numServers];
@@ -78,11 +93,18 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         String[] splitDelay = delayString.split(" ");
 
         debug("Received delay: " + delayString);
+
+        int clientId = request.getClientId();
+        createRequestId(clientId);
+        int requestId = requestOrder.get(clientId);
+
+        PutRequest putReq = PutRequest.newBuilder().setClientId(clientId).setRequestId(requestId).build();
+
         for(int i = 0; i < numServers; i++){
             if (splitDelay.length == 3) {
-                getStubWithDelay(splitDelay[i], i).put(request,new PutObserver(collector)); 
+                getStubWithDelay(splitDelay[i], i).put(putReq,new PutObserver(collector)); 
             } else{
-                getStubWithDelay("", i).put(request,new PutObserver(collector));
+                getStubWithDelay("", i).put(putReq,new PutObserver(collector));
             }
         } 
 
@@ -109,11 +131,17 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         }
         String[] splitDelay = delayString.split(" ");
         debug("Received delay: " + delayString);
+
+        int clientId = request.getClientId();
+        createRequestId(clientId);
+        int requestId = requestOrder.get(clientId);
+
+        ReadRequest readReq = ReadRequest.newBuilder().setClientId(clientId).setRequestId(requestId).build();
         for(int i = 0; i < numServers; i++){
             if (splitDelay.length == 3) {
-                getStubWithDelay(splitDelay[i], i).read(request,new ReadObserver(collector)); 
+                getStubWithDelay(splitDelay[i], i).read(readReq,new ReadObserver(collector)); 
             } else{
-                getStubWithDelay("", i).read(request,new ReadObserver(collector));
+                getStubWithDelay("", i).read(readReq,new ReadObserver(collector));
             }
         } 
         
@@ -155,10 +183,12 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         
         
         while(true){
+            createRequestId(client_id);
+            int requestId = requestOrder.get(client_id);
             // starts take enter phase
             ResponseCollector enterTakeCollector = new ResponseCollector();
             enterTakeRequest enterTake = enterTakeRequest.newBuilder()
-            .setSearchPattern(searchPattern).setClientId(client_id)
+            .setSearchPattern(searchPattern).setClientId(client_id).setRequestId(requestId)
             .build();
 
             // sends request to enter critical section to the replicas in its voting set
@@ -234,9 +264,12 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     public void getTupleSpacesState(getTupleSpacesStateRequest request, StreamObserver<getTupleSpacesStateResponse> responseObserver){
         ResponseCollector collector = new ResponseCollector();
         debug("request: " + request);
-
+        int client_id = request.getClientId();
+        createRequestId(client_id);
+        int requestId = requestOrder.get(client_id);
+        getTupleSpacesStateRequest stateReq = getTupleSpacesStateRequest.newBuilder().setClientId(client_id).setRequestId(requestId).build();
         for(int i = 0; i < numServers; i++){
-            stubs[i].getTupleSpacesState(request, new GetTupleSpacesStateObserver(collector));
+            stubs[i].getTupleSpacesState(stateReq, new GetTupleSpacesStateObserver(collector));
         }
 
         // waits for all replicas to send their current state

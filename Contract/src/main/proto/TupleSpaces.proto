@@ -6,6 +6,7 @@ import "google/protobuf/empty.proto";
 message PutRequest {
   string newTuple = 1;
   int32 clientId = 2;
+  int32 requestId = 3;
 }
 message PutResponse {
 }

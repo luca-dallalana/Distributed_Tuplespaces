@@ -36,10 +36,12 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
             }
         }
         String newTuple = request.getNewTuple();
+        int clientId = request.getClientId();
+        int requestId = request.getRequestId();
         serverState.debug("New tuple from PutRequest:" + newTuple);
 
         // Call the put method from serverState
-        serverState.put(newTuple);
+        serverState.put(newTuple,clientId,requestId);
 
         // Create the response
         // Used getDefaultInstance because the response doesn't have parameters
@@ -70,9 +72,11 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
             }
         }
         String searchPattern = request.getSearchPattern();
+        int clientId = request.getClientId();
+        int requestId = request.getRequestId();
         serverState.debug("Search pattern from ReadRequest:" + searchPattern);
 
-        String result = serverState.read(searchPattern);
+        String result = serverState.read(searchPattern,clientId,requestId);
 
         ReadResponse response = ReadResponse.newBuilder().setResult(result).build();
 
@@ -116,8 +120,10 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     public void getTupleSpacesState(getTupleSpacesStateRequest request, StreamObserver<getTupleSpacesStateResponse> responseObserver){
 
         serverState.debug("Getting the tuple list in the server");
-        List<String> result = serverState.getTupleSpacesState();
-
+        int clientId = request.getClientId();
+        int requestId = request.getRequestId();
+        List<String> result = serverState.getTupleSpacesState(clientId,requestId);
+        
         // addAllTuple adds all the elements of the result list to response        
         getTupleSpacesStateResponse response = getTupleSpacesStateResponse.newBuilder().addAllTuple(result).build();
 
@@ -133,8 +139,9 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     public void enterTake(enterTakeRequest request, StreamObserver<enterTakeResponse> responObserver){
         String searchPattern = request.getSearchPattern();
         int clientId = request.getClientId();
+        int requestId = request.getRequestId();
         serverState.debug("Trying to enterTake with: " + searchPattern);
-        String result = serverState.enterTake(searchPattern,clientId);
+        String result = serverState.enterTake(searchPattern,clientId, requestId);
 
         enterTakeResponse response = enterTakeResponse.newBuilder().setMatch(result).build();
 
