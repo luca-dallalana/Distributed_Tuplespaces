@@ -29,6 +29,12 @@ public final class TupleSpacesOuterClass {
      */
     com.google.protobuf.ByteString
         getNewTupleBytes();
+
+    /**
+     * <code>int32 clientId = 2;</code>
+     * @return The clientId.
+     */
+    int getClientId();
   }
   /**
    * Protobuf type {@code pt.ulisboa.tecnico.tuplespaces.centralized.contract.PutRequest}
@@ -80,6 +86,11 @@ public final class TupleSpacesOuterClass {
               java.lang.String s = input.readStringRequireUtf8();
 
               newTuple_ = s;
+              break;
+            }
+            case 16: {
+
+              clientId_ = input.readInt32();
               break;
             }
             default: {
@@ -154,6 +165,17 @@ public final class TupleSpacesOuterClass {
       }
     }
 
+    public static final int CLIENTID_FIELD_NUMBER = 2;
+    private int clientId_;
+    /**
+     * <code>int32 clientId = 2;</code>
+     * @return The clientId.
+     */
+    @java.lang.Override
+    public int getClientId() {
+      return clientId_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -171,6 +193,9 @@ public final class TupleSpacesOuterClass {
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(newTuple_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, newTuple_);
       }
+      if (clientId_ != 0) {
+        output.writeInt32(2, clientId_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -182,6 +207,10 @@ public final class TupleSpacesOuterClass {
       size = 0;
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(newTuple_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, newTuple_);
+      }
+      if (clientId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, clientId_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -200,6 +229,8 @@ public final class TupleSpacesOuterClass {
 
       if (!getNewTuple()
           .equals(other.getNewTuple())) return false;
+      if (getClientId()
+          != other.getClientId()) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -213,6 +244,8 @@ public final class TupleSpacesOuterClass {
       hash = (19 * hash) + getDescriptor().hashCode();
       hash = (37 * hash) + NEWTUPLE_FIELD_NUMBER;
       hash = (53 * hash) + getNewTuple().hashCode();
+      hash = (37 * hash) + CLIENTID_FIELD_NUMBER;
+      hash = (53 * hash) + getClientId();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -348,6 +381,8 @@ public final class TupleSpacesOuterClass {
         super.clear();
         newTuple_ = "";
 
+        clientId_ = 0;
+
         return this;
       }
 
@@ -375,6 +410,7 @@ public final class TupleSpacesOuterClass {
       public pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutRequest buildPartial() {
         pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutRequest result = new pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutRequest(this);
         result.newTuple_ = newTuple_;
+        result.clientId_ = clientId_;
         onBuilt();
         return result;
       }
@@ -426,6 +462,9 @@ public final class TupleSpacesOuterClass {
         if (!other.getNewTuple().isEmpty()) {
           newTuple_ = other.newTuple_;
           onChanged();
+        }
+        if (other.getClientId() != 0) {
+          setClientId(other.getClientId());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -528,6 +567,37 @@ public final class TupleSpacesOuterClass {
   checkByteStringIsUtf8(value);
         
         newTuple_ = value;
+        onChanged();
+        return this;
+      }
+
+      private int clientId_ ;
+      /**
+       * <code>int32 clientId = 2;</code>
+       * @return The clientId.
+       */
+      @java.lang.Override
+      public int getClientId() {
+        return clientId_;
+      }
+      /**
+       * <code>int32 clientId = 2;</code>
+       * @param value The clientId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setClientId(int value) {
+        
+        clientId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 clientId = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearClientId() {
+        
+        clientId_ = 0;
         onChanged();
         return this;
       }
@@ -1019,6 +1089,18 @@ public final class TupleSpacesOuterClass {
      */
     com.google.protobuf.ByteString
         getSearchPatternBytes();
+
+    /**
+     * <code>int32 clientId = 2;</code>
+     * @return The clientId.
+     */
+    int getClientId();
+
+    /**
+     * <code>int32 requestId = 3;</code>
+     * @return The requestId.
+     */
+    int getRequestId();
   }
   /**
    * Protobuf type {@code pt.ulisboa.tecnico.tuplespaces.centralized.contract.ReadRequest}
@@ -1070,6 +1152,16 @@ public final class TupleSpacesOuterClass {
               java.lang.String s = input.readStringRequireUtf8();
 
               searchPattern_ = s;
+              break;
+            }
+            case 16: {
+
+              clientId_ = input.readInt32();
+              break;
+            }
+            case 24: {
+
+              requestId_ = input.readInt32();
               break;
             }
             default: {
@@ -1144,6 +1236,28 @@ public final class TupleSpacesOuterClass {
       }
     }
 
+    public static final int CLIENTID_FIELD_NUMBER = 2;
+    private int clientId_;
+    /**
+     * <code>int32 clientId = 2;</code>
+     * @return The clientId.
+     */
+    @java.lang.Override
+    public int getClientId() {
+      return clientId_;
+    }
+
+    public static final int REQUESTID_FIELD_NUMBER = 3;
+    private int requestId_;
+    /**
+     * <code>int32 requestId = 3;</code>
+     * @return The requestId.
+     */
+    @java.lang.Override
+    public int getRequestId() {
+      return requestId_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -1161,6 +1275,12 @@ public final class TupleSpacesOuterClass {
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(searchPattern_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, searchPattern_);
       }
+      if (clientId_ != 0) {
+        output.writeInt32(2, clientId_);
+      }
+      if (requestId_ != 0) {
+        output.writeInt32(3, requestId_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -1172,6 +1292,14 @@ public final class TupleSpacesOuterClass {
       size = 0;
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(searchPattern_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, searchPattern_);
+      }
+      if (clientId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, clientId_);
+      }
+      if (requestId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, requestId_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -1190,6 +1318,10 @@ public final class TupleSpacesOuterClass {
 
       if (!getSearchPattern()
           .equals(other.getSearchPattern())) return false;
+      if (getClientId()
+          != other.getClientId()) return false;
+      if (getRequestId()
+          != other.getRequestId()) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -1203,6 +1335,10 @@ public final class TupleSpacesOuterClass {
       hash = (19 * hash) + getDescriptor().hashCode();
       hash = (37 * hash) + SEARCHPATTERN_FIELD_NUMBER;
       hash = (53 * hash) + getSearchPattern().hashCode();
+      hash = (37 * hash) + CLIENTID_FIELD_NUMBER;
+      hash = (53 * hash) + getClientId();
+      hash = (37 * hash) + REQUESTID_FIELD_NUMBER;
+      hash = (53 * hash) + getRequestId();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -1338,6 +1474,10 @@ public final class TupleSpacesOuterClass {
         super.clear();
         searchPattern_ = "";
 
+        clientId_ = 0;
+
+        requestId_ = 0;
+
         return this;
       }
 
@@ -1365,6 +1505,8 @@ public final class TupleSpacesOuterClass {
       public pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadRequest buildPartial() {
         pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadRequest result = new pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadRequest(this);
         result.searchPattern_ = searchPattern_;
+        result.clientId_ = clientId_;
+        result.requestId_ = requestId_;
         onBuilt();
         return result;
       }
@@ -1416,6 +1558,12 @@ public final class TupleSpacesOuterClass {
         if (!other.getSearchPattern().isEmpty()) {
           searchPattern_ = other.searchPattern_;
           onChanged();
+        }
+        if (other.getClientId() != 0) {
+          setClientId(other.getClientId());
+        }
+        if (other.getRequestId() != 0) {
+          setRequestId(other.getRequestId());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -1518,6 +1666,68 @@ public final class TupleSpacesOuterClass {
   checkByteStringIsUtf8(value);
         
         searchPattern_ = value;
+        onChanged();
+        return this;
+      }
+
+      private int clientId_ ;
+      /**
+       * <code>int32 clientId = 2;</code>
+       * @return The clientId.
+       */
+      @java.lang.Override
+      public int getClientId() {
+        return clientId_;
+      }
+      /**
+       * <code>int32 clientId = 2;</code>
+       * @param value The clientId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setClientId(int value) {
+        
+        clientId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 clientId = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearClientId() {
+        
+        clientId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int requestId_ ;
+      /**
+       * <code>int32 requestId = 3;</code>
+       * @return The requestId.
+       */
+      @java.lang.Override
+      public int getRequestId() {
+        return requestId_;
+      }
+      /**
+       * <code>int32 requestId = 3;</code>
+       * @param value The requestId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRequestId(int value) {
+        
+        requestId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 requestId = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRequestId() {
+        
+        requestId_ = 0;
         onChanged();
         return this;
       }
@@ -3357,6 +3567,18 @@ public final class TupleSpacesOuterClass {
   public interface getTupleSpacesStateRequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:pt.ulisboa.tecnico.tuplespaces.centralized.contract.getTupleSpacesStateRequest)
       com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>int32 clientId = 1;</code>
+     * @return The clientId.
+     */
+    int getClientId();
+
+    /**
+     * <code>int32 requestId = 2;</code>
+     * @return The requestId.
+     */
+    int getRequestId();
   }
   /**
    * Protobuf type {@code pt.ulisboa.tecnico.tuplespaces.centralized.contract.getTupleSpacesStateRequest}
@@ -3403,6 +3625,16 @@ public final class TupleSpacesOuterClass {
             case 0:
               done = true;
               break;
+            case 8: {
+
+              clientId_ = input.readInt32();
+              break;
+            }
+            case 16: {
+
+              requestId_ = input.readInt32();
+              break;
+            }
             default: {
               if (!parseUnknownField(
                   input, unknownFields, extensionRegistry, tag)) {
@@ -3437,6 +3669,28 @@ public final class TupleSpacesOuterClass {
               pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest.class, pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest.Builder.class);
     }
 
+    public static final int CLIENTID_FIELD_NUMBER = 1;
+    private int clientId_;
+    /**
+     * <code>int32 clientId = 1;</code>
+     * @return The clientId.
+     */
+    @java.lang.Override
+    public int getClientId() {
+      return clientId_;
+    }
+
+    public static final int REQUESTID_FIELD_NUMBER = 2;
+    private int requestId_;
+    /**
+     * <code>int32 requestId = 2;</code>
+     * @return The requestId.
+     */
+    @java.lang.Override
+    public int getRequestId() {
+      return requestId_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -3451,6 +3705,12 @@ public final class TupleSpacesOuterClass {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
+      if (clientId_ != 0) {
+        output.writeInt32(1, clientId_);
+      }
+      if (requestId_ != 0) {
+        output.writeInt32(2, requestId_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -3460,6 +3720,14 @@ public final class TupleSpacesOuterClass {
       if (size != -1) return size;
 
       size = 0;
+      if (clientId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(1, clientId_);
+      }
+      if (requestId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, requestId_);
+      }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
       return size;
@@ -3475,6 +3743,10 @@ public final class TupleSpacesOuterClass {
       }
       pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest other = (pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest) obj;
 
+      if (getClientId()
+          != other.getClientId()) return false;
+      if (getRequestId()
+          != other.getRequestId()) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -3486,6 +3758,10 @@ public final class TupleSpacesOuterClass {
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + CLIENTID_FIELD_NUMBER;
+      hash = (53 * hash) + getClientId();
+      hash = (37 * hash) + REQUESTID_FIELD_NUMBER;
+      hash = (53 * hash) + getRequestId();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -3619,6 +3895,10 @@ public final class TupleSpacesOuterClass {
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        clientId_ = 0;
+
+        requestId_ = 0;
+
         return this;
       }
 
@@ -3645,6 +3925,8 @@ public final class TupleSpacesOuterClass {
       @java.lang.Override
       public pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest buildPartial() {
         pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest result = new pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest(this);
+        result.clientId_ = clientId_;
+        result.requestId_ = requestId_;
         onBuilt();
         return result;
       }
@@ -3693,6 +3975,12 @@ public final class TupleSpacesOuterClass {
 
       public Builder mergeFrom(pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest other) {
         if (other == pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.getTupleSpacesStateRequest.getDefaultInstance()) return this;
+        if (other.getClientId() != 0) {
+          setClientId(other.getClientId());
+        }
+        if (other.getRequestId() != 0) {
+          setRequestId(other.getRequestId());
+        }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
         return this;
@@ -3719,6 +4007,68 @@ public final class TupleSpacesOuterClass {
             mergeFrom(parsedMessage);
           }
         }
+        return this;
+      }
+
+      private int clientId_ ;
+      /**
+       * <code>int32 clientId = 1;</code>
+       * @return The clientId.
+       */
+      @java.lang.Override
+      public int getClientId() {
+        return clientId_;
+      }
+      /**
+       * <code>int32 clientId = 1;</code>
+       * @param value The clientId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setClientId(int value) {
+        
+        clientId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 clientId = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearClientId() {
+        
+        clientId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int requestId_ ;
+      /**
+       * <code>int32 requestId = 2;</code>
+       * @return The requestId.
+       */
+      @java.lang.Override
+      public int getRequestId() {
+        return requestId_;
+      }
+      /**
+       * <code>int32 requestId = 2;</code>
+       * @param value The requestId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRequestId(int value) {
+        
+        requestId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 requestId = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRequestId() {
+        
+        requestId_ = 0;
+        onChanged();
         return this;
       }
       @java.lang.Override
@@ -4435,6 +4785,12 @@ public final class TupleSpacesOuterClass {
      * @return The clientId.
      */
     int getClientId();
+
+    /**
+     * <code>int32 requestId = 3;</code>
+     * @return The requestId.
+     */
+    int getRequestId();
   }
   /**
    * Protobuf type {@code pt.ulisboa.tecnico.tuplespaces.centralized.contract.enterTakeRequest}
@@ -4491,6 +4847,11 @@ public final class TupleSpacesOuterClass {
             case 16: {
 
               clientId_ = input.readInt32();
+              break;
+            }
+            case 24: {
+
+              requestId_ = input.readInt32();
               break;
             }
             default: {
@@ -4576,6 +4937,17 @@ public final class TupleSpacesOuterClass {
       return clientId_;
     }
 
+    public static final int REQUESTID_FIELD_NUMBER = 3;
+    private int requestId_;
+    /**
+     * <code>int32 requestId = 3;</code>
+     * @return The requestId.
+     */
+    @java.lang.Override
+    public int getRequestId() {
+      return requestId_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -4596,6 +4968,9 @@ public final class TupleSpacesOuterClass {
       if (clientId_ != 0) {
         output.writeInt32(2, clientId_);
       }
+      if (requestId_ != 0) {
+        output.writeInt32(3, requestId_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -4611,6 +4986,10 @@ public final class TupleSpacesOuterClass {
       if (clientId_ != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(2, clientId_);
+      }
+      if (requestId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, requestId_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -4631,6 +5010,8 @@ public final class TupleSpacesOuterClass {
           .equals(other.getSearchPattern())) return false;
       if (getClientId()
           != other.getClientId()) return false;
+      if (getRequestId()
+          != other.getRequestId()) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -4646,6 +5027,8 @@ public final class TupleSpacesOuterClass {
       hash = (53 * hash) + getSearchPattern().hashCode();
       hash = (37 * hash) + CLIENTID_FIELD_NUMBER;
       hash = (53 * hash) + getClientId();
+      hash = (37 * hash) + REQUESTID_FIELD_NUMBER;
+      hash = (53 * hash) + getRequestId();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -4783,6 +5166,8 @@ public final class TupleSpacesOuterClass {
 
         clientId_ = 0;
 
+        requestId_ = 0;
+
         return this;
       }
 
@@ -4811,6 +5196,7 @@ public final class TupleSpacesOuterClass {
         pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest result = new pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.enterTakeRequest(this);
         result.searchPattern_ = searchPattern_;
         result.clientId_ = clientId_;
+        result.requestId_ = requestId_;
         onBuilt();
         return result;
       }
@@ -4865,6 +5251,9 @@ public final class TupleSpacesOuterClass {
         }
         if (other.getClientId() != 0) {
           setClientId(other.getClientId());
+        }
+        if (other.getRequestId() != 0) {
+          setRequestId(other.getRequestId());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -4998,6 +5387,37 @@ public final class TupleSpacesOuterClass {
       public Builder clearClientId() {
         
         clientId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int requestId_ ;
+      /**
+       * <code>int32 requestId = 3;</code>
+       * @return The requestId.
+       */
+      @java.lang.Override
+      public int getRequestId() {
+        return requestId_;
+      }
+      /**
+       * <code>int32 requestId = 3;</code>
+       * @param value The requestId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRequestId(int value) {
+        
+        requestId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 requestId = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRequestId() {
+        
+        requestId_ = 0;
         onChanged();
         return this;
       }
@@ -5645,6 +6065,12 @@ public final class TupleSpacesOuterClass {
      * @return The clientId.
      */
     int getClientId();
+
+    /**
+     * <code>int32 requestId = 3;</code>
+     * @return The requestId.
+     */
+    int getRequestId();
   }
   /**
    * Protobuf type {@code pt.ulisboa.tecnico.tuplespaces.centralized.contract.exitTakeRequest}
@@ -5701,6 +6127,11 @@ public final class TupleSpacesOuterClass {
             case 16: {
 
               clientId_ = input.readInt32();
+              break;
+            }
+            case 24: {
+
+              requestId_ = input.readInt32();
               break;
             }
             default: {
@@ -5786,6 +6217,17 @@ public final class TupleSpacesOuterClass {
       return clientId_;
     }
 
+    public static final int REQUESTID_FIELD_NUMBER = 3;
+    private int requestId_;
+    /**
+     * <code>int32 requestId = 3;</code>
+     * @return The requestId.
+     */
+    @java.lang.Override
+    public int getRequestId() {
+      return requestId_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -5806,6 +6248,9 @@ public final class TupleSpacesOuterClass {
       if (clientId_ != 0) {
         output.writeInt32(2, clientId_);
       }
+      if (requestId_ != 0) {
+        output.writeInt32(3, requestId_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -5821,6 +6266,10 @@ public final class TupleSpacesOuterClass {
       if (clientId_ != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeInt32Size(2, clientId_);
+      }
+      if (requestId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, requestId_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -5841,6 +6290,8 @@ public final class TupleSpacesOuterClass {
           .equals(other.getSearchPattern())) return false;
       if (getClientId()
           != other.getClientId()) return false;
+      if (getRequestId()
+          != other.getRequestId()) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -5856,6 +6307,8 @@ public final class TupleSpacesOuterClass {
       hash = (53 * hash) + getSearchPattern().hashCode();
       hash = (37 * hash) + CLIENTID_FIELD_NUMBER;
       hash = (53 * hash) + getClientId();
+      hash = (37 * hash) + REQUESTID_FIELD_NUMBER;
+      hash = (53 * hash) + getRequestId();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -5993,6 +6446,8 @@ public final class TupleSpacesOuterClass {
 
         clientId_ = 0;
 
+        requestId_ = 0;
+
         return this;
       }
 
@@ -6021,6 +6476,7 @@ public final class TupleSpacesOuterClass {
         pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeRequest result = new pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.exitTakeRequest(this);
         result.searchPattern_ = searchPattern_;
         result.clientId_ = clientId_;
+        result.requestId_ = requestId_;
         onBuilt();
         return result;
       }
@@ -6075,6 +6531,9 @@ public final class TupleSpacesOuterClass {
         }
         if (other.getClientId() != 0) {
           setClientId(other.getClientId());
+        }
+        if (other.getRequestId() != 0) {
+          setRequestId(other.getRequestId());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -6208,6 +6667,37 @@ public final class TupleSpacesOuterClass {
       public Builder clearClientId() {
         
         clientId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int requestId_ ;
+      /**
+       * <code>int32 requestId = 3;</code>
+       * @return The requestId.
+       */
+      @java.lang.Override
+      public int getRequestId() {
+        return requestId_;
+      }
+      /**
+       * <code>int32 requestId = 3;</code>
+       * @param value The requestId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRequestId(int value) {
+        
+        requestId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 requestId = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRequestId() {
+        
+        requestId_ = 0;
         onChanged();
         return this;
       }
@@ -6905,42 +7395,46 @@ public final class TupleSpacesOuterClass {
     java.lang.String[] descriptorData = {
       "\n\021TupleSpaces.proto\0223pt.ulisboa.tecnico." +
       "tuplespaces.centralized.contract\032\033google" +
-      "/protobuf/empty.proto\"\036\n\nPutRequest\022\020\n\010n" +
-      "ewTuple\030\001 \001(\t\"\r\n\013PutResponse\"$\n\013ReadRequ" +
-      "est\022\025\n\rsearchPattern\030\001 \001(\t\"\036\n\014ReadRespon" +
-      "se\022\016\n\006result\030\001 \001(\t\"6\n\013TakeRequest\022\025\n\rsea" +
-      "rchPattern\030\001 \001(\t\022\020\n\010clientId\030\002 \001(\005\"\036\n\014Ta" +
-      "keResponse\022\016\n\006result\030\001 \001(\t\"\034\n\032getTupleSp" +
-      "acesStateRequest\",\n\033getTupleSpacesStateR" +
-      "esponse\022\r\n\005tuple\030\001 \003(\t\";\n\020enterTakeReque" +
-      "st\022\025\n\rsearchPattern\030\001 \001(\t\022\020\n\010clientId\030\002 " +
-      "\001(\005\"\"\n\021enterTakeResponse\022\r\n\005match\030\001 \001(\t\"" +
-      ":\n\017exitTakeRequest\022\025\n\rsearchPattern\030\001 \001(" +
-      "\t\022\020\n\010clientId\030\002 \001(\005\"\"\n\020exitTakeResponse\022" +
-      "\016\n\006result\030\001 \001(\t2\246\007\n\013TupleSpaces\022\210\001\n\003put\022" +
-      "?.pt.ulisboa.tecnico.tuplespaces.central" +
-      "ized.contract.PutRequest\032@.pt.ulisboa.te" +
-      "cnico.tuplespaces.centralized.contract.P" +
-      "utResponse\022\213\001\n\004read\022@.pt.ulisboa.tecnico" +
-      ".tuplespaces.centralized.contract.ReadRe" +
-      "quest\032A.pt.ulisboa.tecnico.tuplespaces.c" +
-      "entralized.contract.ReadResponse\022\213\001\n\004tak" +
-      "e\022@.pt.ulisboa.tecnico.tuplespaces.centr" +
-      "alized.contract.TakeRequest\032A.pt.ulisboa" +
-      ".tecnico.tuplespaces.centralized.contrac" +
-      "t.TakeResponse\022\270\001\n\023getTupleSpacesState\022O" +
-      ".pt.ulisboa.tecnico.tuplespaces.centrali" +
-      "zed.contract.getTupleSpacesStateRequest\032" +
-      "P.pt.ulisboa.tecnico.tuplespaces.central" +
-      "ized.contract.getTupleSpacesStateRespons" +
-      "e\022\232\001\n\tenterTake\022E.pt.ulisboa.tecnico.tup" +
-      "lespaces.centralized.contract.enterTakeR" +
-      "equest\032F.pt.ulisboa.tecnico.tuplespaces." +
-      "centralized.contract.enterTakeResponse\022\227" +
-      "\001\n\010exitTake\022D.pt.ulisboa.tecnico.tuplesp" +
-      "aces.centralized.contract.exitTakeReques" +
-      "t\032E.pt.ulisboa.tecnico.tuplespaces.centr" +
-      "alized.contract.exitTakeResponseb\006proto3"
+      "/protobuf/empty.proto\"0\n\nPutRequest\022\020\n\010n" +
+      "ewTuple\030\001 \001(\t\022\020\n\010clientId\030\002 \001(\005\"\r\n\013PutRe" +
+      "sponse\"I\n\013ReadRequest\022\025\n\rsearchPattern\030\001" +
+      " \001(\t\022\020\n\010clientId\030\002 \001(\005\022\021\n\trequestId\030\003 \001(" +
+      "\005\"\036\n\014ReadResponse\022\016\n\006result\030\001 \001(\t\"6\n\013Tak" +
+      "eRequest\022\025\n\rsearchPattern\030\001 \001(\t\022\020\n\010clien" +
+      "tId\030\002 \001(\005\"\036\n\014TakeResponse\022\016\n\006result\030\001 \001(" +
+      "\t\"A\n\032getTupleSpacesStateRequest\022\020\n\010clien" +
+      "tId\030\001 \001(\005\022\021\n\trequestId\030\002 \001(\005\",\n\033getTuple" +
+      "SpacesStateResponse\022\r\n\005tuple\030\001 \003(\t\"N\n\020en" +
+      "terTakeRequest\022\025\n\rsearchPattern\030\001 \001(\t\022\020\n" +
+      "\010clientId\030\002 \001(\005\022\021\n\trequestId\030\003 \001(\005\"\"\n\021en" +
+      "terTakeResponse\022\r\n\005match\030\001 \001(\t\"M\n\017exitTa" +
+      "keRequest\022\025\n\rsearchPattern\030\001 \001(\t\022\020\n\010clie" +
+      "ntId\030\002 \001(\005\022\021\n\trequestId\030\003 \001(\005\"\"\n\020exitTak" +
+      "eResponse\022\016\n\006result\030\001 \001(\t2\246\007\n\013TupleSpace" +
+      "s\022\210\001\n\003put\022?.pt.ulisboa.tecnico.tuplespac" +
+      "es.centralized.contract.PutRequest\032@.pt." +
+      "ulisboa.tecnico.tuplespaces.centralized." +
+      "contract.PutResponse\022\213\001\n\004read\022@.pt.ulisb" +
+      "oa.tecnico.tuplespaces.centralized.contr" +
+      "act.ReadRequest\032A.pt.ulisboa.tecnico.tup" +
+      "lespaces.centralized.contract.ReadRespon" +
+      "se\022\213\001\n\004take\022@.pt.ulisboa.tecnico.tuplesp" +
+      "aces.centralized.contract.TakeRequest\032A." +
+      "pt.ulisboa.tecnico.tuplespaces.centraliz" +
+      "ed.contract.TakeResponse\022\270\001\n\023getTupleSpa" +
+      "cesState\022O.pt.ulisboa.tecnico.tuplespace" +
+      "s.centralized.contract.getTupleSpacesSta" +
+      "teRequest\032P.pt.ulisboa.tecnico.tuplespac" +
+      "es.centralized.contract.getTupleSpacesSt" +
+      "ateResponse\022\232\001\n\tenterTake\022E.pt.ulisboa.t" +
+      "ecnico.tuplespaces.centralized.contract." +
+      "enterTakeRequest\032F.pt.ulisboa.tecnico.tu" +
+      "plespaces.centralized.contract.enterTake" +
+      "Response\022\227\001\n\010exitTake\022D.pt.ulisboa.tecni" +
+      "co.tuplespaces.centralized.contract.exit" +
+      "TakeRequest\032E.pt.ulisboa.tecnico.tuplesp" +
+      "aces.centralized.contract.exitTakeRespon" +
+      "seb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -6952,7 +7446,7 @@ public final class TupleSpacesOuterClass {
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_PutRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_PutRequest_descriptor,
-        new java.lang.String[] { "NewTuple", });
+        new java.lang.String[] { "NewTuple", "ClientId", });
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_PutResponse_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_PutResponse_fieldAccessorTable = new
@@ -6964,7 +7458,7 @@ public final class TupleSpacesOuterClass {
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_ReadRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_ReadRequest_descriptor,
-        new java.lang.String[] { "SearchPattern", });
+        new java.lang.String[] { "SearchPattern", "ClientId", "RequestId", });
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_ReadResponse_descriptor =
       getDescriptor().getMessageTypes().get(3);
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_ReadResponse_fieldAccessorTable = new
@@ -6988,7 +7482,7 @@ public final class TupleSpacesOuterClass {
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_getTupleSpacesStateRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_getTupleSpacesStateRequest_descriptor,
-        new java.lang.String[] { });
+        new java.lang.String[] { "ClientId", "RequestId", });
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_getTupleSpacesStateResponse_descriptor =
       getDescriptor().getMessageTypes().get(7);
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_getTupleSpacesStateResponse_fieldAccessorTable = new
@@ -7000,7 +7494,7 @@ public final class TupleSpacesOuterClass {
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_enterTakeRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_enterTakeRequest_descriptor,
-        new java.lang.String[] { "SearchPattern", "ClientId", });
+        new java.lang.String[] { "SearchPattern", "ClientId", "RequestId", });
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_enterTakeResponse_descriptor =
       getDescriptor().getMessageTypes().get(9);
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_enterTakeResponse_fieldAccessorTable = new
@@ -7012,7 +7506,7 @@ public final class TupleSpacesOuterClass {
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_exitTakeRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_exitTakeRequest_descriptor,
-        new java.lang.String[] { "SearchPattern", "ClientId", });
+        new java.lang.String[] { "SearchPattern", "ClientId", "RequestId", });
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_exitTakeResponse_descriptor =
       getDescriptor().getMessageTypes().get(11);
     internal_static_pt_ulisboa_tecnico_tuplespaces_centralized_contract_exitTakeResponse_fieldAccessorTable = new

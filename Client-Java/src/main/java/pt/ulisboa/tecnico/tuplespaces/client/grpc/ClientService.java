@@ -7,7 +7,6 @@ import io.grpc.ManagedChannelBuilder;
 import io.grpc.Metadata;
 import io.grpc.stub.MetadataUtils;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesGrpc;
-import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.*;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.PutRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadRequest;
 import pt.ulisboa.tecnico.tuplespaces.centralized.contract.TupleSpacesOuterClass.ReadResponse;
@@ -52,13 +51,13 @@ public class ClientService {
         return this.stubWithHeader;
     }
     public String read(String tuple, String delaySeconds){
-        ReadRequest request = ReadRequest.newBuilder().setSearchPattern(tuple).build();
+        ReadRequest request = ReadRequest.newBuilder().setSearchPattern(tuple).setClientId(clientID).build();
         ReadResponse response = getStubWithDelay(delaySeconds).read(request);
         debug("Searching" + tuple);
         return response.getResult();
     }
     public void put(String tuple, String delaySeconds){
-        PutRequest request = PutRequest.newBuilder().setNewTuple(tuple).build();
+        PutRequest request = PutRequest.newBuilder().setNewTuple(tuple).setClientId(clientID).build();
         getStubWithDelay(delaySeconds).put(request);
         debug("Putting tuple:" + tuple);
     }
@@ -69,7 +68,7 @@ public class ClientService {
         return response.getResult();
     }
     public List<String> getTupleSpacesState(){
-        getTupleSpacesStateRequest request = getTupleSpacesStateRequest.newBuilder().build();
+        getTupleSpacesStateRequest request = getTupleSpacesStateRequest.newBuilder().setClientId(clientID).build();
         getTupleSpacesStateResponse response = stub.getTupleSpacesState(request);
         debug("Getting current TupleState");
         return response.getTupleList();

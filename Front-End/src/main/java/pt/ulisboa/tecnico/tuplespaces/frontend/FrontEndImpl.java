@@ -85,6 +85,10 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
                 getStubWithDelay("", i).put(request,new PutObserver(collector));
             }
         } 
+
+        // minimize latency: return to the client without waiting for responses from the replicas
+        responseObserver.onNext(PutResponse.getDefaultInstance());
+        
         try {
             collector.waitUntilReceived(numServers);
         } catch (InterruptedException e) {
@@ -92,9 +96,8 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         }
         String response = collector.getResponses();
         debug("Put response: " + response);
-        
-        responseObserver.onNext(PutResponse.getDefaultInstance());
         responseObserver.onCompleted();
+        
     }
 
     @Override
@@ -177,6 +180,14 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
             String intersection = getIntersection(response);
             System.out.println("intersection: " + intersection);
 
+            // minimize latency: when tuple to be taken is found send response to client 
+            if(!intersection.isEmpty()){
+                TakeResponse takeResponse = TakeResponse.newBuilder().setResult(intersection).build();
+                responseObserver.onNext(takeResponse);
+                responseObserver.onCompleted();
+                System.out.println("sent tuple to client:" + intersection);
+            }
+
             ResponseCollector takeCollector = new ResponseCollector();
             
             // starts take exit phase
@@ -211,21 +222,11 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
                     return;
                 }
             } 
-            // if there was an intersection send to the client the take response
             else {
-                String resp = takeCollector.getResponses();
-                int endIndex = resp.indexOf(">") + 1;
-                resp = resp.substring(0, endIndex);
-        
-                TakeResponse takeResponse = TakeResponse.newBuilder().setResult(resp).build();
-                responseObserver.onNext(takeResponse);
-                responseObserver.onCompleted();
                 break;
             }
             
         }
-
-        
 
     }
 
