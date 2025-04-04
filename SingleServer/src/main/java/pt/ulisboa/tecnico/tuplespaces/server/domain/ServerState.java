@@ -113,7 +113,7 @@ public class ServerState {
   }
 
   // take exit
-  public String exitTake(String tuple, int clientId) {
+  public String exitTake(String tuple, int clientId, int requestId) {
     synchronized (this) {
 
       if(!tuple.isEmpty()){
@@ -139,6 +139,10 @@ public class ServerState {
           System.out.println("released: " +key);
         }
       });
+    }
+    requestOrder.put(clientId,requestId);
+    synchronized (this) {
+      notifyAll();
     }
     return tuple;
   }
@@ -195,10 +199,6 @@ public class ServerState {
     }
     // adds / to distinguish matching tuples from other replicas
     allMatches = allMatches.concat("/");
-    requestOrder.put(clientId,requestId);
-    synchronized (this) {
-      notifyAll();
-    }
     return allMatches;
   }
 

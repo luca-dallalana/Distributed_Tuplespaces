@@ -103,9 +103,10 @@ public class ServerImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         }
         String searchPattern = request.getSearchPattern();
         int clientId = request.getClientId();
+        int requestId = request.getRequestId();
         serverState.debug("Search pattern from TakeRequest:" + searchPattern);
 
-        String result = serverState.exitTake(searchPattern,clientId);
+        String result = serverState.exitTake(searchPattern,clientId,requestId);
 
         exitTakeResponse response = exitTakeResponse.newBuilder().setResult(result).build();
 

@@ -97,8 +97,9 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         int clientId = request.getClientId();
         createRequestId(clientId);
         int requestId = requestOrder.get(clientId);
+        String tuple = request.getNewTuple();
 
-        PutRequest putReq = PutRequest.newBuilder().setClientId(clientId).setRequestId(requestId).build();
+        PutRequest putReq = PutRequest.newBuilder().setClientId(clientId).setRequestId(requestId).setNewTuple(tuple).build();
 
         for(int i = 0; i < numServers; i++){
             if (splitDelay.length == 3) {
@@ -135,8 +136,9 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         int clientId = request.getClientId();
         createRequestId(clientId);
         int requestId = requestOrder.get(clientId);
+        String searchPattern = request.getSearchPattern();
 
-        ReadRequest readReq = ReadRequest.newBuilder().setClientId(clientId).setRequestId(requestId).build();
+        ReadRequest readReq = ReadRequest.newBuilder().setClientId(clientId).setRequestId(requestId).setSearchPattern(searchPattern).build();
         for(int i = 0; i < numServers; i++){
             if (splitDelay.length == 3) {
                 getStubWithDelay(splitDelay[i], i).read(readReq,new ReadObserver(collector)); 
@@ -184,6 +186,7 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         
         while(true){
             createRequestId(client_id);
+            System.err.println("oiii");
             int requestId = requestOrder.get(client_id);
             // starts take enter phase
             ResponseCollector enterTakeCollector = new ResponseCollector();
@@ -222,7 +225,7 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
             
             // starts take exit phase
             exitTakeRequest exitTake = exitTakeRequest.newBuilder().setSearchPattern(intersection)
-            .setClientId(client_id)
+            .setClientId(client_id).setRequestId(requestId)
             .build();
             
             for(int i = 0; i < numServers; i++){
