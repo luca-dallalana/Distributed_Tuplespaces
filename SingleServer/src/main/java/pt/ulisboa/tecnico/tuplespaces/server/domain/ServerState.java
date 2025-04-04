@@ -23,8 +23,8 @@ public class ServerState {
 	}
 
   public void verifyLinearization(int clientId, int requestId){
-    System.out.println("clientId: " + clientId);
-    System.out.println("requestId: " + requestId);
+    debug("clientId: " + clientId);
+    debug("requestId: " + requestId);
     // checks if the client already made a request
     if(!requestOrder.containsKey(clientId)){
       requestOrder.put(clientId,0);
@@ -61,7 +61,10 @@ public class ServerState {
     int objectId = tuple.hashCode();
     // Adds tuple to the hashmap for take operation
     votedTuples.put(objectId, -1);
+
+    // Increments the requestOrder counter 
     requestOrder.put(clientId,requestId);
+    debug("Incremented request order");
     synchronized (this) {
       notifyAll();
     }
@@ -105,7 +108,9 @@ public class ServerState {
     }
 
     debug(String.format("Found matching tuple:" + matchingTuple));
+    // Increments the requestOrder counter 
     requestOrder.put(clientId,requestId);
+    debug("Incremented request order");
     synchronized (this) {
       notifyAll();
     }
@@ -136,11 +141,12 @@ public class ServerState {
         if(value.equals(clientId)){
           debug("released: " + key);
           votedTuples.put(key, -1);
-          System.out.println("released: " +key);
         }
       });
     }
+    // Increments the requestOrder counter 
     requestOrder.put(clientId,requestId);
+    debug("Incremented request order");
     synchronized (this) {
       notifyAll();
     }
@@ -173,13 +179,13 @@ public class ServerState {
             int objectID = tuple.hashCode();
             // checks if tuple isn't locked
             int currentVoted = votedTuples.get(objectID);
-            System.err.println(String.format("currentVoted: %d tuple: %s",currentVoted,tuple ));
+            debug(String.format("currentVoted: %d tuple: %s",currentVoted,tuple ));
             if(votedTuples.get(objectID) == -1){
 
               // locks the matching tuple
               votedTuples.put(objectID, clientId);
-              System.err.println(String.format("locked for: %d tuple: %s",votedTuples.get(objectID),tuple ));
-              debug("locked: " + objectID );
+              debug(String.format("locked for: %d tuple: %s",votedTuples.get(objectID),tuple ));
+          
               // adds matching tuple to response
               allMatches = allMatches.concat(tuple);
             }
@@ -188,7 +194,7 @@ public class ServerState {
       }
       if(nMatches == 0){
         try {  
-          System.out.println("waiting");    
+          debug("Waiting in enter take");    
           synchronized(this){  
             wait();
           }

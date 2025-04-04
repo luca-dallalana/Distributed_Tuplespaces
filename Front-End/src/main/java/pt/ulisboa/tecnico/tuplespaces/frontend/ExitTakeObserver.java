@@ -22,6 +22,6 @@ public class ExitTakeObserver implements StreamObserver<exitTakeResponse> {
 
     @Override
     public void onCompleted(){
-        System.out.println("Take exit request completed");
+        collector.debug("Take exit request completed");
     }
 }

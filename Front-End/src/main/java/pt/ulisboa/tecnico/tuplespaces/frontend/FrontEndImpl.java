@@ -36,7 +36,7 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     static final Metadata.Key<String> DELAY1_KEY =
     Metadata.Key.of("delay1_key", Metadata.ASCII_STRING_MARSHALLER);
 
-    private Map<Integer,Integer> requestOrder;
+    private Map<Integer,List<Integer>> requestOrder;
 
     // Enables debug messages when using -Ddebug flag
     public void debug(String debugMessage) {
@@ -45,12 +45,13 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 	}
 
     public void createRequestId(int clientId){
-        // checks if the client already made a request and increments request counter
+        // checks if the client already made a request, increments request counter and sets take flag to 0
         if(!requestOrder.containsKey(clientId)){
-            requestOrder.put(clientId,1);
+            requestOrder.put(clientId,new ArrayList<>(Arrays.asList(1,0)));
         } 
         else {
-            requestOrder.put(clientId, requestOrder.get(clientId) + 1);
+            requestOrder.put(clientId, new ArrayList<>(Arrays.asList(requestOrder.get(clientId).get(0) + 1,
+            requestOrder.get(clientId).get(1))));
         }
     }
 
@@ -96,7 +97,18 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
         int clientId = request.getClientId();
         createRequestId(clientId);
-        int requestId = requestOrder.get(clientId);
+        int requestId = requestOrder.get(clientId).get(0);
+        // Waits until the last take from this client finishes
+        while(requestOrder.get(clientId).get(1) != 0){
+            debug("Waiting for take to finish");
+            try {
+                synchronized(this){
+                    wait();
+                }
+            } catch (InterruptedException e) {
+                responseObserver.onError(e);
+            }
+        }
         String tuple = request.getNewTuple();
 
         PutRequest putReq = PutRequest.newBuilder().setClientId(clientId).setRequestId(requestId).setNewTuple(tuple).build();
@@ -135,7 +147,7 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
 
         int clientId = request.getClientId();
         createRequestId(clientId);
-        int requestId = requestOrder.get(clientId);
+        int requestId = requestOrder.get(clientId).get(0);
         String searchPattern = request.getSearchPattern();
 
         ReadRequest readReq = ReadRequest.newBuilder().setClientId(clientId).setRequestId(requestId).setSearchPattern(searchPattern).build();
@@ -176,22 +188,21 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
         String[] splitDelay = delayString.split(" ");
         debug("Received delay: " + delayString);
         
-        int client_id = request.getClientId();
+        int clientId = request.getClientId();
         String searchPattern = request.getSearchPattern();
         
         // calculates voter set (2 replicas)
-        int[] voterSet = {client_id % 3, (client_id + 1) % 3};
+        int[] voterSet = {clientId % 3, (clientId + 1) % 3};
         int backoffTime = 100;
-        
+        requestOrder.put(clientId, new ArrayList<>(Arrays.asList(requestOrder.get(clientId).get(0),1)));
         
         while(true){
-            createRequestId(client_id);
-            System.err.println("oiii");
-            int requestId = requestOrder.get(client_id);
+            createRequestId(clientId);
+            int requestId = requestOrder.get(clientId).get(0);
             // starts take enter phase
             ResponseCollector enterTakeCollector = new ResponseCollector();
             enterTakeRequest enterTake = enterTakeRequest.newBuilder()
-            .setSearchPattern(searchPattern).setClientId(client_id).setRequestId(requestId)
+            .setSearchPattern(searchPattern).setClientId(clientId).setRequestId(requestId)
             .build();
 
             // sends request to enter critical section to the replicas in its voting set
@@ -211,21 +222,21 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
             String response = enterTakeCollector.getResponses();
             // finds intersection in the responses given by the 2 replicas
             String intersection = getIntersection(response);
-            System.out.println("intersection: " + intersection);
+            debug("intersection: " + intersection);
 
             // minimize latency: when tuple to be taken is found send response to client 
             if(!intersection.isEmpty()){
                 TakeResponse takeResponse = TakeResponse.newBuilder().setResult(intersection).build();
                 responseObserver.onNext(takeResponse);
                 responseObserver.onCompleted();
-                System.out.println("sent tuple to client:" + intersection);
+                debug("sent tuple to client:" + intersection);
             }
 
             ResponseCollector takeCollector = new ResponseCollector();
             
             // starts take exit phase
             exitTakeRequest exitTake = exitTakeRequest.newBuilder().setSearchPattern(intersection)
-            .setClientId(client_id).setRequestId(requestId)
+            .setClientId(clientId).setRequestId(requestId)
             .build();
             
             for(int i = 0; i < numServers; i++){
@@ -243,7 +254,11 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
                 responseObserver.onError(e);
             }
             debug("Take operation completed in all replicas");
-            
+            // Sets the permission flag to 1 so that a waiting put can be executed
+            requestOrder.put(clientId, new ArrayList<>(Arrays.asList(requestOrder.get(clientId).get(0),0))); 
+            synchronized(this){
+                notifyAll();           
+            }
             // if there is no intersection waits before sending request again
             if (intersection.isEmpty()) {
                 try {
@@ -267,10 +282,10 @@ public class FrontEndImpl extends TupleSpacesGrpc.TupleSpacesImplBase{
     public void getTupleSpacesState(getTupleSpacesStateRequest request, StreamObserver<getTupleSpacesStateResponse> responseObserver){
         ResponseCollector collector = new ResponseCollector();
         debug("request: " + request);
-        int client_id = request.getClientId();
-        createRequestId(client_id);
-        int requestId = requestOrder.get(client_id);
-        getTupleSpacesStateRequest stateReq = getTupleSpacesStateRequest.newBuilder().setClientId(client_id).setRequestId(requestId).build();
+        int clientId = request.getClientId();
+        createRequestId(clientId);
+        int requestId = requestOrder.get(clientId).get(0);
+        getTupleSpacesStateRequest stateReq = getTupleSpacesStateRequest.newBuilder().setClientId(clientId).setRequestId(requestId).build();
         for(int i = 0; i < numServers; i++){
             stubs[i].getTupleSpacesState(stateReq, new GetTupleSpacesStateObserver(collector));
         }
