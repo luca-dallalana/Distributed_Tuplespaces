@@ -1,6 +1,6 @@
 # TupleSpaces
 
-A distributed shared memory system built on the Linda tuple space model. Clients interact with a replicated cluster of servers to put, read, and destructively take string tuples — with consistency guarantees maintained across three replicas through a custom mutual exclusion protocol and per-client request ordering.
+A distributed shared memory system built on the Linda tuple space model. Clients interact with a replicated cluster of servers to put, read, and destructively take string tuples, with consistency guarantees maintained across three replicas through a custom mutual exclusion protocol and per-client request ordering.
 
 **Group T13** | Distributed Systems, IST 2025 | **Difficulty: I am Death incarnate!**
 
@@ -171,4 +171,4 @@ Tuples must be enclosed in angle brackets: `<value>`. The `read` and `take` comm
 
 ## What I Learned / Challenges
 
-The hardest part was correctly implementing the two-phase take with Maekawa's algorithm across three replicas without deadlocks. The tricky invariant is that a client must release all its locks when no intersection is found — otherwise two clients waiting on each other's locked tuples would deadlock forever. Getting the `exitTake` logic right (release all locks held by the requesting client even on an empty result) took careful reasoning about the locking state. I also had to handle the interaction between the front-end's per-client request ordering and the take's retry loop, since a retried take needs a new request ID while a blocked `put` from the same client has to wait for the take to finish before it can proceed.
+The hardest part was correctly implementing the two-phase take with Maekawa's algorithm across three replicas without deadlocks. The tricky invariant is that a client must release all its locks when no intersection is found, otherwise two clients waiting on each other's locked tuples would deadlock forever. Getting the `exitTake` logic right (release all locks held by the requesting client even on an empty result) took careful reasoning about the locking state. I also had to handle the interaction between the front-end's per-client request ordering and the take's retry loop, since a retried take needs a new request ID while a blocked `put` from the same client has to wait for the take to finish before it can proceed.
